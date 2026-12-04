@@ -1,0 +1,123 @@
+.verified-result {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--line, #ccd2dc);
+  border-radius: 0.9rem;
+  background: var(--surface, #fff);
+  color: var(--ink, #18202b);
+}
+
+.verified-result__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.verified-result__header h3,
+.verified-result__header strong {
+  margin: 0;
+}
+
+.verified-result__header code,
+.verified-result__digest code {
+  overflow-wrap: anywhere;
+}
+
+.verified-result__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.verified-result__notice,
+.verified-result__error,
+.verified-result__boundary {
+  margin: 0;
+  padding: 0.7rem;
+  border-radius: 0.65rem;
+  background: #f0f3f8;
+  color: #27364a;
+}
+
+.verified-result__error {
+  background: #fff0ed;
+  color: #8c2117;
+}
+
+.verified-result__receipt {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line, #ccd2dc);
+}
+
+.verified-result__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.verified-result__facts > div,
+.verified-result__evidence > article {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--line, #ccd2dc);
+  border-radius: 0.65rem;
+  background: #fafbfc;
+}
+
+.verified-result__facts dt {
+  font-size: 0.76rem;
+  color: #526176;
+}
+
+.verified-result__facts dd {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.verified-result__digest {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+}
+
+.verified-result__evidence {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+}
+
+.verified-result__evidence small {
+  display: block;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.verified-result__evidence blockquote {
+  margin: 0.7rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid #71839d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.verified-result details > pre {
+  max-height: 24rem;
+  overflow: auto;
+  padding: 0.75rem;
+  border-radius: 0.65rem;
+  background: #f3f5f8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.verified-result button {
+  justify-self: start;
+}

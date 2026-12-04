@@ -1,0 +1,154 @@
+.decision-classifier-review {
+  display: grid;
+  gap: 1rem;
+  max-width: 54rem;
+  padding: 1.25rem;
+  border: 1px solid #b8c4cf;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #18212b;
+  box-shadow: 0 0.2rem 0.8rem rgb(24 33 43 / 7%);
+}
+
+.decision-classifier-review h2,
+.decision-classifier-review h3,
+.decision-classifier-review p,
+.decision-classifier-review dl,
+.decision-classifier-review ul,
+.decision-classifier-review blockquote {
+  margin: 0;
+}
+
+.decision-classifier-review h2 {
+  font-size: 1.25rem;
+}
+
+.decision-classifier-review h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+}
+
+.decision-classifier-review__header {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.decision-classifier-review__eyebrow {
+  color: #43566a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.decision-classifier-review__state {
+  color: #344b61;
+  font-weight: 650;
+}
+
+.decision-classifier-review__boundary {
+  padding: 0.8rem 0.9rem;
+  border-left: 0.25rem solid #a45b16;
+  background: #fff6e8;
+  line-height: 1.45;
+}
+
+.decision-classifier-review__identity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.7rem;
+}
+
+.decision-classifier-review__identity div {
+  min-width: 0;
+}
+
+.decision-classifier-review__identity dt {
+  color: #4c5a68;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.decision-classifier-review__identity dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.decision-classifier-review__citation,
+.decision-classifier-review__scores,
+.decision-classifier-review__actions {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #d5dde4;
+}
+
+.decision-classifier-review__citation-label {
+  color: #344b61;
+  font-weight: 650;
+}
+
+.decision-classifier-review blockquote {
+  padding: 0.75rem 0.9rem;
+  border-left: 0.2rem solid #54728f;
+  background: #f4f7fa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.decision-classifier-review__citation-binding,
+.decision-classifier-review__fine-print {
+  color: #4c5a68;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.decision-classifier-review__scores ul {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.decision-classifier-review__scores li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #d5dde4;
+  border-radius: 0.35rem;
+}
+
+.decision-classifier-review__choice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.decision-classifier-review button {
+  min-height: 2.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #344b61;
+  border-radius: 0.4rem;
+  background: #f7f9fb;
+  color: #18212b;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.decision-classifier-review button:hover {
+  background: #e9eff5;
+}
+
+.decision-classifier-review button:focus-visible {
+  outline: 3px solid #a45b16;
+  outline-offset: 2px;
+}
+
+.decision-classifier-review button.decision-classifier-review__dismiss {
+  justify-self: start;
+  border-color: #697987;
+  background: #fff;
+}

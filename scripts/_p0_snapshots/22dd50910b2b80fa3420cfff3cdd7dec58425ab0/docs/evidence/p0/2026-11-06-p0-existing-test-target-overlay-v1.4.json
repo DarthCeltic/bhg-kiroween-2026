@@ -1,0 +1,97 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.4",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v2.1",
+    "candidate_path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.1.json",
+    "candidate_sha256": "e4c61137851c4c9ff3ae854335bc4ba037c492acd6e7556e85becf2457c20142",
+    "packet_path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.1.md",
+    "packet_sha256": "ab9de997fc32d7984f5d3dcee67e49b95c441462a30c19f254c5cb3b7619bc77",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.3.json",
+    "prior_overlay_sha256": "7975c25f92a9fd705500390a7ed725ea282eb657db3ebc01d7d3117cbca914be",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.3"
+  },
+  "source_snapshot": {
+    "commit": "85c6bcf7ddfb88ca9cbf379177d4e2bbe50e95a7",
+    "description": "Pinned source audit only; the proposed P0 test is not implemented or run."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "existing_exact_oracles": 0,
+    "related_partial_tests": 1,
+    "unimplemented_test_drafts": 1,
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-SOURCE-001",
+    "requirement": "Corrupted source bytes",
+    "classification": "A",
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "oracle_binding": {
+      "oracle_id": "TD-SOURCE-001",
+      "oracle_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4"
+    },
+    "related_partial_test_audit": {
+      "package": "./internal/evidence",
+      "source_file": "internal/evidence/store_test.go",
+      "symbol": "TestImportFromEventBodyPreservesOriginAndIsIdempotent",
+      "role": "related_partial_origin-conflict-and-readback-evidence",
+      "supports": "The test reads back the original event body and expects a changed body under the same event identity and payload digest to return ErrSourceOriginConflict.",
+      "limit": "It does not independently compute the original and altered byte-array digests, assert byte-for-byte original readback after the rejected altered replay, or model preservation of separately supplied producer-original bytes.",
+      "source_sha256": "eae436aedf3ac3c9068dc55a5a68af0131ac991bfb2111ab36bb47a7e8748654",
+      "symbol_line": 50,
+      "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE"
+    },
+    "unimplemented_test_draft": {
+      "target_id": "P0-SOURCE-001:independent-corrupted-byte-oracle:proposed-unimplemented-test",
+      "target_kind": "unimplemented_acceptance_test_draft",
+      "package": "./internal/evidence",
+      "planned_source_file": "internal/evidence/p0_source001_corrupted_bytes_test.go",
+      "symbol": "TestP0Source001",
+      "implementation_state": "NOT_IMPLEMENTED",
+      "registration_state": "PROPOSED_UNREGISTERED",
+      "execution_state": "NOT_RUN",
+      "proposed_command_not_executed": "go test ./internal/evidence -run '^TestP0Source001$' -count=1",
+      "oracle_contract": [
+        "Construct separate synthetic producer-original bytes and a copy; independently compute H0 over the exact original array outside the import path.",
+        "After recording H0, alter one byte in a copy and submit the altered array with the expected prior digest H0 through the candidate import boundary.",
+        "Reject or mark integrity failure; never accept the altered array under H0, and never create an accepted assertion citing the mismatched digest.",
+        "Read back and byte-compare the exact original only when the original array was separately supplied and retained; do not claim recovery of bytes the importer never received.",
+        "Independently compute the altered-array digest and prove it differs from H0; assert failed alteration leaves retained original bytes, source digest, and history unchanged."
+      ],
+      "implementation_seam_open": "The current Store.Import computes a digest from bytes at arrival and has no input for a previously recorded expected digest plus separately retained producer-original bytes; implementation needs an explicit synthetic candidate-boundary contract before this test can be authored as an executable test."
+    },
+    "existing_exact_oracle_found": false,
+    "remaining_acceptance_gap": "Independently hash original and altered byte arrays; read back stored bytes/digest and prove altered bytes cannot inherit the earlier digest. Clarify how the original received bytes are preserved when the submitted input is already altered.",
+    "owner_choice_state": "INHERITED_UNCHANGED"
+  },
+  "exclusion_note": "No existing test fully covers independent original/altered digests and retained-original behavior. The proposed target is an unimplemented contract, not evidence; P0-SOURCE-001 remains NOT_TESTED."
+}

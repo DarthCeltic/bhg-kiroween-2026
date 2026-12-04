@@ -1,0 +1,26 @@
+# Exact model-grant and citation handoff review
+
+**Candidate base:** `74540427912214186ca18c4eaff23996ecdc8454`
+**Review:** source/spec inspection and an offline Workbench change only. No model, grant, provider, OAuth, mailbox, test, or build action was performed.
+**Model status:** `NOT QUALIFIED`; this review is not runtime acceptance evidence.
+
+## Source-level path confirmed
+
+1. **Source selection and grant preview.** Manual file import and the fixed rate-and-scope demo both use the same `POST /api/v1/sources` import helper. The demo imports only the fixed UTF-8 synthetic text with blank project/counterparty metadata and never links it to the PayPal rehearsal ledger. The selected source's full ID, SHA-256, byte length, and exact text are visible in Evidence. Its reference quotes and byte ranges are labeled synthetic test references, not model output or accepted terms. The model panel stays bound to that selected source. Its consent view names the source ID and SHA-256, byte count, selected model name and digest, purpose `propose_source_grounded_terms`, and fixed destination `http://127.0.0.1:11434`. It blocks consent until the loaded source detail ID and digest match the selection.
+2. **Grant creation and readback.** The UI submits only source ID and model identity. The owner-verified API handler resolves the current source bytes/digest, scans the installed model catalog for the exact name/digest, fixes the purpose and loopback destination server-side, then creates a five-minute one-use grant. Grant history is shown only when source ID/digest, model name/digest, purpose, and destination all match the current selection. An ambiguous create response triggers exact history refresh; if that readback fails, further creation stays blocked until refresh succeeds.
+3. **Proposal request and stale-result checks.** The UI sends only the grant ID. The handler resolves that grant, checks active status, exact source/digest, model/digest, and destination, consumes it before inference, then rechecks the source bytes, installed model, destination, and consumed/unrevoked/unexpired grant before returning. A changed or stale result is discarded. Returned candidates are tagged `untrusted_proposal` with source/model bindings. The UI withholds candidates whose source ID/digest or model name/digest differs from the current selection.
+4. **Citation handoff and owner acceptance.** The proposal card displays the exact quote, source digest, and byte offsets. Review rechecks the current source/model binding and loaded source, then asks the server to create a span from the proposal's source ID and byte offsets. The returned stored span is shown in the editable owner form. Risky or unverifiable value-marker checks leave the proposed value blank for manual entry. Only the separate `Accept and record` form submits an assertion referencing that span; proposals do not write assertions automatically.
+
+Relevant implementation/spec sources: [`Workbench.tsx`](../../../apps/commitments/src/Workbench.tsx), [`api_routes.go`](../../../internal/experience/api/api_routes.go), [`handler.go`](../../../internal/experience/api/handler.go), [`local_model_grants.go`](../../../internal/authority/local_model_grants.go), [P0 model and device permissions](../../../.kiro/specs/p0-model-and-device-permissions/requirements.md), and [evidence and safety steering](../../../.kiro/steering/evidence-and-safety.md).
+
+## Fixed-source handoff and remaining owner step
+
+The fixed `rate-and-scope` demo is now loadable from the Evidence shelf as a session source via the existing import helper. It creates no grant, does not call a model, and does not write to the PayPal rehearsal ledger. On load, the API-returned source ID and digest are shown in the import receipt and exact-passage metadata. The user can select either reference quote in the existing source text view and save it through the exact-span flow. The expected source SHA-256 is `73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d` (80 bytes), with quote spans `[33,50)` and `[58,78)`; the local model output path remains separate and disabled until its existing exact one-use grant is present.
+
+The test case remains housed in [`cases.json`](../../../internal/modelqual/testdata/cases.json), and the Workbench copy is pinned to the same text and expected digest. Its references are not an adopted oracle. Historical fixture IDs are not valid substitutes for the fresh BHG source ID returned by import.
+
+**Next owner step:** after the protected app's service/owner gate qualifies, click the fixed-sample load, verify the returned source ID and digest, and manually save the intended exact passage citation. Then decide separately whether to approve the exact installed model digest and a one-use grant for that source. Oracle adoption remains a separate Owner decision. No source import, grant, or inference was performed during this source-only review. Gmail setup remains separate.
+
+## Scope limits
+
+This is source-level confirmation only. It does not prove the packaged runtime exposes the path or that the protected owner/service gate is qualified. The grant API route is declared owner-verified, and UI actions are disabled without sensitive authorization; those runtime gates were not exercised. No tests or builds were run.

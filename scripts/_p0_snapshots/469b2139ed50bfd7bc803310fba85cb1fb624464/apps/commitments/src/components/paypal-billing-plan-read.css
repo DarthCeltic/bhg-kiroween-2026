@@ -1,0 +1,230 @@
+.paypal-billing-plan-read {
+  display: grid;
+  gap: 1rem;
+  max-width: 70rem;
+  color: #17232d;
+}
+
+.paypal-billing-plan-read h2,
+.paypal-billing-plan-read h3,
+.paypal-billing-plan-read h4,
+.paypal-billing-plan-read p {
+  margin: 0;
+}
+
+.paypal-billing-plan-read__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.paypal-billing-plan-read__eyebrow {
+  margin-bottom: 0.2rem !important;
+  color: #536a78;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paypal-billing-plan-read__badge {
+  border: 1px solid #6b9a84;
+  border-radius: 999px;
+  background: #edf8f1;
+  color: #1c6241;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.paypal-billing-plan-read__disclosure,
+.paypal-billing-plan-read__scope,
+.paypal-billing-plan-read__result,
+.paypal-billing-plan-read__receipt {
+  border: 1px solid #d8e0e5;
+  border-radius: 0.7rem;
+  background: #fff;
+  padding: 0.9rem 1rem;
+}
+
+.paypal-billing-plan-read__disclosure {
+  border-left: 4px solid #4b8d70;
+  background: #f5faf7;
+  line-height: 1.5;
+}
+
+.paypal-billing-plan-read__scope {
+  display: grid;
+  gap: 0.45rem;
+  background: #f7f9fb;
+  line-height: 1.45;
+}
+
+.paypal-billing-plan-read__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.85rem 1rem;
+  border: 1px solid #e0e7eb;
+  border-radius: 0.7rem;
+  background: #fbfcfd;
+  padding: 0.85rem 1rem;
+}
+
+.paypal-billing-plan-read__form > label:not(.paypal-billing-plan-read__confirm) {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 10rem;
+  font-weight: 650;
+}
+
+.paypal-billing-plan-read__form select {
+  min-height: 2.4rem;
+  border: 1px solid #9cabb5;
+  border-radius: 0.4rem;
+  background: #fff;
+  padding: 0.35rem 0.5rem;
+  color: inherit;
+  font: inherit;
+}
+
+.paypal-billing-plan-read__confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.4rem;
+  line-height: 1.3;
+}
+
+.paypal-billing-plan-read__form input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: #27714f;
+}
+
+.paypal-billing-plan-read button {
+  min-height: 2.45rem;
+  border: 1px solid #205e44;
+  border-radius: 0.45rem;
+  background: #236c4c;
+  color: #fff;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.paypal-billing-plan-read button:disabled {
+  border-color: #9ba9a3;
+  background: #dbe2de;
+  color: #56645d;
+  cursor: not-allowed;
+}
+
+.paypal-billing-plan-read button:focus-visible,
+.paypal-billing-plan-read select:focus-visible,
+.paypal-billing-plan-read input:focus-visible {
+  outline: 3px solid #e1a32b;
+  outline-offset: 2px;
+}
+
+.paypal-billing-plan-read__result {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.paypal-billing-plan-read__table-wrap {
+  overflow-x: auto;
+}
+
+.paypal-billing-plan-read table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.paypal-billing-plan-read caption {
+  padding: 0.4rem 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+.paypal-billing-plan-read th,
+.paypal-billing-plan-read td {
+  border-bottom: 1px solid #e3e8eb;
+  padding: 0.55rem 0.65rem;
+  vertical-align: top;
+}
+
+.paypal-billing-plan-read thead th {
+  background: #f3f6f7;
+  font-size: 0.84rem;
+}
+
+.paypal-billing-plan-read code {
+  overflow-wrap: anywhere;
+  color: #214d61;
+  font-size: 0.88em;
+}
+
+.paypal-billing-plan-read__details,
+.paypal-billing-plan-read__receipt dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.55rem 1rem;
+  margin: 0;
+}
+
+.paypal-billing-plan-read__details div,
+.paypal-billing-plan-read__receipt dl div {
+  min-width: 0;
+}
+
+.paypal-billing-plan-read__details dt,
+.paypal-billing-plan-read__receipt dt {
+  color: #536a78;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.paypal-billing-plan-read__details dd,
+.paypal-billing-plan-read__receipt dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.paypal-billing-plan-read__privacy {
+  color: #536a78;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.paypal-billing-plan-read__receipt {
+  display: grid;
+  gap: 0.6rem;
+  background: #f8fafb;
+}
+
+.paypal-billing-plan-read__status:empty {
+  display: none;
+}
+
+.paypal-billing-plan-read__error {
+  border-left: 4px solid #a23c3c;
+  background: #fff6f5;
+  color: #792a2a;
+  padding: 0.65rem 0.8rem;
+}
+
+@media (max-width: 42rem) {
+  .paypal-billing-plan-read__form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .paypal-billing-plan-read__form button {
+    width: 100%;
+  }
+}

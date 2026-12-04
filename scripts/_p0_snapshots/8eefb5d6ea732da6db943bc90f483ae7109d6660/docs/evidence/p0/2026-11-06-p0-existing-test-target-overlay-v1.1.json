@@ -1,0 +1,141 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.1",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v1.8",
+    "candidate_path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.8.json",
+    "candidate_sha256": "8246d5c065f0124a90fa5991ea6cbfe5ceb9c201f47c66694c55207575cdbca4",
+    "packet_path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.8.md",
+    "packet_sha256": "ce5e0784d25848f59b20e29d894dab80b3177d4e92aece3ab612ccf82e6f0890",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.0.json",
+    "prior_overlay_sha256": "b7b9ebbd7c3f32fe5bb1c10ccbbd1df7b246261837924c7a35c48e89ddc9b52b",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.0"
+  },
+  "source_snapshot": {
+    "commit": "cdb2709619077a7b55e733a4c4d183dd66c82b9c",
+    "description": "Static git-show inspection only; no mapped Go test was run."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "existing_test_targets": 4,
+    "classification": "P",
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-SOURCE-010",
+    "requirement": "Retained source lineage",
+    "classification": "P",
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "oracle_binding": {
+      "oracle_id": "TD-SOURCE-010",
+      "oracle_sha256": "4c16a2f33da2912668917901d7797ac24a4aed1d6fcac26c524174d713126cdb"
+    },
+    "inherited_proposed_target": {
+      "package": "./internal/evidence",
+      "symbol": "TestP0Source010",
+      "focus": "Lineage correction preserves prior source and assertion history"
+    },
+    "existing_behavior_targets": [
+      {
+        "package": "./internal/evidence",
+        "source_file": "internal/evidence/store_test.go",
+        "symbol": "TestOwnerDeclaredSourcePredecessorsAreAcyclicAndCorrectable",
+        "role": "primary",
+        "supports": "Source predecessor corrections retain versioned lineage events and reject cyclic replacement.",
+        "limit": "Synthetic lineage behavior only; does not join original bytes and old/new assertions in one acceptance oracle.",
+        "source_sha256": "eae436aedf3ac3c9068dc55a5a68af0131ac991bfb2111ab36bb47a7e8748654",
+        "symbol_line": 765,
+        "go_build_constraints": [],
+        "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+        "proposed_command_not_executed": "go test ./internal/evidence -run '^TestOwnerDeclaredSourcePredecessorsAreAcyclicAndCorrectable$' -count=1",
+        "target_id": "P0-SOURCE-010:primary:existing-behavior-reference",
+        "target_kind": "existing_supporting_behavior_test",
+        "execution_state": "NOT_RUN",
+        "registration_state": "PROPOSED_UNREGISTERED"
+      },
+      {
+        "package": "./internal/evidence",
+        "source_file": "internal/evidence/store_test.go",
+        "symbol": "TestAcceptAssertionChecksScopeAndRecordsLinkedOwnerHistory",
+        "role": "companion-1",
+        "supports": "An accepted assertion is scope-bound and records linked append-only history.",
+        "limit": "Does not test source correction and assertion-version retention together.",
+        "source_sha256": "eae436aedf3ac3c9068dc55a5a68af0131ac991bfb2111ab36bb47a7e8748654",
+        "symbol_line": 152,
+        "go_build_constraints": [],
+        "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+        "proposed_command_not_executed": "go test ./internal/evidence -run '^TestAcceptAssertionChecksScopeAndRecordsLinkedOwnerHistory$' -count=1",
+        "target_id": "P0-SOURCE-010:companion-1:existing-behavior-reference",
+        "target_kind": "existing_supporting_behavior_test",
+        "execution_state": "NOT_RUN",
+        "registration_state": "PROPOSED_UNREGISTERED"
+      },
+      {
+        "package": "./internal/evidence",
+        "source_file": "internal/evidence/store_test.go",
+        "symbol": "TestRetractAssertionRetainsHistoryAndExcludesItFromCurrentAuthority",
+        "role": "companion-2",
+        "supports": "A retracted assertion remains in history and is excluded from current authority.",
+        "limit": "Retraction history is adjacent supporting behavior, not source-revision correction coverage.",
+        "source_sha256": "eae436aedf3ac3c9068dc55a5a68af0131ac991bfb2111ab36bb47a7e8748654",
+        "symbol_line": 512,
+        "go_build_constraints": [],
+        "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+        "proposed_command_not_executed": "go test ./internal/evidence -run '^TestRetractAssertionRetainsHistoryAndExcludesItFromCurrentAuthority$' -count=1",
+        "target_id": "P0-SOURCE-010:companion-2:existing-behavior-reference",
+        "target_kind": "existing_supporting_behavior_test",
+        "execution_state": "NOT_RUN",
+        "registration_state": "PROPOSED_UNREGISTERED"
+      },
+      {
+        "package": "./internal/experience/api",
+        "source_file": "internal/experience/api/source_lineage_test.go",
+        "symbol": "TestOwnerDeclaredSourceLineageAPIRequiresLocalExplicitWritesAndRetainsCorrections",
+        "role": "companion-3",
+        "supports": "The API requires an explicit local lineage write and preserves correction/retraction events.",
+        "limit": "Synthetic API test; it does not establish installed UI or durable protected-store acceptance.",
+        "source_sha256": "91c36e45de10681962b0038edbcea1b11d163832368a6516dc1ff26062ee6cbc",
+        "symbol_line": 16,
+        "go_build_constraints": [],
+        "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+        "proposed_command_not_executed": "go test ./internal/experience/api -run '^TestOwnerDeclaredSourceLineageAPIRequiresLocalExplicitWritesAndRetainsCorrections$' -count=1",
+        "target_id": "P0-SOURCE-010:companion-3:existing-behavior-reference",
+        "target_kind": "existing_supporting_behavior_test",
+        "execution_state": "NOT_RUN",
+        "registration_state": "PROPOSED_UNREGISTERED"
+      }
+    ],
+    "unresolved_acceptance_gap": "Inspect original bytes, old/new assertion versions, lineage, and append-only event chain after correction. Current lineage coverage does not establish prior assertion-history retention. R-014 is a likely mismatch because it concerns operation receipts.",
+    "coverage_limit": "These exact source references support review of existing synthetic behavior only. They do not combine original source bytes, pre/post-correction assertion versions, lineage, and the independent oracle into a completed acceptance result.",
+    "owner_choice_state": "INHERITED_UNCHANGED"
+  },
+  "exclusion_note": "P0-INJECTION-003 is not included: its inherited open gap states that the existing preview test does not assert near-match recipient visibility."
+}

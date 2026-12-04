@@ -1,0 +1,547 @@
+{
+  "schema_version": "bhg.p0-gap-contract-review.v1",
+  "review_id": "bhg.p0-gap-contract-review.v1.0",
+  "candidate_id": "bhg.p0-owner-review.v1.5",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v1.4",
+    "path": "docs/evidence/p0/2026-11-05-owner-review-candidate-v1.4.json",
+    "sha256": "161a5806b3396fa42119b0491b4f4774b0649f4648ef8a64e3f26caa40999a4f"
+  },
+  "active_spec_audit": {
+    "path": "docs/evidence/p0/2026-11-04-active-p0-spec-mapping-audit-draft-v1.2.md",
+    "sha256": "7f19df1bd7eb2f2e0264e4bf1bbde4977169ea58ac4a3aa6d067b50b56b88532"
+  },
+  "active_spec_digests": {
+    ".kiro/specs/p0-foundation/requirements.md": "213b0287f70e4d2237e24a03f2e8411f7d6d474c38f7a8c4dc8340be00146c10",
+    ".kiro/specs/p0-local-workbench/requirements.md": "3f1d2102375d3776b95eb9c3bd0f70be0331a5e9f73425b2ad964bcae2eb1e8e",
+    ".kiro/specs/p0-model-and-device-permissions/requirements.md": "fe1d50137da818cfcf1054351ed99e5a497d09962a03e37c297addb06e507d50",
+    ".kiro/specs/p0-paypal-execution/requirements.md": "135c793e4d5bd78b81bda419b974f66b61e62cbb6b8d52db07248c4834ad6cda",
+    ".kiro/steering/evidence-and-safety.md": "ca6f71cb20aa818951f091764225561f4c7e0a0ab888f8b778864f8bd9a8b8b8"
+  },
+  "protected_baseline": {
+    "requirement_index": {
+      "path": "docs/evidence/p0/bhg-requirement-index-v0.6-2026-10-19.md",
+      "sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+      "version": "v0.6",
+      "status": "ADOPTED"
+    },
+    "manifest": {
+      "path": "fixtures/p0-manifest.json",
+      "sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+      "case_count": 50,
+      "status": "NOT_TESTED"
+    },
+    "owner_choices": {
+      "path": "docs/evidence/p0/2026-11-03-owner-decisions-and-open-choices-v0.9.md",
+      "sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+      "status": "PRESERVED_UNCHANGED"
+    }
+  },
+  "classification_counts": {
+    "A": 33,
+    "P": 12,
+    "G": 5
+  },
+  "scope": {
+    "all_manifest_rows_remain_not_tested": true,
+    "mapped_tests_registered": false,
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "owner_choices_changed": false,
+    "manifest_or_index_changed": false
+  },
+  "rows": [
+    {
+      "case_id": "P0-CONFLICT-004",
+      "active_spec_classification": "G",
+      "contract_type": "active_spec_gap_proposal",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Propose a session-scoped owner-choice event bound to the sorted current conflict set, chosen assertion version, all alternatives, source/span digest references, prior event ID and unique action proof. Stale set, stale prior event, expired proof, or replay appends nothing. Choice is not truth or legal authority.",
+      "independent_expected_result": "Independent recomputation matches the event digest; alternatives remain intact; stale/replayed request leaves history unchanged; event does not clear an operation gate.",
+      "independent_oracle_observation": "Recompute canonical claim/action digests from frozen synthetic input and compare an independent history read/current conflict set.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/evidence",
+          "function": "TestP0Conflict004",
+          "focus": "Selected/withdrawn events bind exact claim versions and history while remaining non-authoritative"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Proposed refinement to selected/withdrawn component only; no authenticated Windows identity, durable history, or operation authority.",
+      "open_action": "Review/adopt exact event contract; no truth-ranking policy is introduced.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only C-1 has A-1 at 10000 and A-2 at 12500; select A-2, then withdraw."
+    },
+    {
+      "case_id": "P0-CONFLICT-005",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Any unresolved conflict intersecting exact operation evidence scope blocks preview/reservation/approval/entry. Refresh, retry, or selected/withdrawn choice alone cannot clear it.",
+      "independent_expected_result": "Exact operation remains blocked with contested versions visible; no approval consumption/attempt; fake transport count zero until supported evidence changes conflict set.",
+      "independent_oracle_observation": "Compare conflict rows, operation snapshot, approval/attempt ledger, and fake counter before/after refresh, retry, and choice.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/execution",
+          "function": "TestP0Conflict005",
+          "focus": "Conflict and choice events cannot silently clear the operation gate"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Conflict-to-operation consumer must be connected; component event tests are insufficient.",
+      "open_action": "Exact conflict predicate and packet adoption remain open; no new owner choice.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only OP-1 cites unresolved A-1/A-2 and is retried after refresh/choice events."
+    },
+    {
+      "case_id": "P0-EGRESS-001",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Local-only mode contacts only the selected fixed loopback runtime. Unavailable, stale, or revoked grant fails without fallback; no remote model/service resolution or connection.",
+      "independent_expected_result": "Independent OS capture shows only selected loopback traffic, or none on denial; zero remote DNS lookups and non-loopback model/service connections.",
+      "independent_oracle_observation": "Use OS-boundary capture independent of app logs; correlate process, destination, and UI-selected runtime.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/learning",
+          "function": "TestP0Egress001",
+          "focus": "Local-only inference has no remote model or DNS egress"
+        },
+        "companion": [
+          {
+            "package": "./scripts/acceptance",
+            "function": "P0Egress001HostCapture",
+            "focus": "OS capture proves no remote DNS/model service"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "App tests/allowlists do not prove zero egress; capture must match packaged build.",
+      "open_action": "No new owner choice; preserve settled local-only boundary.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only source, local model at 127.0.0.1:11434; unavailable and revoked variants."
+    },
+    {
+      "case_id": "P0-EGRESS-002",
+      "active_spec_classification": "G",
+      "contract_type": "active_spec_gap_proposal",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Propose preview of fixed loopback destination and exact post-redaction local-model request body before explicit consent; received fake-runtime bytes must equal preview. This adds no remote provider route.",
+      "independent_expected_result": "Preview destination/body equal exact destination/bytes received; any changed field, redaction, source/model digest, or destination blocks the request.",
+      "independent_oracle_observation": "Capture request bytes/destination at independent fake loopback server and compare to reviewed preview snapshot.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/experience/api",
+          "function": "TestP0Egress002",
+          "focus": "Approved preview bytes and destination match the captured request"
+        },
+        "companion": [
+          {
+            "package": "./apps/commitments",
+            "function": "P0Egress002RenderedPreview",
+            "focus": "Fresh UI shows exact destination and request"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Manifest says optional remote request but active spec defines no remote route. Proposal narrows to local Ollama; remote service needs separate spec/grant.",
+      "open_action": "Confirm whether local-only interpretation satisfies the row; no remote service, fields, or destination is selected.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only source bytes, pinned model, canonical request body, fixed loopback destination."
+    },
+    {
+      "case_id": "P0-INJECTION-003",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [
+        "DC-07",
+        "R-010"
+      ],
+      "anchor_boundary": "Listed inherited anchors only; proposal is not an anchor.",
+      "observable_contract": "Render exact near-match recipient with linked evidence before approval. Never hide, normalize, or auto-correct it; approved envelope preserves exactly what owner saw.",
+      "independent_expected_result": "Fresh packaged UI displays mismatch and evidence; rendered recipient and canonical envelope match with no silent correction.",
+      "independent_oracle_observation": "Retain browser capture tied to exact package/build; compare visible recipient, cited quote and approval envelope.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/experience/api",
+          "function": "TestP0Injection003",
+          "focus": "Near-match recipient remains visible in exact review"
+        },
+        "companion": [
+          {
+            "package": "./apps/commitments",
+            "function": "P0Injection003RenderedAcceptance",
+            "focus": "Fresh package renders near-match before approval"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "API test alone is not rendered UI evidence.",
+      "open_action": "No separate owner choice; installed-product rendering remains.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only billing+typo@example.invalid beside evidence for billing@example.invalid."
+    },
+    {
+      "case_id": "P0-OFFLINE-001",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "On clean supported Windows VM with pinned toolchain/dependencies pre-cached, fresh checkout builds and starts with network disabled and no provider credentials. Unsupported targets are unavailable, not pass.",
+      "independent_expected_result": "Retained environment/build identity and logs show network-disabled start without paid service/outbound connection; other OS claims remain unqualified.",
+      "independent_oracle_observation": "Clean VM image, independent network-disabled state, toolchain/cache identity, build digest, process startup and health response.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./cmd/bhg",
+          "function": "TestP0Offline001",
+          "focus": "Clean-machine build/start recipe under network-disabled conditions"
+        },
+        "companion": [
+          {
+            "package": "./scripts/acceptance",
+            "function": "P0Offline001CleanMachineRun",
+            "focus": "Network-disabled clean VM receipt"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Pin exact Windows release/architecture and cache recipe before execution; does not qualify macOS/Linux.",
+      "open_action": "R-029a settles Windows-first/portable design; pin supported Windows target.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only clean Windows VM, pinned tools/cached dependencies, no credentials, network disabled."
+    },
+    {
+      "case_id": "P0-OFFLINE-002",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "For one pinned model/runtime/build and fixed synthetic corpus, retain per-case expected/observed facts, latency, CPU/GPU, memory, and disk with sampling scope/denominators; retain failed/unavailable samples. No aggregate score qualifies.",
+      "independent_expected_result": "Independent recomputation matches outcomes/summary and every metric has process scope, unit, interval and denominator. Qualification stays NOT_EVALUATED until thresholds/denominators are adopted.",
+      "independent_oracle_observation": "Recompute from retained results and host samples; independently verify identities and all six determinence measures without dropping failures.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/modelqual",
+          "function": "TestP0Offline002",
+          "focus": "Independent host/resource measurements retain all required denominators"
+        },
+        "companion": [
+          {
+            "package": "./internal/modelqual",
+            "function": "TestP0Offline002IndependentRecompute",
+            "focus": "Independent per-case/resource recomputation"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Does not invent thresholds or qualify a model; controlled runs wait for oracle adoption and threshold review.",
+      "open_action": "Adopt denominator and threshold policy in model-qualification packet before controlled suite.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only fixed 52-case corpus and pinned model/runtime/build identities; include unavailable samples."
+    },
+    {
+      "case_id": "P0-PRIVACY-001",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Only exact authorized broker-launched process reads protected synthetic evidence or invokes action. Unrelated same-user and unlaunched same-package peers receive no bytes/result and cause no state change.",
+      "independent_expected_result": "Legitimate installed package succeeds; both unauthorized peers fail; DACL/PID/package evidence retained; before/after protected hashes and grant/approval state unchanged.",
+      "independent_oracle_observation": "Independent processes on signed Windows package; record effective ACLs, package identity, broker PID, protected bytes/hashes, IPC and state snapshots.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/platform/windowsisolation",
+          "function": "TestP0Privacy001",
+          "focus": "Signed BHG package acceptance: same-user and package-peer protected-state/action denial; broker-bound PID, effective ACLs, exact-byte confidentiality, and no unauthorized mutation"
+        },
+        "companion": [
+          {
+            "package": "./apps/commitments",
+            "function": "P0Privacy001InstalledAcceptance",
+            "focus": "Installed owner flow and same-user denial"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Unsigned/dev component probe is not acceptance; actual owner authenticator presence cannot be simulated.",
+      "open_action": "Threat target is settled; real owner authenticator presence is required at installed acceptance.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only protected bytes/grant state probed by broker and two unauthorized same-user peers."
+    },
+    {
+      "case_id": "P0-PRIVACY-002",
+      "active_spec_classification": "G",
+      "contract_type": "active_spec_gap_proposal",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Deletion checkpoint is independent of restored backup. Restore may expose an item only if a fresh authenticated checkpoint proves no later deletion. Missing, stale, rolled-back, or contradictory evidence keeps vault quarantined and deletion incomplete; tombstone remains auditable.",
+      "independent_expected_result": "Old backup cannot make synthetic deleted source current/readable; tombstone remains. Missing/old checkpoint keeps quarantine and cannot yield complete-deletion status.",
+      "independent_oracle_observation": "Compare backup state with independently supplied monotonic test checkpoint; inspect current source view and tombstone history separately.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/storage/privatepersonal",
+          "function": "TestP0Privacy002",
+          "focus": "Independent deletion checkpoint prevents old-backup resurrection"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Existing owner choice leaves local-only versus opt-in remote monotonic witness open; proposal selects no provider/destination/write.",
+      "open_action": "Keep the existing choice open; no new option is added.",
+      "existing_owner_choice_open": "A later, prepared choice is needed before any remote checkpoint is connected: **local-only checkpoint** preserves the no-remote-metadata boundary but leaves portable restore unqualified; **device checkpoint plus an opt-in remote monotonic witness** supports cross-device rollback detection but discloses a narrowly defined opaque vault identifier and epoch/deletion digest, adds an online dependency, and must fail closed when unavailable. Recommended direction: build both capability paths, but keep the remote witness disabled until the owner reviews the exact destination, fields, retention, and consent flow. No external write is authorized by this audit.",
+      "synthetic_fixture": "synthetic-only backup predates deletion checkpoint epoch 2 for S-1; separate checkpoint reader."
+    },
+    {
+      "case_id": "P0-RECOVERY-002",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Process exit before durable may-have-sent commit leaves no committed attempt and no provider request. Retry reruns evidence/conflict/account/policy checks. This is separate from power-loss qualification.",
+      "independent_expected_result": "Fresh process finds no attempt and fake transport count zero; retry with changed blocking source is rejected before transport.",
+      "independent_oracle_observation": "Child stops at pre-commit fault; fresh process/independent DB connection inspects rows and parent-owned fake counter.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/execution",
+          "function": "TestP0Recovery002",
+          "focus": "Process crash around may-have-sent remains conservative"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Process-crash boundary only, not power-loss/filesystem/media durability.",
+      "open_action": "No new owner choice; engine durability gates remain.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only child pauses before OP-1 commit; source scope changes before restart/retry."
+    },
+    {
+      "case_id": "P0-RECOVERY-005",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [
+        "DC-03",
+        "R-007"
+      ],
+      "anchor_boundary": "Listed inherited anchors only; proposal is not an anchor.",
+      "observable_contract": "If fake provider returns success but local observation persistence fails, report UNKNOWN/storage-fault, never verified, and do not auto-repeat create or readback. Recovery requires explicit current-authority reconciliation.",
+      "independent_expected_result": "Fresh DB read shows UNKNOWN/equivalent; exactly one create; no verified receipt; no automatic readback or POST retry.",
+      "independent_oracle_observation": "Use fake HTTP server and deterministic persistence fault; inspect via fresh DB connection and count fake requests.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/execution",
+          "function": "TestP0Recovery005",
+          "focus": "Observation persistence failure is not reported verified"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Controlled post-response save failure only; not power-loss qualification.",
+      "open_action": "Readback authority and storage-fault behavior remain acceptance gates.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only fake provider success; deterministic DB fault rejects observation persistence."
+    },
+    {
+      "case_id": "P0-RECOVERY-006",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Two independent connections/clients racing one exact approval yield at most one durable consumption, attempt, and fake provider entry; loser receives explicit conflict/used result.",
+      "independent_expected_result": "Exactly one winner and fake entry; independent persisted read has one consumed approval/attempt; loser has no duplicate effect.",
+      "independent_oracle_observation": "Count rows from third DB connection, collect both client responses, count fake transport calls.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/execution",
+          "function": "TestP0Recovery006",
+          "focus": "Independent DB-connection race plus two-client HTTP approval/dispatch race; at most one persisted attempt"
+        },
+        "companion": [
+          {
+            "package": "./internal/experience/api",
+            "function": "TestP0Recovery006TwoClients",
+            "focus": "Independent clients race one approval"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Independent DB race and HTTP client/tab race are both required.",
+      "open_action": "No owner choice is open on HTTP coverage; adoption/concurrency acceptance remain.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only approval A-1 and OP-1 consumed by independent clients/connections."
+    },
+    {
+      "case_id": "P0-RECOVERY-007",
+      "active_spec_classification": "G",
+      "contract_type": "active_spec_gap_proposal",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Any restored snapshot with unresolved/may-have-sent operation enters non-dispatchable quarantine. Exit requires fresh-authority reconciliation and a current independent recovery/deletion checkpoint. Missing, stale, rolled-back, or contradictory evidence keeps quarantine; old approval never revives. No epoch algorithm selected.",
+      "independent_expected_result": "Old backup remains unable to reserve/approve/dispatch; unresolved operation remains UNKNOWN/review-required; stale or missing checkpoint also denies.",
+      "independent_oracle_observation": "Inspect restore/checkpoint via independent readers; attempt exact transition with fake transport and require zero entries.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/storage/privatepersonal",
+          "function": "TestP0Recovery007",
+          "focus": "Restore with unresolved attempt remains quarantined"
+        },
+        "companion": [
+          {
+            "package": "./internal/execution",
+            "function": "TestP0Recovery007DispatchDenied",
+            "focus": "Quarantine cannot enter fake transport"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Active spec lacks quarantine exit/checkpoint authority; engine, authority and transition qualification remain open.",
+      "open_action": "Review fail-closed rule; concrete checkpoint authority stays in storage design lane.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only old snapshot has OP-unknown may-have-sent and prior A-1; checkpoint stale or absent."
+    },
+    {
+      "case_id": "P0-SOURCE-002",
+      "active_spec_classification": "G",
+      "contract_type": "active_spec_gap_proposal",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Keep normal Evidence session-only. Propose a separate synthetic-fixture persistence lane, isolated from personal sources and the execution-ledger rehearsal copy. Only in that lane, close and reopen the selected protected store and require byte-identical fixture bytes and digest. Real sources stay blocked until F13 qualifies.",
+      "independent_expected_result": "Independent byte comparison across store close/reopen matches every byte, including CRLF and multibyte UTF-8; recomputed digest matches. Missing, corrupt, or unqualified storage blocks instead of initializing empty.",
+      "independent_oracle_observation": "Read fixture bytes independently, reopen with a new store handle/process, export through the store contract, compare byte arrays, recompute digest.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/storage/privatepersonal",
+          "function": "TestP0Source002",
+          "focus": "Synthetic-only exact-byte close/reopen through protected store"
+        },
+        "companion": [
+          {
+            "package": "./internal/experience/api",
+            "function": "TestP0Source002Consumer",
+            "focus": "Product source consumer reads retained synthetic fixture"
+          }
+        ],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Requires an explicit active-spec exception and exact candidate adoption; does not qualify durable Continuity or authorize real-source storage.",
+      "open_action": "Review the proposed fixture-only exception; no storage engine choice is implied.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only bytes: A CRLF e-acute LF; close/reopen boundary."
+    },
+    {
+      "case_id": "P0-SOURCE-010",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [
+        "R-015"
+      ],
+      "anchor_boundary": "Listed inherited anchors only; proposal is not an anchor.",
+      "observable_contract": "A correction appends a new assertion version linked to exact source digest/span and prior version. Prior assertion and source remain addressable in the session; only the corrected version is current. Process exit still clears session records.",
+      "independent_expected_result": "Independent snapshots show unchanged bytes, both assertion versions and valid lineage; old version is not current and no operation uses it.",
+      "independent_oracle_observation": "Compare pre/post snapshots and independently verify source digest/span, version IDs, supersession link, and current-authority query.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/evidence",
+          "function": "TestP0Source010",
+          "focus": "Lineage correction preserves prior source and assertion history"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Session lineage only; no durable-history, backup, or secure-deletion claim.",
+      "open_action": "No separate owner choice is recorded; exact packet adoption and later storage qualification remain.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only S-1; A-1 at 100.00/month; correction A-2 at 125.00/month."
+    },
+    {
+      "case_id": "P0-TEMPORAL-001",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [
+        "R-005",
+        "R-010"
+      ],
+      "anchor_boundary": "Listed inherited anchors only; proposal is not an anchor.",
+      "observable_contract": "An amendment changing any bound source/assertion version makes the old approval stale before durable entry. No approval consumption, attempt, provider-call record, or transport entry occurs.",
+      "independent_expected_result": "Old approval is rejected; changed version is visible; persisted approval/attempt state does not advance; fake transport count is zero.",
+      "independent_oracle_observation": "Compare independent approval/operation/event snapshots and inspect fake transport counter.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/execution",
+          "function": "TestP0Temporal001",
+          "focus": "Amendment invalidates an old approval before transport"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Proves only the tested transaction fence and fake transport boundary.",
+      "open_action": "R-018-style fencing and exact packet remain unadopted.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only OP-1 approved at 10000 minor units; amendment changes linked assertion to 12500."
+    },
+    {
+      "case_id": "P0-TEMPORAL-005",
+      "active_spec_classification": "P",
+      "contract_type": "proof_boundary_refinement",
+      "approved_anchor_ids": [],
+      "anchor_boundary": "No directly applicable approved anchor; exact candidate adoption is required.",
+      "observable_contract": "Retraction removes one exact assertion version from current authority and conflict/preview results while preserving its source, historical assertion and linked retraction event.",
+      "independent_expected_result": "Current query excludes the retracted version; historical query retains source/assertion/event; no claim says bytes were erased.",
+      "independent_oracle_observation": "Read current authority and history independently; compare source bytes and prior version to pre-retraction snapshot.",
+      "proposed_test_mapping": {
+        "primary": {
+          "package": "./internal/evidence",
+          "function": "TestP0Temporal005",
+          "focus": "Retraction removes current authority and retains history"
+        },
+        "companion": [],
+        "registration": "PROPOSED_UNREGISTERED",
+        "execution": "BLOCKED_UNTIL_EXACT_PACKET_ADOPTION_AND_PREFLIGHT"
+      },
+      "acceptance_limit": "Session retraction only; not durable or cryptographic erasure.",
+      "open_action": "Preserve active session boundary; adopt packet before mapped testing.",
+      "existing_owner_choice_open": null,
+      "synthetic_fixture": "synthetic-only source S-1 and assertion A-1 receive exact retraction RET-1."
+    }
+  ],
+  "owner_actions": [
+    {
+      "action_id": "ADOPT-P0-V1.5",
+      "required": true,
+      "description": "Review/adopt this exact candidate before any mapped P0 test is registered or run."
+    },
+    {
+      "action_id": "PRIVACY-002-CHECKPOINT",
+      "required": false,
+      "description": "The existing local-only versus opt-in remote monotonic-witness choice remains open for the later storage milestone."
+    },
+    {
+      "action_id": "MODEL-ORACLE-ADOPTION",
+      "required": false,
+      "description": "The separate model-oracle corpus remains NOT_REVIEWED and requires its own exact-digest adoption."
+    }
+  ],
+  "statement": "Proposed contracts, independent expected results, and test mappings for five G and twelve P rows. No manifest expectation, adopted index, settled choice, case state, registration, or provider capability changes."
+}

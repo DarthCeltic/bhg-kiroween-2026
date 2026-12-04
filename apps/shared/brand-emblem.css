@@ -1,0 +1,21 @@
+.bhg-brand-emblem {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  overflow: hidden;
+  border: 1px solid rgba(238, 233, 222, .16);
+  border-radius: 5px;
+  background: #050607;
+}
+
+.bhg-brand-emblem img {
+  position: absolute;
+  top: -9px;
+  left: -24px;
+  display: block;
+  width: 90px;
+  max-width: none;
+  height: 90px;
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+if command -v python >/dev/null 2>&1; then
+  exec python scripts/check_text_integrity.py
+fi
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 scripts/check_text_integrity.py
+fi
+echo "Text integrity gate requires Python 3." >&2
+exit 2

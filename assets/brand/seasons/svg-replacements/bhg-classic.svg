@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">BHG context house</title>
+  <desc id="desc">A roofline sheltering three connected records in a calm green and copper palette.</desc>
+  <rect x="14" y="14" width="228" height="228" rx="28" fill="#101514" stroke="#52675d" stroke-width="2" />
+  <path d="M37 105 128 35l91 70" fill="none" stroke="#a8d4c2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M55 103v105h146V103" fill="#17221f" stroke="#82927b" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="128" cy="81" r="12" fill="#c39a74" />
+  <path d="M128 94v12m-41 0h82m-82 0v8m82-8v8" fill="none" stroke="#c39a74" stroke-width="3" stroke-linecap="round" />
+  <rect x="75" y="116" width="106" height="20" rx="5" fill="#20352c" stroke="#a8d4c2" stroke-width="2" />
+  <rect x="75" y="148" width="106" height="20" rx="5" fill="#243d32" stroke="#82927b" stroke-width="2" />
+  <rect x="75" y="180" width="106" height="20" rx="5" fill="#20352c" stroke="#c39a74" stroke-width="2" />
+  <circle cx="89" cy="126" r="3.5" fill="#e8d8c7" />
+  <circle cx="89" cy="158" r="3.5" fill="#e8d8c7" />
+  <circle cx="89" cy="190" r="3.5" fill="#e8d8c7" />
+  <path d="M101 126h61m-61 32h61m-61 32h61" fill="none" stroke="#c39a74" stroke-width="2.5" stroke-linecap="round" />
+</svg>

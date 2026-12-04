@@ -1,0 +1,192 @@
+.bhg-paypal-payment-experience {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--bhg-border, #52605f) 74%, transparent);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, color-mix(in srgb, #173c36 18%, #141b1a), #101615 80%);
+  color: var(--bhg-text, #f3eee5);
+}
+
+.bhg-paypal-payment-experience__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-payment-experience__header h2 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+.bhg-paypal-payment-experience__eyebrow {
+  margin: 0;
+  color: #a9c4b7;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.bhg-paypal-payment-experience__badge {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #c6aa70;
+  border-radius: 999px;
+  color: #e5cc94;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-payment-experience__disclosure,
+.bhg-paypal-payment-experience__boundary,
+.bhg-paypal-payment-experience__omissions {
+  margin: 0;
+  color: #c8d0c9;
+  line-height: 1.55;
+}
+
+.bhg-paypal-payment-experience__scope {
+  padding: 0.9rem 1rem;
+  border-left: 3px solid #d5b36b;
+  border-radius: 0.5rem;
+  background: #201e19;
+}
+
+.bhg-paypal-payment-experience__scope p {
+  margin: 0.25rem 0 0.6rem;
+  line-height: 1.5;
+}
+
+.bhg-paypal-payment-experience__scope ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.4rem 0 0.7rem;
+  padding-left: 1.2rem;
+}
+
+.bhg-paypal-payment-experience code {
+  overflow-wrap: anywhere;
+  color: #edd49b;
+  font-size: 0.88em;
+}
+
+.bhg-paypal-payment-experience__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: #e0e5de;
+  line-height: 1.45;
+}
+
+.bhg-paypal-payment-experience__confirm input {
+  margin-top: 0.25rem;
+  accent-color: #c6a45e;
+}
+
+.bhg-paypal-payment-experience > button {
+  justify-self: start;
+  min-height: 2.7rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #dec37f;
+  border-radius: 0.65rem;
+  background: #c29b4b;
+  color: #1a1b17;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bhg-paypal-payment-experience > button:disabled {
+  border-color: #424a45;
+  background: #343b37;
+  color: #929a94;
+  cursor: not-allowed;
+}
+
+.bhg-paypal-payment-experience__omissions {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #39433e;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.bhg-paypal-payment-experience__error {
+  margin: 0;
+  color: #ffb8a8;
+}
+
+.bhg-paypal-payment-experience__result {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid #566b60;
+  border-radius: 0.8rem;
+  background: #111815;
+}
+
+.bhg-paypal-payment-experience__result > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #d8e8d8;
+}
+
+.bhg-paypal-payment-experience__result ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bhg-paypal-payment-experience__result li {
+  padding: 0.9rem;
+  border: 1px solid #35423b;
+  border-radius: 0.7rem;
+  background: #1a211d;
+}
+
+.bhg-paypal-payment-experience__result h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+}
+
+.bhg-paypal-payment-experience__result dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.bhg-paypal-payment-experience__result dl > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.7rem;
+}
+
+.bhg-paypal-payment-experience__result dt {
+  color: #a9b4aa;
+}
+
+.bhg-paypal-payment-experience__result dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #edf0e8;
+}
+
+.bhg-paypal-payment-experience__result details {
+  padding-top: 0.75rem;
+  border-top: 1px solid #39443e;
+}
+
+@media (max-width: 38rem) {
+  .bhg-paypal-payment-experience__header,
+  .bhg-paypal-payment-experience__result > header {
+    flex-direction: column;
+  }
+
+  .bhg-paypal-payment-experience__result dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

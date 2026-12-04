@@ -1,0 +1,84 @@
+.task-context-egress-workspace {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.task-context-egress-workspace__selectors {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+}
+
+.task-context-egress-workspace__selectors label,
+.task-context-egress-workspace__choices label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.task-context-egress-workspace__selectors label {
+  flex-direction: column;
+}
+
+.task-context-egress-workspace__selectors select,
+.task-context-egress-workspace__selectors input {
+  width: 100%;
+  min-height: 2.6rem;
+}
+
+.task-context-egress-workspace__choices {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 16rem;
+  overflow: auto;
+  padding: 0.85rem;
+  border: 1px solid var(--wb-line, #d7ddd8);
+  border-radius: 0.8rem;
+}
+
+.task-context-egress-workspace__choices label {
+  line-height: 1.45;
+}
+
+.task-context-egress-workspace__choices input {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+.task-context-egress-workspace__choices code {
+  overflow-wrap: anywhere;
+}
+
+.task-context-egress-workspace__error {
+  color: #8f2d25;
+}
+
+.task-context-egress-workspace__lifecycle {
+  padding: 0.75rem;
+  border-inline-start: 3px solid var(--warning-border, #b37b19);
+  background: var(--warning-surface, #fff8e8);
+}
+
+.task-context-egress-workspace__limit {
+  margin: 0;
+  color: var(--wb-muted, #5d6962);
+  font-size: 0.9rem;
+}
+
+.wb-agent-context-egress details > summary {
+  display: grid;
+  gap: 0.3rem;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.wb-agent-context-egress details > summary strong {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .task-context-egress-workspace__selectors {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,73 @@
+.passport-capsule-local-comparison {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--wb-border, #d9e0e7);
+  border-radius: 0.75rem;
+  background: var(--wb-surface, #fff);
+}
+
+.passport-capsule-local-comparison header p,
+.passport-capsule-local-comparison h3,
+.passport-capsule-local-comparison p,
+.passport-capsule-local-comparison dl,
+.passport-capsule-local-comparison ul {
+  margin: 0;
+}
+
+.passport-capsule-local-comparison__eyebrow {
+  color: var(--wb-muted, #526171);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.passport-capsule-local-comparison__revisions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.passport-capsule-local-comparison__revisions div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.passport-capsule-local-comparison__revisions dt,
+.passport-capsule-local-comparison__rows small {
+  color: var(--wb-muted, #526171);
+  font-size: 0.82rem;
+}
+
+.passport-capsule-local-comparison__rows {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.passport-capsule-local-comparison__rows li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--wb-border, #d9e0e7);
+  border-radius: 0.5rem;
+}
+
+.passport-capsule-local-comparison__rows li[data-outcome="conflict"] {
+  border-color: var(--wb-warning-border, #b97818);
+}
+
+.passport-capsule-local-comparison__state,
+.passport-capsule-local-comparison__boundary {
+  color: var(--wb-muted, #526171);
+  font-size: 0.9rem;
+}
+
+.passport-capsule-local-comparison__state.is-blocked {
+  color: var(--wb-danger, #8b2635);
+}
+
+.passport-capsule-local-comparison__boundary {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--wb-border, #d9e0e7);
+}

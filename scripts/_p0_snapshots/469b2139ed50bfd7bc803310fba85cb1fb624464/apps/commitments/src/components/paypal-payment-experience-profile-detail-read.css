@@ -1,0 +1,157 @@
+.bhg-paypal-payment-experience-detail {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid rgba(151, 180, 180, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(20, 34, 36, 0.96), rgba(14, 21, 24, 0.96));
+  color: #edf4f2;
+}
+
+.bhg-paypal-payment-experience-detail__header,
+.bhg-paypal-payment-experience-detail__result-head,
+.bhg-paypal-payment-experience-detail__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bhg-paypal-payment-experience-detail__eyebrow {
+  margin: 0 0 0.25rem;
+  color: #8db5ad;
+  font-size: 0.67rem;
+  letter-spacing: 0.12em;
+}
+
+.bhg-paypal-payment-experience-detail h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.bhg-paypal-payment-experience-detail__badge {
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(123, 188, 161, 0.4);
+  border-radius: 999px;
+  color: #9fe0bc;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.bhg-paypal-payment-experience-detail__disclosure,
+.bhg-paypal-payment-experience-detail__scope,
+.bhg-paypal-payment-experience-detail__omissions,
+.bhg-paypal-payment-experience-detail__actions span,
+.bhg-paypal-payment-experience-detail__boundary {
+  color: #bdcbc8;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.bhg-paypal-payment-experience-detail__scope {
+  padding: 0.75rem;
+  border-left: 3px solid #c78c55;
+  border-radius: 4px 9px 9px 4px;
+  background: rgba(199, 140, 85, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-payment-experience-detail code {
+  color: #e3c99a;
+  font-size: 0.76rem;
+}
+
+.bhg-paypal-payment-experience-detail__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: #e0e8e5;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.bhg-paypal-payment-experience-detail__confirm input {
+  margin-top: 0.12rem;
+  accent-color: #7bc6a3;
+}
+
+.bhg-paypal-payment-experience-detail__actions button {
+  padding: 0.58rem 0.82rem;
+  border: 1px solid rgba(123, 198, 163, 0.42);
+  border-radius: 9px;
+  background: #1c4639;
+  color: #f3fff8;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.bhg-paypal-payment-experience-detail__actions button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.bhg-paypal-payment-experience-detail__result {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(123, 198, 163, 0.25);
+  border-radius: 12px;
+  background: rgba(18, 37, 31, 0.52);
+}
+
+.bhg-paypal-payment-experience-detail__result-head span {
+  color: #9fe0bc;
+  font-size: 0.78rem;
+}
+
+.bhg-paypal-payment-experience-detail__result dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.bhg-paypal-payment-experience-detail__result dl div {
+  padding: 0.55rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.bhg-paypal-payment-experience-detail__result dt {
+  color: #8db5ad;
+  font-size: 0.68rem;
+}
+
+.bhg-paypal-payment-experience-detail__result dd {
+  margin: 0.16rem 0 0;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-payment-experience-detail__receipt {
+  margin: 0;
+  color: #aab9b5;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-payment-experience-detail__boundary {
+  margin: 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(151, 180, 180, 0.14);
+}
+
+.bhg-paypal-payment-experience-detail__error {
+  margin: 0;
+  color: #ffb3a9;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 580px) {
+  .bhg-paypal-payment-experience-detail__header,
+  .bhg-paypal-payment-experience-detail__actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

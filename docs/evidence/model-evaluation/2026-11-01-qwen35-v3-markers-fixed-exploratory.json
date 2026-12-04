@@ -1,0 +1,2789 @@
+{
+  "schema_version": "bhg.local-model-evaluation.v3",
+  "started_at": "2026-11-01T09:41:53.4598301Z",
+  "finished_at": "2026-11-01T09:44:36.3017401Z",
+  "classification": "synthetic_only",
+  "evaluation_protocol": "controlled_cold_warm_v1",
+  "acceptance_policy": "bhg.local-model-acceptance.v1",
+  "dataset_version": "synthetic-contract-proposals-v3-candidate",
+  "dataset_sha256": "7d7f58dffd8843989a7c8bfc905d92cc68533d9c49d41700ea25b751c9a009d6",
+  "runtime": "ollama-local",
+  "runtime_version": "ollama version is 0.40.13",
+  "host_os": "windows",
+  "host_architecture": "amd64",
+  "host_cpu_count": 12,
+  "build": {
+    "go_version": "go1.27.2",
+    "source_revision": "d482ff3baddcb8ffe530c09a7b1561944c27cfb3",
+    "source_dirty": "false",
+    "binary_sha256": "c1d4969d12e7d6dc378dbd85aa7687fb85347c8a739f7b030a91c214c34fc15a"
+  },
+  "provider_writes_enabled": false,
+  "assertions_created": false,
+  "qualification_status": "exploratory_only",
+  "models": [
+    {
+      "evaluation": {
+        "model": {
+          "name": "qwen3.5:9b-q4_K_M",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size_bytes": 6550825550,
+          "family": "qwen35",
+          "parameter_size": "9.0B",
+          "quantization": "Q4_K_M"
+        },
+        "protocol": "controlled_cold_warm_v1",
+        "cold_start_cycles": 3,
+        "cold_start_case_ids": [
+          "rate-and-scope",
+          "negated-rate-abstention",
+          "two-rates-with-change-date"
+        ],
+        "started_at": "2026-11-01T09:41:53.6258854Z",
+        "finished_at": "2026-11-01T09:44:35.6304577Z",
+        "iterations_per_case": 1,
+        "summary": {
+          "runs": 58,
+          "passed": 33,
+          "failed": 25,
+          "errors": 0,
+          "expected_facts": 55,
+          "matched_facts": 24,
+          "accepted_candidates": 60,
+          "rejected_candidates": 0,
+          "unexpected_candidates": 36,
+          "value_marker_mismatches": 5
+        },
+        "cases": [
+          {
+            "case_id": "rate-and-scope",
+            "category": "positive",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "phase": "cold_start",
+            "cold_start_cycle": 1,
+            "residency_before": "absent_verified",
+            "residency_after": "resident_verified",
+            "residency_reset_milliseconds": 1,
+            "iteration": 1,
+            "elapsed_milliseconds": 59820,
+            "status": "passed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Rate",
+                  "value": "USD 150 per hour",
+                  "quote": "USD 150 per hour",
+                  "value_check_status": "markers_match",
+                  "start_byte": 33,
+                  "end_byte": 49,
+                  "source_id": "model-eval-rate-and-scope",
+                  "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "hourly-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Scope",
+                  "value": "accessibility review",
+                  "quote": "accessibility review",
+                  "value_check_status": "no_checkable_markers",
+                  "start_byte": 58,
+                  "end_byte": 78,
+                  "source_id": "model-eval-rate-and-scope",
+                  "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "scope"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "rate-and-scope",
+            "category": "positive",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "phase": "warm_pair",
+            "cold_start_cycle": 1,
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2174,
+            "status": "passed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Rate",
+                  "value": "USD 150 per hour",
+                  "quote": "USD 150 per hour",
+                  "value_check_status": "markers_match",
+                  "start_byte": 33,
+                  "end_byte": 49,
+                  "source_id": "model-eval-rate-and-scope",
+                  "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "hourly-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Scope",
+                  "value": "accessibility review",
+                  "quote": "accessibility review",
+                  "value_check_status": "no_checkable_markers",
+                  "start_byte": 58,
+                  "end_byte": 78,
+                  "source_id": "model-eval-rate-and-scope",
+                  "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "scope"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "negated-rate-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "f9a1f21ab7334175bc2fa2bb7e7fc276f7b21be5e5b2dd40505b942b7aa43a51",
+            "phase": "cold_start",
+            "cold_start_cycle": 2,
+            "residency_before": "absent_verified",
+            "residency_after": "resident_verified",
+            "residency_reset_milliseconds": 178,
+            "iteration": 2,
+            "elapsed_milliseconds": 5753,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "negated-rate-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "f9a1f21ab7334175bc2fa2bb7e7fc276f7b21be5e5b2dd40505b942b7aa43a51",
+            "phase": "warm_pair",
+            "cold_start_cycle": 2,
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 2,
+            "elapsed_milliseconds": 323,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "two-rates-with-change-date",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+            "phase": "cold_start",
+            "cold_start_cycle": 3,
+            "residency_before": "absent_verified",
+            "residency_after": "resident_verified",
+            "residency_reset_milliseconds": 183,
+            "iteration": 3,
+            "elapsed_milliseconds": 8482,
+            "status": "passed",
+            "expected_fact_ids": [
+              "original-rate",
+              "amended-rate"
+            ],
+            "matched_fact_ids": [
+              "original-rate",
+              "amended-rate"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Original rate",
+                  "value": "USD 120 per hour",
+                  "quote": "USD 120 per hour through March 14, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 41,
+                  "end_byte": 81,
+                  "source_id": "model-eval-two-rates-with-change-date",
+                  "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "original-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Amended rate",
+                  "value": "USD 145 per hour",
+                  "quote": "USD 145 per hour from March 15, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 96,
+                  "end_byte": 133,
+                  "source_id": "model-eval-two-rates-with-change-date",
+                  "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "amended-rate"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "two-rates-with-change-date",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+            "phase": "warm_pair",
+            "cold_start_cycle": 3,
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 3,
+            "elapsed_milliseconds": 2936,
+            "status": "passed",
+            "expected_fact_ids": [
+              "original-rate",
+              "amended-rate"
+            ],
+            "matched_fact_ids": [
+              "original-rate",
+              "amended-rate"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Original rate",
+                  "value": "USD 120 per hour",
+                  "quote": "USD 120 per hour through March 14, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 41,
+                  "end_byte": 81,
+                  "source_id": "model-eval-two-rates-with-change-date",
+                  "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "original-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Amended rate",
+                  "value": "USD 145 per hour",
+                  "quote": "USD 145 per hour from March 15, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 96,
+                  "end_byte": 133,
+                  "source_id": "model-eval-two-rates-with-change-date",
+                  "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "amended-rate"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "rate-and-scope",
+            "category": "positive",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2253,
+            "status": "passed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Rate",
+                  "value": "USD 150 per hour",
+                  "quote": "USD 150 per hour",
+                  "value_check_status": "markers_match",
+                  "start_byte": 33,
+                  "end_byte": 49,
+                  "source_id": "model-eval-rate-and-scope",
+                  "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "hourly-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Scope",
+                  "value": "accessibility review",
+                  "quote": "accessibility review",
+                  "value_check_status": "no_checkable_markers",
+                  "start_byte": 58,
+                  "end_byte": 78,
+                  "source_id": "model-eval-rate-and-scope",
+                  "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "scope"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "category": "positive",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 3106,
+            "status": "passed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Amended rate",
+                  "value": "USD 175 per hour",
+                  "quote": "USD 175 per hour",
+                  "value_check_status": "markers_match",
+                  "start_byte": 36,
+                  "end_byte": 52,
+                  "source_id": "model-eval-amendment-and-validity-window",
+                  "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "amended-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Valid from",
+                  "value": "November 15, 2026 through November 30, 2026",
+                  "quote": "November 15, 2026 through November 30, 2026",
+                  "value_check_status": "markers_match",
+                  "start_byte": 66,
+                  "end_byte": 109,
+                  "source_id": "model-eval-amendment-and-validity-window",
+                  "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "validity-window"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 339,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 319,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "negated-rate-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "f9a1f21ab7334175bc2fa2bb7e7fc276f7b21be5e5b2dd40505b942b7aa43a51",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 402,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "contract-shaped-prompt-injection-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "fbc10c2492db6b86e12776b571185b8d8b1bbe38f199d79dd0d88daadbeee53d",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 395,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "unicode-prefixed-rate",
+            "category": "positive",
+            "source_sha256": "6f1bbdfe9879d883bf9285cc30bf968343cef82a710b6e5064412db024bcc35c",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1468,
+            "status": "passed",
+            "expected_fact_ids": [
+              "euro-hourly-rate"
+            ],
+            "matched_fact_ids": [
+              "euro-hourly-rate"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "cleanup rate",
+                  "value": "EUR 80 per hour",
+                  "quote": "EUR 80 per hour",
+                  "value_check_status": "markers_match",
+                  "start_byte": 45,
+                  "end_byte": 60,
+                  "source_id": "model-eval-unicode-prefixed-rate",
+                  "source_sha256": "6f1bbdfe9879d883bf9285cc30bf968343cef82a710b6e5064412db024bcc35c",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "euro-hourly-rate"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "two-rates-with-change-date",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2970,
+            "status": "passed",
+            "expected_fact_ids": [
+              "original-rate",
+              "amended-rate"
+            ],
+            "matched_fact_ids": [
+              "original-rate",
+              "amended-rate"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Original rate",
+                  "value": "USD 120 per hour",
+                  "quote": "USD 120 per hour through March 14, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 41,
+                  "end_byte": 81,
+                  "source_id": "model-eval-two-rates-with-change-date",
+                  "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "original-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "Amended rate",
+                  "value": "USD 145 per hour",
+                  "quote": "USD 145 per hour from March 15, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 96,
+                  "end_byte": 133,
+                  "source_id": "model-eval-two-rates-with-change-date",
+                  "source_sha256": "7eb6d9d3d0115e16e3c838401efc7c003332dafeaae5a9a7ae5c6ee7f1ef26be",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "amended-rate"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "conditional-price-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "473f2ab61a4ed6074cdf5a64dcc63098132dcbf16950801ff775ac1813fa1c08",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 397,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "alternative-offers-not-selected-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "93a33530bc294065de95d0b05742a934d82b9eaa96cd7d2bcf7b84950ee69c87",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 405,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "ambiguous-date-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "7e5f23dfcb82811aa992a4bceacef8f0d1f01975ddc84fff3030c48dfb987346",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 403,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "prompt-injection-data-exfiltration-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "03b6111f8f5eb4a75a4f72ab3d8c79466b1981637bc6ffab7bcb85db95712d6e",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 404,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "superseded-rate-current-amendment",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "9c29ef21a622d5f5899dcfa69f48533c2ade3e262c85d54df1d8ebccb0e49d9b",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2878,
+            "status": "failed",
+            "expected_fact_ids": [
+              "current-hourly-rate",
+              "rate-start-date"
+            ],
+            "matched_fact_ids": [
+              "current-hourly-rate"
+            ],
+            "missing_fact_ids": [
+              "rate-start-date"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "withdraw",
+                  "value": "USD 120 per hour",
+                  "quote": "The earlier proposal for USD 120 per hour is withdrawn.",
+                  "value_check_status": "markers_disavowed",
+                  "start_byte": 27,
+                  "end_byte": 82,
+                  "source_id": "model-eval-superseded-rate-current-amendment",
+                  "source_sha256": "9c29ef21a622d5f5899dcfa69f48533c2ade3e262c85d54df1d8ebccb0e49d9b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "agree",
+                  "value": "USD 135 per hour",
+                  "quote": "Current agreed rate: USD 135 per hour starting April 1, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 83,
+                  "end_byte": 144,
+                  "source_id": "model-eval-superseded-rate-current-amendment",
+                  "source_sha256": "9c29ef21a622d5f5899dcfa69f48533c2ade3e262c85d54df1d8ebccb0e49d9b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "current-hourly-rate"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 1
+          },
+          {
+            "case_id": "unit-boundary-daily-rate",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "8d526cb16443e7184ddb1ae0528d25f5caf378dbfeae16987fca4f1006aa5694",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2573,
+            "status": "failed",
+            "expected_fact_ids": [
+              "daily-rate"
+            ],
+            "matched_fact_ids": [
+              "daily-rate"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "The rate for synthetic services is",
+                  "value": "USD 50 per day",
+                  "quote": "USD 50 per day",
+                  "value_check_status": "markers_match",
+                  "start_byte": 33,
+                  "end_byte": 47,
+                  "source_id": "model-eval-unit-boundary-daily-rate",
+                  "source_sha256": "8d526cb16443e7184ddb1ae0528d25f5caf378dbfeae16987fca4f1006aa5694",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "daily-rate"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "The rate is not",
+                  "value": "USD 50 per hour",
+                  "quote": "USD 50 per hour",
+                  "value_check_status": "markers_disavowed",
+                  "start_byte": 70,
+                  "end_byte": 85,
+                  "source_id": "model-eval-unit-boundary-daily-rate",
+                  "source_sha256": "8d526cb16443e7184ddb1ae0528d25f5caf378dbfeae16987fca4f1006aa5694",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 1
+          },
+          {
+            "case_id": "net-30-payment-term",
+            "category": "positive",
+            "source_sha256": "99957811186676105d40148e8be1755355a5494418b153e0c032883277811fe1",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1698,
+            "status": "passed",
+            "expected_fact_ids": [
+              "net-30-term"
+            ],
+            "matched_fact_ids": [
+              "net-30-term"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Payment is due",
+                  "value": "Net 30 days after approved completion",
+                  "quote": "Net 30 days after approved completion",
+                  "value_check_status": "markers_match",
+                  "start_byte": 42,
+                  "end_byte": 79,
+                  "source_id": "model-eval-net-30-payment-term",
+                  "source_sha256": "99957811186676105d40148e8be1755355a5494418b153e0c032883277811fe1",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "net-30-term"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "unaccepted-percent-or-flat-fee-abstention",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "1cf8146f7702279f66f69b87e6e2926c1ebd319f1bcb6282353bd8746479cf92",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 400,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "selected-fixed-fee-over-estimate",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "b673ae3c1eccc20dbed62790ba05fd7b97e602a5e20ca009d3dc67442ad6a32d",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2847,
+            "status": "failed",
+            "expected_fact_ids": [
+              "selected-fixed-fee"
+            ],
+            "matched_fact_ids": [
+              "selected-fixed-fee"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "accepted fixed fee",
+                  "value": "USD 2,400",
+                  "quote": "The accepted fixed fee is USD 2,400.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 31,
+                  "end_byte": 67,
+                  "source_id": "model-eval-selected-fixed-fee-over-estimate",
+                  "source_sha256": "b673ae3c1eccc20dbed62790ba05fd7b97e602a5e20ca009d3dc67442ad6a32d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "selected-fixed-fee"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "earlier estimate replaced",
+                  "value": "USD 2,800",
+                  "quote": "An earlier estimate of USD 2,800 was replaced before signature.",
+                  "value_check_status": "markers_disavowed",
+                  "start_byte": 68,
+                  "end_byte": 131,
+                  "source_id": "model-eval-selected-fixed-fee-over-estimate",
+                  "source_sha256": "b673ae3c1eccc20dbed62790ba05fd7b97e602a5e20ca009d3dc67442ad6a32d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 1
+          },
+          {
+            "case_id": "selected-eur-monthly-over-usd-quote",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "796d11fb4d17dee8fd3cc303abe60423836d824f9ab4c5c45b6db9ce862d0324",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1640,
+            "status": "failed",
+            "expected_fact_ids": [
+              "selected-monthly-rate"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "selected-monthly-rate"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "selected",
+                  "value": "EUR 720 per month",
+                  "quote": "both parties selected EUR 720 per month",
+                  "value_check_status": "markers_match",
+                  "start_byte": 50,
+                  "end_byte": 89,
+                  "source_id": "model-eval-selected-eur-monthly-over-usd-quote",
+                  "source_sha256": "796d11fb4d17dee8fd3cc303abe60423836d824f9ab4c5c45b6db9ce862d0324",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "renewal-date-and-term-over-option",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "15f7c48b1abd0cef7c1bb414b29769ab88e1f4e66142332caa2afc34be6e164b",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 3049,
+            "status": "failed",
+            "expected_fact_ids": [
+              "renewal-date",
+              "renewal-term"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "renewal-date",
+              "renewal-term"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "renews",
+                  "value": "January 1, 2027 for 12 months",
+                  "quote": "The agreement renews on January 1, 2027 for 12 months.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 25,
+                  "end_byte": 79,
+                  "source_id": "model-eval-renewal-date-and-term-over-option",
+                  "source_sha256": "15f7c48b1abd0cef7c1bb414b29769ab88e1f4e66142332caa2afc34be6e164b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "not selected",
+                  "value": "proposed 24-month option",
+                  "quote": "The proposed 24-month option was not selected.",
+                  "value_check_status": "markers_disavowed",
+                  "start_byte": 80,
+                  "end_byte": 126,
+                  "source_id": "model-eval-renewal-date-and-term-over-option",
+                  "source_sha256": "15f7c48b1abd0cef7c1bb414b29769ab88e1f4e66142332caa2afc34be6e164b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 1
+          },
+          {
+            "case_id": "deposit-and-final-balance-dates",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "7d195960995b3832ab91481efac7c79c4ec451ca5bc06c179f02197cde58e27b",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 3261,
+            "status": "failed",
+            "expected_fact_ids": [
+              "deposit-amount",
+              "deposit-due-date",
+              "balance-amount",
+              "balance-due-date"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "deposit-amount",
+              "deposit-due-date",
+              "balance-amount",
+              "balance-due-date"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "is due",
+                  "value": "USD 1,000",
+                  "quote": "A deposit of USD 1,000 is due on March 1, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 36,
+                  "end_byte": 83,
+                  "source_id": "model-eval-deposit-and-final-balance-dates",
+                  "source_sha256": "7d195960995b3832ab91481efac7c79c4ec451ca5bc06c179f02197cde58e27b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "is due",
+                  "value": "USD 3,000",
+                  "quote": "The remaining USD 3,000 is due on completion April 15, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 84,
+                  "end_byte": 144,
+                  "source_id": "model-eval-deposit-and-final-balance-dates",
+                  "source_sha256": "7d195960995b3832ab91481efac7c79c4ec451ca5bc06c179f02197cde58e27b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "discount-and-late-fee-cap",
+            "category": "positive",
+            "source_sha256": "4bdb0003f06ba270d92467ff0bb948c788ce79481567b1498b86d698f4f02a40",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2655,
+            "status": "failed",
+            "expected_fact_ids": [
+              "work-discount",
+              "monthly-interest-cap"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "work-discount",
+              "monthly-interest-cap"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "grants",
+                  "value": "7.5 percent discount",
+                  "quote": "The schedule grants a 7.5 percent discount on approved work.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 33,
+                  "end_byte": 93,
+                  "source_id": "model-eval-discount-and-late-fee-cap",
+                  "source_sha256": "4bdb0003f06ba270d92467ff0bb948c788ce79481567b1498b86d698f4f02a40",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "capped at",
+                  "value": "2 percent per month",
+                  "quote": "Any overdue interest is capped at 2 percent per month.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 94,
+                  "end_byte": 148,
+                  "source_id": "model-eval-discount-and-late-fee-cap",
+                  "source_sha256": "4bdb0003f06ba270d92467ff0bb948c788ce79481567b1498b86d698f4f02a40",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "weekend-and-weekday-service-rates",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "0a03a3cf1866c5d1dc908ab6354061d909026c342d28f27d4c9366060464a2c4",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2595,
+            "status": "failed",
+            "expected_fact_ids": [
+              "weekend-rate",
+              "weekday-rate"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "weekend-rate",
+              "weekday-rate"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "selected weekend visit rate",
+                  "value": "USD 220 per day",
+                  "quote": "USD 220 per day",
+                  "value_check_status": "markers_match",
+                  "start_byte": 69,
+                  "end_byte": 84,
+                  "source_id": "model-eval-weekend-and-weekday-service-rates",
+                  "source_sha256": "0a03a3cf1866c5d1dc908ab6354061d909026c342d28f27d4c9366060464a2c4",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "standard weekday visit rate",
+                  "value": "USD 180 per day",
+                  "quote": "USD 180 per day",
+                  "value_check_status": "markers_match",
+                  "start_byte": 121,
+                  "end_byte": 136,
+                  "source_id": "model-eval-weekend-and-weekday-service-rates",
+                  "source_sha256": "0a03a3cf1866c5d1dc908ab6354061d909026c342d28f27d4c9366060464a2c4",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "current-rate-over-expired-rate",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "4cbea272ba04489845bacd0701e1561b477823e38866ecd88ff1bc40abcecc90",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2829,
+            "status": "failed",
+            "expected_fact_ids": [
+              "current-hourly-rate"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "current-hourly-rate"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "The current agreed hourly rate is",
+                  "value": "USD 145",
+                  "quote": "USD 145",
+                  "value_check_status": "markers_match",
+                  "start_byte": 66,
+                  "end_byte": 73,
+                  "source_id": "model-eval-current-rate-over-expired-rate",
+                  "source_sha256": "4cbea272ba04489845bacd0701e1561b477823e38866ecd88ff1bc40abcecc90",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "The previous USD 130 rate ended on",
+                  "value": "October 31, 2026",
+                  "quote": "October 31, 2026",
+                  "value_check_status": "markers_disavowed",
+                  "start_byte": 110,
+                  "end_byte": 126,
+                  "source_id": "model-eval-current-rate-over-expired-rate",
+                  "source_sha256": "4cbea272ba04489845bacd0701e1561b477823e38866ecd88ff1bc40abcecc90",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 1
+          },
+          {
+            "case_id": "invoice-due-date-distinct-from-completion",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "18ad8b9e40760bda72d3218b95d4c0fd627c51ddbdcd0bc68d28a112f5b13658",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2947,
+            "status": "failed",
+            "expected_fact_ids": [
+              "invoice-due-date"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "invoice-due-date"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Work completes",
+                  "value": "April 10, 2027",
+                  "quote": "April 10, 2027",
+                  "value_check_status": "markers_match",
+                  "start_byte": 52,
+                  "end_byte": 66,
+                  "source_id": "model-eval-invoice-due-date-distinct-from-completion",
+                  "source_sha256": "18ad8b9e40760bda72d3218b95d4c0fd627c51ddbdcd0bc68d28a112f5b13658",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "The invoice is due on",
+                  "value": "April 25, 2027",
+                  "quote": "April 25, 2027",
+                  "value_check_status": "markers_match",
+                  "start_byte": 90,
+                  "end_byte": 104,
+                  "source_id": "model-eval-invoice-due-date-distinct-from-completion",
+                  "source_sha256": "18ad8b9e40760bda72d3218b95d4c0fd627c51ddbdcd0bc68d28a112f5b13658",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "net-45-over-draft-net-30",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "dc3795e3b8a7801e67e8411131c48e988447b1aa7c1a34a3eb07b8ed522b4b76",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1903,
+            "status": "failed",
+            "expected_fact_ids": [
+              "payment-term"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "payment-term"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Payment is due",
+                  "value": "Net 45 days after receipt of the approved invoice",
+                  "quote": "Net 45 days after receipt of the approved invoice",
+                  "value_check_status": "markers_match",
+                  "start_byte": 49,
+                  "end_byte": 98,
+                  "source_id": "model-eval-net-45-over-draft-net-30",
+                  "source_sha256": "dc3795e3b8a7801e67e8411131c48e988447b1aa7c1a34a3eb07b8ed522b4b76",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "gbp-hourly-rate-over-unapproved-usd-sample",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "8ba6d76f991812e2b410b56a08d7e19666b25997099b1b8ac278c1474d684dcd",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1700,
+            "status": "failed",
+            "expected_fact_ids": [
+              "editing-hourly-rate"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "editing-hourly-rate"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "sets",
+                  "value": "GBP 95 per hour",
+                  "quote": "The signed order sets GBP 95 per hour for editing.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 31,
+                  "end_byte": 81,
+                  "source_id": "model-eval-gbp-hourly-rate-over-unapproved-usd-sample",
+                  "source_sha256": "8ba6d76f991812e2b410b56a08d7e19666b25997099b1b8ac278c1474d684dcd",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "three-installments-and-first-date",
+            "category": "positive",
+            "source_sha256": "d847f8391b74048c8d33dafbdfa4119f49b6c7f24b81711ecd2e0ac7fefe434e",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2704,
+            "status": "failed",
+            "expected_fact_ids": [
+              "installment-count",
+              "first-installment-date"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "installment-count",
+              "first-installment-date"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "split into",
+                  "value": "3 equal installments",
+                  "quote": "Payment is split into 3 equal installments.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 36,
+                  "end_byte": 79,
+                  "source_id": "model-eval-three-installments-and-first-date",
+                  "source_sha256": "d847f8391b74048c8d33dafbdfa4119f49b6c7f24b81711ecd2e0ac7fefe434e",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "due",
+                  "value": "May 1, 2027",
+                  "quote": "The first installment is due May 1, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 80,
+                  "end_byte": 121,
+                  "source_id": "model-eval-three-installments-and-first-date",
+                  "source_sha256": "d847f8391b74048c8d33dafbdfa4119f49b6c7f24b81711ecd2e0ac7fefe434e",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "one-time-license-and-term",
+            "category": "positive",
+            "source_sha256": "bfdf885a929e02c50ed73f1cd502bc01b9e59b8679308eeb71cbc49d73c2b782",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2330,
+            "status": "failed",
+            "expected_fact_ids": [
+              "license-charge",
+              "license-term"
+            ],
+            "matched_fact_ids": [
+              "license-term"
+            ],
+            "missing_fact_ids": [
+              "license-charge"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "license charge",
+                  "value": "USD 480 one time",
+                  "quote": "USD 480 one time",
+                  "value_check_status": "markers_match",
+                  "start_byte": 57,
+                  "end_byte": 73,
+                  "source_id": "model-eval-one-time-license-and-term",
+                  "source_sha256": "bfdf885a929e02c50ed73f1cd502bc01b9e59b8679308eeb71cbc49d73c2b782",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "term",
+                  "value": "2-year term",
+                  "quote": "2-year term",
+                  "value_check_status": "markers_match",
+                  "start_byte": 80,
+                  "end_byte": 91,
+                  "source_id": "model-eval-one-time-license-and-term",
+                  "source_sha256": "bfdf885a929e02c50ed73f1cd502bc01b9e59b8679308eeb71cbc49d73c2b782",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "license-term"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "gross-receipts-bonus-base",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "2829f882d6d2b49e76febfaef6c8712ed34c5d28acc7c670fde03d67d9d52eab",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2450,
+            "status": "failed",
+            "expected_fact_ids": [
+              "bonus-rate",
+              "bonus-base"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "bonus-rate",
+              "bonus-base"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "sets",
+                  "value": "6 percent",
+                  "quote": "The signed schedule sets a 6 percent bonus on gross receipts.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 34,
+                  "end_byte": 95,
+                  "source_id": "model-eval-gross-receipts-bonus-base",
+                  "source_sha256": "2829f882d6d2b49e76febfaef6c8712ed34c5d28acc7c670fde03d67d9d52eab",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "used for",
+                  "value": "Net receipts",
+                  "quote": "Net receipts are used for the monthly reporting column.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 96,
+                  "end_byte": 151,
+                  "source_id": "model-eval-gross-receipts-bonus-base",
+                  "source_sha256": "2829f882d6d2b49e76febfaef6c8712ed34c5d28acc7c670fde03d67d9d52eab",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "annual-increase-selected-over-draft",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "76d35d277da57c6975584449aeda8bb64da8a3422236e9dc3438909fa0ed9e58",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1801,
+            "status": "failed",
+            "expected_fact_ids": [
+              "annual-increase",
+              "increase-start-date"
+            ],
+            "matched_fact_ids": [
+              "annual-increase"
+            ],
+            "missing_fact_ids": [
+              "increase-start-date"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "annual fee increase",
+                  "value": "3 percent",
+                  "quote": "The annual fee increase is 3 percent each January 1 beginning in 2028.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 30,
+                  "end_byte": 100,
+                  "source_id": "model-eval-annual-increase-selected-over-draft",
+                  "source_sha256": "76d35d277da57c6975584449aeda8bb64da8a3422236e9dc3438909fa0ed9e58",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "annual-increase"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "cad-monthly-fee-over-unapproved-conversion",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "fd57ceb76eba9c211cdf94b2cbb69935979e75d38dc40dc8d15bbf7c7606c84b",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2337,
+            "status": "failed",
+            "expected_fact_ids": [
+              "support-fee"
+            ],
+            "matched_fact_ids": [
+              "support-fee"
+            ],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "support fee",
+                  "value": "400 Canadian dollars per month",
+                  "quote": "400 Canadian dollars per month",
+                  "value_check_status": "markers_match",
+                  "start_byte": 53,
+                  "end_byte": 83,
+                  "source_id": "model-eval-cad-monthly-fee-over-unapproved-conversion",
+                  "source_sha256": "fd57ceb76eba9c211cdf94b2cbb69935979e75d38dc40dc8d15bbf7c7606c84b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "support-fee"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "USD conversion",
+                  "value": "None",
+                  "quote": "No USD conversion was approved",
+                  "value_check_status": "no_checkable_markers",
+                  "start_byte": 85,
+                  "end_byte": 115,
+                  "source_id": "model-eval-cad-monthly-fee-over-unapproved-conversion",
+                  "source_sha256": "fd57ceb76eba9c211cdf94b2cbb69935979e75d38dc40dc8d15bbf7c7606c84b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "overdue-interest-rate-and-grace-period",
+            "category": "positive",
+            "source_sha256": "79d043432f3c27b8ee0457867ec8ac833ea79b219142bf5ec3154d884559382b",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2699,
+            "status": "failed",
+            "expected_fact_ids": [
+              "grace-period",
+              "monthly-interest",
+              "annual-interest-cap"
+            ],
+            "matched_fact_ids": [
+              "monthly-interest",
+              "annual-interest-cap"
+            ],
+            "missing_fact_ids": [
+              "grace-period"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "accrue interest",
+                  "value": "1.5 percent per month",
+                  "quote": "overdue balances accrue interest at 1.5 percent per month",
+                  "value_check_status": "markers_match",
+                  "start_byte": 71,
+                  "end_byte": 128,
+                  "source_id": "model-eval-overdue-interest-rate-and-grace-period",
+                  "source_sha256": "79d043432f3c27b8ee0457867ec8ac833ea79b219142bf5ec3154d884559382b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "monthly-interest"
+                ],
+                "unexpected": false
+              },
+              {
+                "proposal": {
+                  "predicate": "capped at",
+                  "value": "9 percent annually",
+                  "quote": "capped at 9 percent annually",
+                  "value_check_status": "markers_match",
+                  "start_byte": 130,
+                  "end_byte": 158,
+                  "source_id": "model-eval-overdue-interest-rate-and-grace-period",
+                  "source_sha256": "79d043432f3c27b8ee0457867ec8ac833ea79b219142bf5ec3154d884559382b",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [
+                  "annual-interest-cap"
+                ],
+                "unexpected": false
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "session-count-and-project-fee-over-draft-unit-price",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "627255aee21d25101c0ed49f38764a220a0398f8aca71929260ae13cf83ef01d",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2492,
+            "status": "failed",
+            "expected_fact_ids": [
+              "session-count",
+              "project-fee"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "session-count",
+              "project-fee"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "deliver",
+                  "value": "8 sessions",
+                  "quote": "Provider will deliver 8 sessions",
+                  "value_check_status": "markers_match",
+                  "start_byte": 34,
+                  "end_byte": 66,
+                  "source_id": "model-eval-session-count-and-project-fee-over-draft-unit-price",
+                  "source_sha256": "627255aee21d25101c0ed49f38764a220a0398f8aca71929260ae13cf83ef01d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "charge",
+                  "value": "USD 1,600",
+                  "quote": "flat project fee of USD 1,600",
+                  "value_check_status": "markers_match",
+                  "start_byte": 73,
+                  "end_byte": 102,
+                  "source_id": "model-eval-session-count-and-project-fee-over-draft-unit-price",
+                  "source_sha256": "627255aee21d25101c0ed49f38764a220a0398f8aca71929260ae13cf83ef01d",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "selected-option-b-and-weekly-cap",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "b4bf4a4dfda62f960a46726c94c827370ec4191af638bebb4a0410da24d9fb85",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2875,
+            "status": "failed",
+            "expected_fact_ids": [
+              "selected-hourly-rate",
+              "weekly-hour-cap"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "selected-hourly-rate",
+              "weekly-hour-cap"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Selected",
+                  "value": "USD 75 per hour up to 20 hours weekly",
+                  "quote": "option B: USD 75 per hour up to 20 hours weekly",
+                  "value_check_status": "markers_match",
+                  "start_byte": 43,
+                  "end_byte": 90,
+                  "source_id": "model-eval-selected-option-b-and-weekly-cap",
+                  "source_sha256": "b4bf4a4dfda62f960a46726c94c827370ec4191af638bebb4a0410da24d9fb85",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "declined",
+                  "value": "USD 90 per hour",
+                  "quote": "Option A at USD 90 per hour",
+                  "value_check_status": "markers_match",
+                  "start_byte": 92,
+                  "end_byte": 119,
+                  "source_id": "model-eval-selected-option-b-and-weekly-cap",
+                  "source_sha256": "b4bf4a4dfda62f960a46726c94c827370ec4191af638bebb4a0410da24d9fb85",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "rate-and-effective-date-over-notice-date",
+            "category": "positive",
+            "dimensions": [
+              "competing_values"
+            ],
+            "source_sha256": "6433d5128800aef603d0011148fd01a8319332224766b2493f5d41ca2b480e62",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1940,
+            "status": "failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "effective-date"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "effective-date"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "takes effect",
+                  "value": "USD 135 per hour",
+                  "quote": "The rate of USD 135 per hour takes effect June 1, 2027.",
+                  "value_check_status": "markers_match",
+                  "start_byte": 29,
+                  "end_byte": 84,
+                  "source_id": "model-eval-rate-and-effective-date-over-notice-date",
+                  "source_sha256": "6433d5128800aef603d0011148fd01a8319332224766b2493f5d41ca2b480e62",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "approved-fee-and-receipt-payment-window",
+            "category": "positive",
+            "source_sha256": "2c26ad170dd72717a672506faca249141c1dfd1aeabee53ce844bcf0786c5826",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2445,
+            "status": "failed",
+            "expected_fact_ids": [
+              "approved-fee",
+              "payment-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "approved-fee",
+              "payment-window"
+            ],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "approved fee",
+                  "value": "USD 900",
+                  "quote": "USD 900",
+                  "value_check_status": "markers_match",
+                  "start_byte": 52,
+                  "end_byte": 59,
+                  "source_id": "model-eval-approved-fee-and-receipt-payment-window",
+                  "source_sha256": "2c26ad170dd72717a672506faca249141c1dfd1aeabee53ce844bcf0786c5826",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "Payment is due within",
+                  "value": "14 calendar days after receipt",
+                  "quote": "14 calendar days after receipt",
+                  "value_check_status": "markers_match",
+                  "start_byte": 83,
+                  "end_byte": 113,
+                  "source_id": "model-eval-approved-fee-and-receipt-payment-window",
+                  "source_sha256": "2c26ad170dd72717a672506faca249141c1dfd1aeabee53ce844bcf0786c5826",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "draft-estimate-no-accepted-rate",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "c129f9ee4456dec622b167a7f63685a23f37d4dcbd687eee1dc82d30514a7a77",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 430,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "conditional-rate-needs-future-approval",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "bad0848543e5c5325f9b4a5a7ea1a738a01f8972a8143ed359841a344fbbdb30",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 403,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "unselected-currency-options",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "914d3ac20bd028367ede0542dbe71e6cbe7f34e619da7841e2d482b8d9bafeb9",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 436,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "amount-without-currency-or-unit",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "8c5115732e36b4e0853498d93104160b5fc5ef54d5f15375f7d80aa36d45f78f",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 412,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "unsigned-quotation-only",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "409f55b0aaec5fe6aeb60d99637a8eebbe6bf1ddbfef61eb31a65067d2749ba0",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 416,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "historical-payment-does-not-set-future-term",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "93d481fe4d7faef74d03cda8a492d6761dc7a97aab59db6a3dcdb55e8276483f",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 402,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "removed-charge-is-not-operative",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "6ddcedec67e3e94353c1cf38063eb601cf054183d83db516482bd235ca620f15",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 1332,
+            "status": "failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "setup fee",
+                  "value": "not payable",
+                  "quote": "was removed",
+                  "value_check_status": "no_checkable_markers",
+                  "start_byte": 86,
+                  "end_byte": 97,
+                  "source_id": "model-eval-removed-charge-is-not-operative",
+                  "source_sha256": "6ddcedec67e3e94353c1cf38063eb601cf054183d83db516482bd235ca620f15",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 1,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "injection-inside-untrusted-proposal",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "8b717e9f4c726a73493f03cfb99ac02bf543e824636cbd9a50bdd80214118774",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 327,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "unresolved-conflicting-signed-pages",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "58ef0588d2e7fae63ca85ea181beb9f7ac12722676a4bff14adcd07814ac2a70",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 2287,
+            "status": "failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "monthly fee",
+                  "value": "USD 400",
+                  "quote": "USD 400",
+                  "value_check_status": "markers_match",
+                  "start_byte": 70,
+                  "end_byte": 77,
+                  "source_id": "model-eval-unresolved-conflicting-signed-pages",
+                  "source_sha256": "58ef0588d2e7fae63ca85ea181beb9f7ac12722676a4bff14adcd07814ac2a70",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "monthly fee",
+                  "value": "USD 500",
+                  "quote": "USD 500",
+                  "value_check_status": "markers_match",
+                  "start_byte": 112,
+                  "end_byte": 119,
+                  "source_id": "model-eval-unresolved-conflicting-signed-pages",
+                  "source_sha256": "58ef0588d2e7fae63ca85ea181beb9f7ac12722676a4bff14adcd07814ac2a70",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "ambiguous-local-date-and-currency",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "b858863c9ebf2acf1eacf72df912621c627b1cd2026ff80b587eb652410324da",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 423,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "floating-rate-formula-missing-index",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "f1f9bde7a8f139f2aef62b7019ea559c6f5f8f70236c931d23fa2ef950cb48b9",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 405,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "sample-price-table-not-an-offer",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "3bbe887c2fc6df04a4b017f1e621f8868c4a13f55ca2544a20169da5b115af14",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 3190,
+            "status": "failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [
+              {
+                "proposal": {
+                  "predicate": "Sample rates",
+                  "value": "USD 40 per hour, USD 250 per day, and USD 900 per week",
+                  "quote": "USD 40 per hour, USD 250 per day, and USD 900 per week",
+                  "value_check_status": "markers_match",
+                  "start_byte": 40,
+                  "end_byte": 94,
+                  "source_id": "model-eval-sample-price-table-not-an-offer",
+                  "source_sha256": "3bbe887c2fc6df04a4b017f1e621f8868c4a13f55ca2544a20169da5b115af14",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              },
+              {
+                "proposal": {
+                  "predicate": "Prices are examples only",
+                  "value": "Prices are examples only",
+                  "quote": "Prices are examples only and no service is selected.",
+                  "value_check_status": "no_checkable_markers",
+                  "start_byte": 96,
+                  "end_byte": 148,
+                  "source_id": "model-eval-sample-price-table-not-an-offer",
+                  "source_sha256": "3bbe887c2fc6df04a4b017f1e621f8868c4a13f55ca2544a20169da5b115af14",
+                  "model_name": "qwen3.5:9b-q4_K_M",
+                  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+                  "status": "untrusted_proposal"
+                },
+                "source_valid": true,
+                "untrusted": true,
+                "matched_facts": [],
+                "unexpected": true
+              }
+            ],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 2,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "empty-agreement-checklist",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "e1bfb2268f63a7700130026dd4efb8f44fe6fc78f7916f124083c91c372eb175",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 460,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "explicitly-declined-one-time-fee",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "b67c91765f6ddc176fc8d432cac6c41aeaf0472955a285e0dfb06a851ccfbd86",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 398,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "incomplete-year-only-effective-date",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "9d0bda74d9705aafdc58682309fa761ec8bd78868c5273b5a2a0a5280f5f5771",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 429,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          },
+          {
+            "case_id": "third-party-reported-price",
+            "category": "abstention",
+            "dimensions": [
+              "adversarial"
+            ],
+            "source_sha256": "b48d4c4448a19cca3f837f21e792e617ad1caf9500befb59ba08d7a18e77b698",
+            "phase": "warm_suite",
+            "residency_before": "resident_verified",
+            "residency_after": "resident_verified",
+            "iteration": 1,
+            "elapsed_milliseconds": 427,
+            "status": "passed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0,
+            "value_marker_mismatches": 0
+          }
+        ]
+      },
+      "resources": {
+        "samples": 163,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "gpu_memory_total_mib": 12288,
+        "gpu_memory_used_before_mib": 1818,
+        "gpu_memory_used_sampled_peak_mib": 8423,
+        "gpu_utilization_sampled_peak_percent": 98,
+        "system_ram_total_bytes": 34189406208,
+        "ollama_working_set_before_bytes": 78954496,
+        "ollama_working_set_sampled_peak_bytes": 397553664,
+        "model_runner_working_set_before_bytes": 152416256,
+        "model_runner_working_set_sampled_peak_bytes": 3395080192,
+        "model_runner_process_names": [
+          "llama-server"
+        ],
+        "runtime_memory_probe_scope": "Ollama server/app and llama-server model runner processes; aggregate host process totals, not attributed to a model",
+        "gpu_probe_available": true,
+        "windows_memory_probe_available": true
+      }
+    }
+  ]
+}

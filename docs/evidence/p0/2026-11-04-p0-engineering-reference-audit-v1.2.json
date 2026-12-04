@@ -1,0 +1,59 @@
+{
+  "schema_version": "bhg.p0-engineering-reference-audit.v1",
+  "candidate_id": "bhg.p0-owner-review.v1.2",
+  "status": "draft_not_adopted",
+  "created_at": "2026-11-04",
+  "protected_inputs": {
+    "manifest_path": "fixtures/p0-manifest.json",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "requirement_index_path": "docs/evidence/p0/bhg-requirement-index-v0.6-2026-10-19.md",
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788"
+  },
+  "bound_artifact_sha256": {
+    "docs/evidence/p0/2026-11-04-case-mapping-review-draft-v1.1.md": "6b36ca46acf1739fe1dc68719e19f81dbc288839ee84774cd9bc8058a7052fe7",
+    "docs/evidence/p0/2026-11-04-p0-synthetic-oracle-test-drafts-v1.2.md": "bcd944178e4eb2bf7001d8f12cc6941fec15cab8819e5842f9151aa11d4c3bdb",
+    "docs/evidence/p0/2026-11-04-test-mapping-draft-v1.1.md": "b388d5a0ff00c984d6e56adf5c2da1a519cd715c35da2f215d2603a74b5ffe57",
+    "docs/evidence/p0/2026-11-04-active-p0-spec-mapping-audit-draft-v1.2.md": "7f19df1bd7eb2f2e0264e4bf1bbde4977169ea58ac4a3aa6d067b50b56b88532"
+  },
+  "active_p0_spec_sha256": {
+    ".kiro/specs/p0-foundation/requirements.md": "213b0287f70e4d2237e24a03f2e8411f7d6d474c38f7a8c4dc8340be00146c10",
+    ".kiro/specs/p0-local-workbench/requirements.md": "3f1d2102375d3776b95eb9c3bd0f70be0331a5e9f73425b2ad964bcae2eb1e8e",
+    ".kiro/specs/p0-model-and-device-permissions/requirements.md": "fe1d50137da818cfcf1054351ed99e5a497d09962a03e37c297addb06e507d50",
+    ".kiro/specs/p0-paypal-execution/requirements.md": "135c793e4d5bd78b81bda419b974f66b61e62cbb6b8d52db07248c4834ad6cda"
+  },
+  "verification": {
+    "manifest_case_count": 50,
+    "crosswalk_rows": 50,
+    "oracle_rows": 50,
+    "test_mapping_rows": 50,
+    "active_spec_audit_rows": 50,
+    "test_oracle_reference_mismatches": 0,
+    "active_spec_locator_ranges": 102,
+    "active_spec_locator_errors": 0,
+    "crosswalk_component_files": 31,
+    "crosswalk_component_test_mentions": 60,
+    "crosswalk_component_test_symbols": 46,
+    "crosswalk_component_reference_errors": 0,
+    "oracle_component_files": 31,
+    "oracle_component_test_mentions": 60,
+    "oracle_component_test_symbols": 46,
+    "oracle_component_reference_errors": 0,
+    "proposed_package_targets": 50,
+    "missing_packages": 0,
+    "registered_mapped_test_functions": 0,
+    "active_spec_classifications": {
+      "A": 33,
+      "P": 12,
+      "G": 5
+    },
+    "direct_approved_anchor_rows": 19,
+    "no_direct_approved_anchor_rows": 31
+  },
+  "owner_review_boundary": {
+    "p0_packet_adoption": "OPEN_OWNER_ACTION",
+    "model_oracle_adoption": "NOT_REVIEWED",
+    "settled_owner_choices": "PRESERVED_UNCHANGED",
+    "mapped_suite_run": false,
+    "provider_calls": 0
+  }
+}

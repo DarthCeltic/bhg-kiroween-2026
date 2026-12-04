@@ -1,0 +1,109 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.8",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v2.5",
+    "candidate_path": "docs/evidence/p0/2026-11-07-owner-review-candidate-v2.5.json",
+    "candidate_sha256": "ce9dd59956b2d09f440e3dea27bc32701e34712b0dcb6f293fea02b581383631",
+    "packet_path": "docs/evidence/p0/2026-11-07-owner-review-packet-v2.5.md",
+    "packet_sha256": "7cb8f906417f2bcaae7ea9d36886be323c7f5f7723cbe9a6648156ae9fca8212",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-07-p0-existing-test-target-overlay-v1.7.json",
+    "prior_overlay_sha256": "73adcc3f1f126e313a0e922ed90bc9d72bf419f02134928b0b7103e296b2cdcc",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.7"
+  },
+  "source_snapshot": {
+    "commit": "9c2332d8b6a266718d96b6897ec28564a67ff0e9",
+    "description": "Exact integrated source containing the local fake-provider lost-response and read-only recovery test."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "existing_supporting_tests": 1,
+    "complete_row_oracles": 0,
+    "direct_approved_anchor_rows": 1,
+    "approved_anchor_ids": [
+      "R-007"
+    ],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-RECOVERY-004",
+    "requirement": "Lost response becomes UNKNOWN",
+    "classification": "A",
+    "approved_anchor_ids": [
+      "R-007"
+    ],
+    "approved_anchor_statement": "R-007 (approved owner-decided requirement: preserve UNKNOWN when outcome cannot be established).",
+    "anchor_state": "FROZEN_MATRIX_APPROVED_ANCHOR_REFERENCED; NO_ANCHOR_ADDED_OR_PROMOTED",
+    "oracle_binding": {
+      "oracle_id": "TD-RECOVERY-004",
+      "oracle_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+      "matrix_row_sha256": "4173df6428623bdd921409d15ef0ecb23a79ee17123622aae4fdc7206a217b1a"
+    },
+    "supporting_behavior_test": {
+      "package": "./internal/execution",
+      "source_file": "internal/execution/paypal_reconciliation_test.go",
+      "symbol": "TestPayPalCreateTimeoutBecomesUnknownAndReconcilesWithoutAnotherCreate",
+      "target_id": "P0-RECOVERY-004:lost-create-response-read-only-reconciliation:supporting-test",
+      "target_kind": "existing_supporting_behavior_test",
+      "role": "fake HTTP provider timeout and reopened-ledger regression",
+      "supports": "A local fake HTTP server records one exact synthetic invoice DRAFT create before its response is lost. The local operation stays UNKNOWN across ledger close/reopen; explicit reconciliation uses only invoice search and GET, verifies one exact result receipt, and never issues a second create.",
+      "limit": "Supporting implementation evidence only. The fake server is local, the execution ledger is a synthetic test ledger rather than qualified protected product storage, and the test does not independently qualify installed-service recovery, live Sandbox/account permission, or the complete row oracle.",
+      "proposed_command_not_executed_as_mapped_p0": "go test ./internal/execution -run '^TestPayPalCreateTimeoutBecomesUnknownAndReconcilesWithoutAnotherCreate$' -count=1",
+      "runner_requirements": {
+        "platform": "windows/amd64",
+        "provider": "local synthetic HTTP server",
+        "build_constraints": []
+      },
+      "execution_state": "NOT_RUN_AS_MAPPED_P0",
+      "registration_state": "PROPOSED_UNREGISTERED",
+      "source_sha256": "ca6c068e01509bbf7dd6c1e3e6ae732a73d60d3d1bfebd3c4c83514247887448",
+      "symbol_line": 225,
+      "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+      "source_build_constraints": [],
+      "required_behavior_markers": [
+        "providerInvoiceExists = true",
+        "// Simulate PayPal accepting the exact draft while its response is lost.",
+        "assertDraftState(t, ledger, reserved.OperationID, \"unknown\")",
+        "restartedLedger, err := openSyntheticLedger(ledgerPath)",
+        "linker.ReconcileUnknownPayPalDraft(context.Background(), reserved.OperationID)",
+        "gotCreateCalls != 1",
+        "\"POST \" + paypalSearchInvoicesPath",
+        "\"GET \" + paypalInvoicesPath + \"/INV2-SYNTHETIC-001\"",
+        "ledger.VerifyExecutionReceiptChain(context.Background())"
+      ]
+    },
+    "synthetic_expected_facts": [
+      "The local fake provider observes one exact synthetic draft create before its response is lost.",
+      "The reopened ledger still reports UNKNOWN before explicit read-only reconciliation.",
+      "Reconciliation performs invoice search and one GET, verifies one receipt, and never repeats create."
+    ],
+    "independent_oracle_gap": "The test asserts its own fake-server routes and ledger state; it is not a separately retained independent full-row oracle over installed product evidence and exact build identity.",
+    "remaining_acceptance_gap": "P0-RECOVERY-004 remains NOT_TESTED. The proposed target is unregistered until exact packet adoption and later row-mapping review; local fake HTTP evidence does not qualify live Sandbox recovery.",
+    "owner_choice_state": "INHERITED_UNCHANGED",
+    "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED"
+  },
+  "exclusion_note": "This overlay adds one source-digest-bound supporting test reference for P0-RECOVERY-004 under the row's sole R-007 approved anchor. Proposed R-018/R-036 are not promoted. It does not change the frozen matrix, oracle, owner choices, index, or manifest. All 50 cases remain NOT_TESTED."
+}

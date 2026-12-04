@@ -1,0 +1,212 @@
+.bhg-portable-recovery {
+  display: grid;
+  gap: 1rem;
+  color: var(--ink, #25242a);
+  font-size: 0.94rem;
+}
+
+.bhg-portable-recovery__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-portable-recovery__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--muted, #6c6872);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.bhg-portable-recovery h2,
+.bhg-portable-recovery h3,
+.bhg-portable-recovery h4,
+.bhg-portable-recovery p {
+  margin-top: 0;
+}
+
+.bhg-portable-recovery h2 {
+  margin-bottom: 0;
+  font-size: 1.2rem;
+}
+
+.bhg-portable-recovery h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.bhg-portable-recovery h4 {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.bhg-portable-recovery__state {
+  flex: 0 0 auto;
+  border: 1px solid #bd9552;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  color: #684716;
+  background: #fff7e9;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.bhg-portable-recovery__boundary,
+.bhg-portable-recovery__notice,
+.bhg-portable-recovery__error {
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  line-height: 1.45;
+}
+
+.bhg-portable-recovery__boundary {
+  margin-bottom: 0;
+  color: #514c54;
+  background: #f5f2ee;
+}
+
+.bhg-portable-recovery__step,
+.bhg-portable-recovery__key,
+.bhg-portable-recovery__preview {
+  display: grid;
+  gap: 0.7rem;
+  border: 1px solid #ddd6cf;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  background: #fffdfa;
+}
+
+.bhg-portable-recovery__step h3,
+.bhg-portable-recovery__key p,
+.bhg-portable-recovery__preview p {
+  margin-bottom: 0;
+}
+
+.bhg-portable-recovery__consent,
+.bhg-portable-recovery__field {
+  display: grid;
+  align-items: start;
+  gap: 0.45rem;
+}
+
+.bhg-portable-recovery__consent {
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  line-height: 1.45;
+}
+
+.bhg-portable-recovery__consent input {
+  margin-top: 0.15rem;
+}
+
+.bhg-portable-recovery__field span {
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.bhg-portable-recovery__field input {
+  min-width: 0;
+  border: 1px solid #bdb5ad;
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+.bhg-portable-recovery__button,
+.bhg-portable-recovery__quiet {
+  justify-self: start;
+  border: 1px solid #50445f;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: white;
+  background: #50445f;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-portable-recovery__quiet {
+  color: #403b43;
+  background: transparent;
+}
+
+.bhg-portable-recovery__button:disabled,
+.bhg-portable-recovery__quiet:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bhg-portable-recovery__error {
+  margin-bottom: 0;
+  color: #842e2e;
+  background: #fff0ef;
+}
+
+.bhg-portable-recovery__notice {
+  margin-bottom: 0;
+  color: #31503d;
+  background: #edf8f0;
+}
+
+.bhg-portable-recovery__key > code {
+  overflow-wrap: anywhere;
+  border: 1px dashed #9a7545;
+  border-radius: 0.45rem;
+  padding: 0.7rem;
+  color: #312413;
+  background: #fff8ea;
+  font-size: 0.95rem;
+  user-select: all;
+}
+
+.bhg-portable-recovery dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.bhg-portable-recovery dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.bhg-portable-recovery dt {
+  color: var(--muted, #6c6872);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bhg-portable-recovery dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.bhg-portable-recovery__preview ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .bhg-portable-recovery__header {
+    flex-direction: column;
+  }
+
+  .bhg-portable-recovery dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .bhg-portable-recovery__step,
+  .bhg-portable-recovery__key,
+  .bhg-portable-recovery__preview {
+    padding: 0.8rem;
+  }
+}

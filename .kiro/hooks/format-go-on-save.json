@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Format Go sources after save",
+      "description": "Run the deterministic Go formatter after Kiro saves a Go source file.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.go$",
+      "action": {
+        "type": "command",
+        "command": "go fmt ./..."
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.3",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v2.0",
+    "candidate_path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.0.json",
+    "candidate_sha256": "4fb80d12ad910f23b7e0c920232982687089b94564805930e05c6810ed30a568",
+    "packet_path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.0.md",
+    "packet_sha256": "26903af4627eb1f6a466ca32ca9e228bc4f873317b53cd39a390c493a3a6d927",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.2.json",
+    "prior_overlay_sha256": "555d8e8470bfe17c55c329a2da639db7351f90fdc7d95e0e174877e6636d2a9d",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.2"
+  },
+  "source_snapshot": {
+    "commit": "6d0260758c816bf534ad685c53d017ff4f843170",
+    "description": "Static git-show inspection only; no mapped test was executed."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "existing_test_targets": 1,
+    "classification": "A",
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-SOURCE-001",
+    "requirement": "Corrupted source bytes",
+    "classification": "A",
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "oracle_binding": {
+      "oracle_id": "TD-SOURCE-001",
+      "oracle_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4"
+    },
+    "existing_behavior_target": {
+      "package": "./internal/evidence",
+      "source_file": "internal/evidence/store_test.go",
+      "symbol": "TestImportPreservesUTF8BytesAndValidatesExactSpan",
+      "role": "exact-import-byte-and-span-support",
+      "supports": "The synthetic store test independently hashes the imported byte array, reads back the exact source content, checks byte length/digest, and verifies the accepted quote is exactly the selected byte slice with UTF-8 boundary rejection.",
+      "limit": "Does not submit an altered copy under a previously recorded digest or separately prove producer-original bytes when the submitted input is already altered; the P0-SOURCE-001 independent corruption oracle remains open.",
+      "source_sha256": "eae436aedf3ac3c9068dc55a5a68af0131ac991bfb2111ab36bb47a7e8748654",
+      "symbol_line": 17,
+      "go_build_constraints": [],
+      "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+      "proposed_command_not_executed": "go test ./internal/evidence -run '^TestImportPreservesUTF8BytesAndValidatesExactSpan$' -count=1",
+      "target_id": "P0-SOURCE-001:exact-import-byte-and-span:existing-support-test",
+      "target_kind": "existing_synthetic_behavior_test",
+      "execution_state": "NOT_RUN",
+      "registration_state": "PROPOSED_UNREGISTERED"
+    },
+    "support_scope": "This target supports exact identity/readback and exact source-span behavior only; it is not a complete independent corrupted-byte acceptance oracle.",
+    "remaining_acceptance_gap": "Independently hash original and altered byte arrays; read back stored bytes/digest and prove altered bytes cannot inherit the earlier digest. Clarify how the original received bytes are preserved when the submitted input is already altered.",
+    "owner_choice_state": "INHERITED_UNCHANGED"
+  },
+  "exclusion_note": "This target is source-reference evidence only, remains unregistered/unrun, and leaves P0-SOURCE-001 NOT_TESTED."
+}

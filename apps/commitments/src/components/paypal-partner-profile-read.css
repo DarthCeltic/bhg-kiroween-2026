@@ -1,0 +1,107 @@
+.bhg-paypal-partner-profile {
+  display: grid;
+  gap: 1rem;
+  color: var(--bhg-text, #edf3f7);
+}
+
+.bhg-paypal-partner-profile__header,
+.bhg-paypal-partner-profile__result > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-partner-profile__eyebrow {
+  margin: 0 0 .35rem;
+  color: var(--bhg-muted, #9db0bd);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.bhg-paypal-partner-profile h2,
+.bhg-paypal-partner-profile h3 {
+  margin: 0;
+}
+
+.bhg-paypal-partner-profile__badge {
+  border: 1px solid #648b7d;
+  border-radius: 999px;
+  color: #b9e4d3;
+  padding: .3rem .65rem;
+  white-space: nowrap;
+}
+
+.bhg-paypal-partner-profile__disclosure,
+.bhg-paypal-partner-profile__scope,
+.bhg-paypal-partner-profile__form,
+.bhg-paypal-partner-profile__result {
+  border: 1px solid var(--bhg-border, #32424d);
+  border-radius: .8rem;
+  background: var(--bhg-surface, #151f26);
+  padding: 1rem;
+}
+
+.bhg-paypal-partner-profile__scope,
+.bhg-paypal-partner-profile__form {
+  display: grid;
+  gap: .8rem;
+}
+
+.bhg-paypal-partner-profile__scope p,
+.bhg-paypal-partner-profile__disclosure,
+.bhg-paypal-partner-profile__result p {
+  color: var(--bhg-muted, #bac8d1);
+  line-height: 1.55;
+}
+
+.bhg-paypal-partner-profile code {
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-partner-profile__form label {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+}
+
+.bhg-paypal-partner-profile__form input {
+  margin-top: .25rem;
+}
+
+.bhg-paypal-partner-profile__form button {
+  justify-self: start;
+}
+
+.bhg-paypal-partner-profile__error {
+  color: #ffb3aa;
+}
+
+.bhg-paypal-partner-profile__result dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .65rem 1rem;
+  margin: 1rem 0;
+}
+
+.bhg-paypal-partner-profile__result dl > div {
+  min-width: 0;
+}
+
+.bhg-paypal-partner-profile__result dt {
+  color: var(--bhg-muted, #9db0bd);
+  font-size: .82rem;
+}
+
+.bhg-paypal-partner-profile__result dd {
+  margin: .2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .bhg-paypal-partner-profile__header,
+  .bhg-paypal-partner-profile__result > header {
+    flex-direction: column;
+  }
+}

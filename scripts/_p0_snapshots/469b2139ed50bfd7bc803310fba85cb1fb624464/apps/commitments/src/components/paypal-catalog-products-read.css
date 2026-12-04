@@ -1,0 +1,224 @@
+.bhg-paypal-catalog {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, Canvas 96%, #4c74b8 4%);
+  color: CanvasText;
+}
+
+.bhg-paypal-catalog__header,
+.bhg-paypal-catalog__result-heading,
+.bhg-paypal-catalog__products li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-catalog__header h2,
+.bhg-paypal-catalog__detail h3 {
+  margin: 0.2rem 0 0;
+}
+
+.bhg-paypal-catalog__header > span {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-catalog__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.bhg-paypal-catalog__disclosure,
+.bhg-paypal-catalog__limits,
+.bhg-paypal-catalog__boundary,
+.bhg-paypal-catalog__products li > div > span,
+.bhg-paypal-catalog__receipt p {
+  line-height: 1.5;
+}
+
+.bhg-paypal-catalog__disclosure {
+  margin: 0;
+  border-left: 3px solid #a96715;
+  padding: 0.65rem 0.8rem;
+  background: color-mix(in srgb, #a96715 8%, transparent);
+}
+
+.bhg-paypal-catalog__scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.45rem 1rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: 0.82rem;
+}
+
+.bhg-paypal-catalog__scope span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bhg-paypal-catalog code {
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+}
+
+.bhg-paypal-catalog__limits,
+.bhg-paypal-catalog__boundary {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.82;
+}
+
+.bhg-paypal-catalog__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.45;
+}
+
+.bhg-paypal-catalog__consent input {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.15rem;
+}
+
+.bhg-paypal-catalog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.bhg-paypal-catalog button {
+  min-height: 2.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.8rem;
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bhg-paypal-catalog button:focus-visible,
+.bhg-paypal-catalog input:focus-visible,
+.bhg-paypal-catalog summary:focus-visible {
+  outline: 3px solid #316dd3;
+  outline-offset: 2px;
+}
+
+.bhg-paypal-catalog button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bhg-paypal-catalog__result,
+.bhg-paypal-catalog__detail {
+  display: grid;
+  gap: 0.8rem;
+  border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+  border-radius: 0.8rem;
+  padding: 0.85rem;
+  background: Canvas;
+}
+
+.bhg-paypal-catalog__products {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bhg-paypal-catalog__products li {
+  align-items: flex-start;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  padding-top: 0.65rem;
+}
+
+.bhg-paypal-catalog__products li > div {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.bhg-paypal-catalog__products li > div > span {
+  font-size: 0.86rem;
+  opacity: 0.76;
+}
+
+.bhg-paypal-catalog__result dl,
+.bhg-paypal-catalog__detail dl,
+.bhg-paypal-catalog__receipt dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.bhg-paypal-catalog__result dl > div,
+.bhg-paypal-catalog__detail dl > div,
+.bhg-paypal-catalog__receipt dl > div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.bhg-paypal-catalog__result dt,
+.bhg-paypal-catalog__detail dt,
+.bhg-paypal-catalog__receipt dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.bhg-paypal-catalog__result dd,
+.bhg-paypal-catalog__detail dd,
+.bhg-paypal-catalog__receipt dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-catalog__receipt summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.bhg-paypal-catalog__receipt dl {
+  margin-top: 0.75rem;
+}
+
+.bhg-paypal-catalog__receipt p {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+}
+
+.bhg-paypal-catalog__error {
+  margin: 0;
+  color: #a32121;
+  font-weight: 650;
+}
+
+@media (max-width: 42rem) {
+  .bhg-paypal-catalog__products li {
+    display: grid;
+  }
+
+  .bhg-paypal-catalog__products li button {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,173 @@
+.bhg-paypal-merchant-status {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--bhg-border, #52605f) 74%, transparent);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, color-mix(in srgb, #173c36 18%, #141b1a), #101615 80%);
+  color: var(--bhg-text, #f3eee5);
+}
+
+.bhg-paypal-merchant-status__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-merchant-status__header h2 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+
+.bhg-paypal-merchant-status__eyebrow {
+  margin: 0;
+  color: #a9c4b7;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.bhg-paypal-merchant-status__badge {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #c6aa70;
+  border-radius: 999px;
+  color: #e5cc94;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-merchant-status__disclosure,
+.bhg-paypal-merchant-status__scope p {
+  margin: 0;
+  color: #c8d0c9;
+  line-height: 1.55;
+}
+
+.bhg-paypal-merchant-status__scope {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid #d5b36b;
+  border-radius: 0.5rem;
+  background: #201e19;
+}
+
+.bhg-paypal-merchant-status__scope h3 {
+  margin: 0;
+}
+
+.bhg-paypal-merchant-status code {
+  overflow-wrap: anywhere;
+  color: #edd49b;
+  font-size: 0.88em;
+}
+
+.bhg-paypal-merchant-status__form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.bhg-paypal-merchant-status__form label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: #e0e5de;
+  line-height: 1.45;
+}
+
+.bhg-paypal-merchant-status__form input {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  accent-color: #a8d5bd;
+}
+
+.bhg-paypal-merchant-status__form button {
+  justify-self: start;
+  min-height: 2.7rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #85a995;
+  border-radius: 0.55rem;
+  background: #234337;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-paypal-merchant-status__form button:disabled {
+  border-color: #454f49;
+  background: #292f2b;
+  color: #939b95;
+  cursor: not-allowed;
+}
+
+.bhg-paypal-merchant-status__error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #b36d65;
+  border-radius: 0.55rem;
+  background: #371f1d;
+  color: #ffd6cf;
+  line-height: 1.5;
+}
+
+.bhg-paypal-merchant-status__result {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid #547e68;
+  border-radius: 0.75rem;
+  background: #17231e;
+}
+
+.bhg-paypal-merchant-status__result header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bhg-paypal-merchant-status__result p {
+  margin: 0;
+  color: #c8d0c9;
+  line-height: 1.5;
+}
+
+.bhg-paypal-merchant-status__result dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.bhg-paypal-merchant-status__result dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid #31443a;
+}
+
+.bhg-paypal-merchant-status__result dt {
+  color: #b6c4bb;
+}
+
+.bhg-paypal-merchant-status__result dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bhg-paypal-merchant-status__result summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .bhg-paypal-merchant-status__header {
+    flex-direction: column;
+  }
+}

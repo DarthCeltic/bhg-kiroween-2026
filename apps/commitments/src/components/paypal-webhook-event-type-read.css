@@ -1,0 +1,192 @@
+.bhg-paypal-webhook-event-type {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(134, 159, 185, 0.25);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(22, 34, 49, 0.96), rgba(14, 22, 34, 0.96));
+  color: #e8eef5;
+}
+
+.bhg-paypal-webhook-event-type__header,
+.bhg-paypal-webhook-event-type__scope,
+.bhg-paypal-webhook-event-type__result-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-webhook-event-type__header h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+}
+
+.bhg-paypal-webhook-event-type__eyebrow {
+  margin: 0;
+  color: #8ca6c1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.bhg-paypal-webhook-event-type__header > span {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(113, 202, 173, 0.35);
+  border-radius: 99px;
+  color: #9ae3c4;
+  font-size: 0.75rem;
+}
+
+.bhg-paypal-webhook-event-type__disclosure,
+.bhg-paypal-webhook-event-type__limit,
+.bhg-paypal-webhook-event-type__boundary,
+.bhg-paypal-webhook-event-type__scope-warning {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bhg-paypal-webhook-event-type__disclosure,
+.bhg-paypal-webhook-event-type__limit,
+.bhg-paypal-webhook-event-type__boundary {
+  color: #b7c4d2;
+}
+
+.bhg-paypal-webhook-event-type__scope {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  color: #a6b8cb;
+  font-size: 0.8rem;
+}
+
+.bhg-paypal-webhook-event-type code {
+  color: #c8d8ec;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-webhook-event-type__scope-warning {
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(242, 181, 94, 0.48);
+  border-left: 4px solid #f2b55e;
+  border-radius: 0.6rem;
+  background: rgba(100, 62, 19, 0.25);
+  color: #ffe0a9;
+}
+
+.bhg-paypal-webhook-event-type code {
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-webhook-event-type__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #c6d1dc;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.bhg-paypal-webhook-event-type__consent input {
+  margin-top: 0.2rem;
+}
+
+.bhg-paypal-webhook-event-type__actions button {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: #b6dbcf;
+  color: #10221d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-paypal-webhook-event-type__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bhg-paypal-webhook-event-type__error {
+  margin: 0;
+  color: #ffb9aa;
+}
+
+.bhg-paypal-webhook-event-type__result {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid rgba(134, 159, 185, 0.22);
+  border-radius: 0.8rem;
+  background: rgba(8, 14, 22, 0.42);
+}
+
+.bhg-paypal-webhook-event-type__result-heading span {
+  color: #9fb1c4;
+  font-size: 0.82rem;
+}
+
+.bhg-paypal-webhook-event-type__table-wrap {
+  overflow-x: auto;
+}
+
+.bhg-paypal-webhook-event-type__table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+.bhg-paypal-webhook-event-type__table-wrap th,
+.bhg-paypal-webhook-event-type__table-wrap td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid rgba(134, 159, 185, 0.17);
+  white-space: nowrap;
+}
+
+.bhg-paypal-webhook-event-type__table-wrap th {
+  color: #9fb1c4;
+  font-size: 0.74rem;
+}
+
+.bhg-paypal-webhook-event-type__receipt {
+  color: #b7c4d2;
+  font-size: 0.8rem;
+}
+
+.bhg-paypal-webhook-event-type__receipt dl {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.bhg-paypal-webhook-event-type__receipt dl div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.7fr) minmax(0, 1.3fr);
+  gap: 0.6rem;
+}
+
+.bhg-paypal-webhook-event-type__receipt dt {
+  color: #879caf;
+}
+
+.bhg-paypal-webhook-event-type__receipt dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.bhg-paypal-webhook-event-type__boundary {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(134, 159, 185, 0.18);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .bhg-paypal-webhook-event-type__result-heading,
+  .bhg-paypal-webhook-event-type__scope {
+    flex-direction: column;
+  }
+
+  .bhg-paypal-webhook-event-type__receipt dl div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

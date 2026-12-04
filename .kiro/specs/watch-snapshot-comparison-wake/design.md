@@ -1,0 +1,9 @@
+# Watch snapshot-comparison event routing design
+
+The changed-comparison card prepares only a reference to the selected pair in the UI. On explicit routing, a dedicated strict local endpoint re-reads the pair from the evidence store, refuses an unchanged pair, and constructs the event metadata from those current server-side records. Generic event intake rejects this event kind, so a client cannot supply a fabricated source-change body. It uses a deterministic source-event replay key from the selected pair and comparison digest. The event subject is a fixed label, so local filenames do not enter the event envelope.
+
+The button changes the active workbench to Events & Agents and calls only the read-only event-recipient preview. The event and wake queue remain untouched until the owner separately routes it. The route recalculates matches. The new event type and `local.watch` source are allowlisted in the context plane. Existing subscription defaults are unchanged; an owner must opt each profile into the new event kind.
+
+The event record stores the metadata-only body. Wake sessions carry only their existing event reference and context digest. No fetch, filesystem access beyond the already-imported in-memory snapshots, inference, provider call, background watcher, or automatic agent start is introduced. Session restart clears all records.
+
+Tests cover the coordinator's explicit subscription match, API preview/route/replay, body fidelity, and absence of event metadata from the wake session. A Windows Chrome UI pass with synthetic sources and an isolated loopback stack verified the comparison, recipient preview, explicit route, and cancellation. The subscription was set through the isolated same-origin API and confirmed in the rendered UI. The Kiro-embedded-browser-specific verification task remains open.

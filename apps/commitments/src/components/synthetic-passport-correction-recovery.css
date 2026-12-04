@@ -1,0 +1,116 @@
+.synthetic-passport-recovery {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(116, 170, 170, 0.32);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(19, 34, 43, 0.97), rgba(13, 24, 32, 0.96));
+  color: #e6f0ef;
+}
+
+.synthetic-passport-recovery__header h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.synthetic-passport-recovery__header p,
+.synthetic-passport-recovery__boundary {
+  margin: 0;
+  color: #aabfbe;
+  line-height: 1.55;
+}
+
+.synthetic-passport-recovery__eyebrow {
+  color: #9ee0d1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.synthetic-passport-recovery__current {
+  padding: 1rem;
+  border: 1px solid rgba(158, 224, 209, 0.22);
+  border-radius: 0.8rem;
+  background: rgba(4, 12, 17, 0.4);
+  overflow-wrap: anywhere;
+}
+
+.synthetic-passport-recovery__current p {
+  margin: 0.45rem 0;
+  line-height: 1.5;
+}
+
+.synthetic-passport-recovery__current blockquote {
+  margin: 0.8rem 0;
+  padding-left: 0.85rem;
+  border-left: 2px solid #82c9b9;
+  color: #d1e2df;
+}
+
+.synthetic-passport-recovery form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.synthetic-passport-recovery form > label:not(.synthetic-passport-recovery__confirm) {
+  display: grid;
+  gap: 0.35rem;
+  color: #c6d7d5;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.synthetic-passport-recovery input:not([type="checkbox"]),
+.synthetic-passport-recovery textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(152, 187, 185, 0.34);
+  border-radius: 0.65rem;
+  background: rgba(3, 10, 14, 0.7);
+  color: #eef6f4;
+  font: inherit;
+}
+
+.synthetic-passport-recovery__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #bbcfcc;
+  line-height: 1.45;
+}
+
+.synthetic-passport-recovery button {
+  justify-self: start;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(147, 219, 202, 0.55);
+  border-radius: 999px;
+  background: #173d3a;
+  color: #eafff9;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.synthetic-passport-recovery button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.synthetic-passport-recovery__blocked {
+  margin: 0;
+  color: #ffc1b8;
+}
+
+.synthetic-passport-recovery__notice {
+  margin: 0;
+  color: #a9e5d2;
+  line-height: 1.5;
+}
+
+.synthetic-passport-recovery__boundary {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(152, 187, 185, 0.2);
+  font-size: 0.78rem;
+}

@@ -1,0 +1,204 @@
+.bhg-paperless-pilot {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid #d5d9e2;
+  border-radius: 0.8rem;
+  background: #fff;
+  padding: 1.2rem;
+  color: #202938;
+}
+
+.bhg-paperless-pilot__header,
+.bhg-paperless-pilot__actions,
+.bhg-paperless-pilot__versions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bhg-paperless-pilot__header {
+  justify-content: space-between;
+}
+
+.bhg-paperless-pilot__eyebrow {
+  margin: 0 0 0.25rem;
+  color: #515d72;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.bhg-paperless-pilot h2,
+.bhg-paperless-pilot h3,
+.bhg-paperless-pilot h4,
+.bhg-paperless-pilot p {
+  margin-top: 0;
+}
+
+.bhg-paperless-pilot h2 {
+  margin-bottom: 0;
+  font-size: 1.35rem;
+}
+
+.bhg-paperless-pilot h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1rem;
+}
+
+.bhg-paperless-pilot__state {
+  border-radius: 999px;
+  background: #edf0f5;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.bhg-paperless-pilot__state.is-connected_synthetic {
+  background: #e5f4eb;
+  color: #185a35;
+}
+
+.bhg-paperless-pilot__state.is-permission_revoked,
+.bhg-paperless-pilot__state.is-permission_expired,
+.bhg-paperless-pilot__state.is-unavailable {
+  background: #fae9e7;
+  color: #8b2d25;
+}
+
+.bhg-paperless-pilot__disclosure {
+  border-left: 3px solid #c58b20;
+  background: #fff8e8;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.5;
+}
+
+.bhg-paperless-pilot button {
+  border: 1px solid #263d68;
+  border-radius: 0.45rem;
+  background: #263d68;
+  padding: 0.55rem 0.85rem;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bhg-paperless-pilot button.is-secondary {
+  border-color: #b8c0ce;
+  background: #fff;
+  color: #26344b;
+}
+
+.bhg-paperless-pilot button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bhg-paperless-pilot__message {
+  border-radius: 0.4rem;
+  background: #edf5ff;
+  padding: 0.7rem;
+}
+
+.bhg-paperless-pilot__message.is-error {
+  background: #fff0ee;
+  color: #8b2d25;
+}
+
+.bhg-paperless-pilot__document,
+.bhg-paperless-pilot__preview,
+.bhg-paperless-pilot__copies,
+.bhg-paperless-pilot__approvals,
+.bhg-paperless-pilot__change-receipts {
+  border: 1px solid #e2e5eb;
+  border-radius: 0.55rem;
+  padding: 0.9rem;
+}
+
+.bhg-paperless-pilot__document h4 {
+  margin-bottom: 0.55rem;
+}
+
+.bhg-paperless-pilot__documents,
+.bhg-paperless-pilot__copies,
+.bhg-paperless-pilot__approvals,
+.bhg-paperless-pilot__change-receipts {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.bhg-paperless-pilot__change-receipts ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.bhg-paperless-pilot__change-receipts li {
+  display: grid;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paperless-pilot__change-receipts code {
+  color: #263d68;
+}
+
+.bhg-paperless-pilot__preview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.55rem;
+}
+
+.bhg-paperless-pilot__preview dt {
+  color: #566176;
+  font-size: 0.8rem;
+}
+
+.bhg-paperless-pilot__preview dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paperless-pilot__preview pre {
+  overflow: auto;
+  border-radius: 0.4rem;
+  background: #f5f6f8;
+  padding: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.bhg-paperless-pilot__preview blockquote {
+  margin: 0.35rem 0 0.8rem;
+  border-left: 3px solid #496ca8;
+  background: #f4f7fc;
+  padding: 0.7rem 0.85rem;
+}
+
+.bhg-paperless-pilot__source-label {
+  display: block;
+  margin-top: 0.8rem;
+  font-weight: 700;
+}
+
+.bhg-paperless-pilot__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.8rem 0;
+}
+
+.bhg-paperless-pilot__confirm input {
+  margin-top: 0.25rem;
+}
+
+.bhg-paperless-pilot__copies article {
+  display: grid;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paperless-pilot__copies article span {
+  color: #596478;
+  font-size: 0.9rem;
+}

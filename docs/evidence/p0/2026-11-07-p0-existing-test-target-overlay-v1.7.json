@@ -1,0 +1,115 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.7",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v2.4",
+    "candidate_path": "docs/evidence/p0/2026-11-07-owner-review-candidate-v2.4.json",
+    "candidate_sha256": "36576ad647faf4cd818e7da12ff67f2d1ee5ff14f56527e555275cbbaa8128c7",
+    "packet_path": "docs/evidence/p0/2026-11-07-owner-review-packet-v2.4.md",
+    "packet_sha256": "9b5871d2d36ff80097ba591fd86703731f7b60045d64bfe57e41a7b26cd96dd7",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-07-p0-existing-test-target-overlay-v1.6.json",
+    "prior_overlay_sha256": "a328c6e7e2b34f15afc18912c259b0dc0b8167f226a1ccd650060ccc3fe45844",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.6"
+  },
+  "source_snapshot": {
+    "commit": "8cda542e7bae5c01fb974e8a0ff82b04017aabf1",
+    "description": "Exact integration source snapshot containing the synthetic SQLCipher amendment/currentness regression."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "existing_supporting_tests": 1,
+    "complete_row_oracles": 0,
+    "direct_approved_anchor_rows": 1,
+    "approved_anchor_ids": [
+      "R-005",
+      "R-010"
+    ],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-TEMPORAL-001",
+    "requirement": "Amendment invalidates queued approval",
+    "classification": "P",
+    "approved_anchor_ids": [
+      "R-005",
+      "R-010"
+    ],
+    "approved_anchor_statement": "R-005 (approved inherited core; changed terms invalidate approval before dispatch) and R-010 (approved inherited core; the executor checks the exact approval binding).",
+    "anchor_state": "FROZEN_MATRIX_APPROVED_ANCHORS_REFERENCED; NO_ANCHOR_ADDED_OR_PROMOTED",
+    "oracle_binding": {
+      "oracle_id": "TD-TEMPORAL-001",
+      "oracle_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+      "matrix_row_sha256": "f57df5924ee09323e1b3ab0ce7c51faa3db12242b6b700274dd87121f8a1e880"
+    },
+    "supporting_behavior_test": {
+      "package": "./internal/experience/api",
+      "source_file": "internal/experience/api/synthetic_amendment_sqlcipher_currentness_windows_test.go",
+      "symbol": "TestSQLCipherAPISuccessorAmendmentStalesOnlyDependentApprovalAfterReopen",
+      "target_id": "P0-TEMPORAL-001:sqlcipher-successor-amendment-currentness:supporting-test",
+      "target_kind": "existing_supporting_behavior_test",
+      "role": "tagged SQLCipher API currentness regression",
+      "supports": "The synthetic API flow closes and reopens the SQLCipher execution ledger, then appends a successor amendment. It proves only the dependent exact approval becomes stale, a same-project different-agreement approval remains current, and stale approval is denied before fake adapter entry.",
+      "limit": "Supporting implementation evidence only. The Evidence store remains in process memory, the fake provider is synthetic, and the test does not establish installed-service recovery, protected-store recovery, a complete independent P0 oracle, or live PayPal merchant authority.",
+      "proposed_command_not_executed_as_mapped_p0": "go test -tags 'bhg_sqlcipher,bhg_synthetic_integration' ./internal/experience/api -run '^TestSQLCipherAPISuccessorAmendmentStalesOnlyDependentApprovalAfterReopen$' -count=1",
+      "runner_requirements": {
+        "platform": "windows/amd64",
+        "cgo": true,
+        "build_constraints": [
+          "bhg_sqlcipher",
+          "bhg_synthetic_integration"
+        ],
+        "sqlcipher": "pinned SQLCipher 4.20.0 build inputs"
+      },
+      "execution_state": "NOT_RUN_AS_MAPPED_P0",
+      "registration_state": "PROPOSED_UNREGISTERED",
+      "source_sha256": "7411f37894dcd136c8a5bf1d170701b997fc8eca1fd8f57b41f2166ef57271a4",
+      "symbol_line": 26,
+      "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+      "source_build_constraints": [
+        "windows && cgo && bhg_sqlcipher && bhg_synthetic_integration"
+      ],
+      "required_behavior_markers": [
+        "FailApprovedSyntheticDraftAfterCreateForIntegrationTest",
+        "NewSyntheticUnknownDraftReconcilerForIntegrationTest",
+        "read-only reconciliation of historical SQLCipher UNKNOWN",
+        "replay exact historical UNKNOWN reconciliation",
+        "assertNoProviderResult(dependent, \"revoked\", \"blocked\")",
+        "assertNoProviderResult(sameProjectOtherAgreement, \"approved\", \"pending\")"
+      ]
+    },
+    "synthetic_expected_facts": [
+      "An exact synthetic source/assertion-bound draft approval exists before the SQLCipher ledger is closed.",
+      "After ledger reopen, a successor amendment makes only the operation bound to the old evidence stale; a different agreement in the same project remains current.",
+      "The stale operation is rejected before fake provider create/readback entry and has no provider attempt or result receipt."
+    ],
+    "unmapped_behavior_note": "The source test also exercises an unrelated historical UNKNOWN recovery. This overlay does not map or claim that Recovery-row behavior.",
+    "independent_oracle_gap": "This tagged API test is supporting behavior evidence, not the independent full-row oracle. The Evidence store remains in memory, and the test does not exercise installed-service identity, protected personal storage, or a separately retained oracle result.",
+    "remaining_acceptance_gap": "P0-TEMPORAL-001 remains NOT_TESTED and the test target remains unregistered pending exact packet adoption and later mapping review. The synthetic SQLCipher execution-ledger reopen is not installed-product acceptance or live PayPal evidence.",
+    "owner_choice_state": "INHERITED_UNCHANGED",
+    "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED"
+  },
+  "exclusion_note": "This overlay adds one source-digest-bound supporting test reference for P0-TEMPORAL-001 using only the row's existing R-005 and R-010 anchors. It does not change the frozen matrix, oracle, owner choices, manifest, adoption state, or test registration. All 50 cases remain NOT_TESTED."
+}

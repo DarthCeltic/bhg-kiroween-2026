@@ -1,0 +1,19 @@
+{
+  "fixtureKind": "synthetic parser edge case",
+  "properties": {
+    "updateTime": "2026-11-15T12:00:00+00:00",
+    "generatedAt": "2026-11-15T12:05:00+00:00",
+    "periods": [
+      {
+        "name": "",
+        "startTime": "2026-11-16T13:00:00+00:00",
+        "endTime": "2026-11-16T14:00:00+00:00",
+        "temperature": 42,
+        "temperatureUnit": "F",
+        "windSpeed": "5 mph",
+        "probabilityOfPrecipitation": { "value": 60 },
+        "shortForecast": "Rain Showers"
+      }
+    ]
+  }
+}

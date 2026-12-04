@@ -1,0 +1,168 @@
+.bhg-paypal-webhook-verify {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line, #d7dce4);
+  border-radius: 1rem;
+  background: var(--surface, #fff);
+  color: var(--ink, #172033);
+}
+
+.bhg-paypal-webhook-verify__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-webhook-verify__header h2 {
+  margin: 0;
+}
+
+.bhg-paypal-webhook-verify__header > span {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-webhook-verify__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--muted, #586579);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.bhg-paypal-webhook-verify__disclosure,
+.bhg-paypal-webhook-verify__policy,
+.bhg-paypal-webhook-verify__boundary {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bhg-paypal-webhook-verify__method {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line, #d7dce4);
+  border-radius: 0.75rem;
+  background: var(--subtle-surface, #f7f8fa);
+}
+
+.bhg-paypal-webhook-verify__method p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bhg-paypal-webhook-verify__policy {
+  padding: 0.8rem;
+  border-left: 4px solid #a34e00;
+  background: #fff4e8;
+}
+
+.bhg-paypal-webhook-verify__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.bhg-paypal-webhook-verify__consent input {
+  margin-top: 0.25rem;
+}
+
+.bhg-paypal-webhook-verify__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.bhg-paypal-webhook-verify__actions button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--accent, #194c8d);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-paypal-webhook-verify__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bhg-paypal-webhook-verify__error {
+  margin: 0;
+  color: #9b1c1c;
+}
+
+.bhg-paypal-webhook-verify__result {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--line, #d7dce4);
+  border-radius: 0.75rem;
+  background: var(--subtle-surface, #f7f8fa);
+}
+
+.bhg-paypal-webhook-verify__result.is-verified {
+  border-color: #286a45;
+  background: #eff9f2;
+}
+
+.bhg-paypal-webhook-verify__result.is-invalid {
+  border-color: #9b1c1c;
+  background: #fff5f5;
+}
+
+.bhg-paypal-webhook-verify__verdict {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bhg-paypal-webhook-verify__verdict strong {
+  font-size: 1.25rem;
+}
+
+.bhg-paypal-webhook-verify__result dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.bhg-paypal-webhook-verify__result dl > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.6fr) minmax(0, 1.4fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.bhg-paypal-webhook-verify__result dt {
+  color: var(--muted, #586579);
+  font-weight: 700;
+}
+
+.bhg-paypal-webhook-verify__result dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-webhook-verify__result > p {
+  margin: 0;
+  color: var(--muted, #586579);
+}
+
+.bhg-paypal-webhook-verify__boundary {
+  color: var(--muted, #586579);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 42rem) {
+  .bhg-paypal-webhook-verify__result dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}

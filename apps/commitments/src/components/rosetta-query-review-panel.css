@@ -1,0 +1,211 @@
+.rosetta-query-review {
+  display: grid;
+  gap: 1rem;
+  color: var(--ink, #f1eee5);
+}
+
+.rosetta-query-review__header,
+.rosetta-query-review__grid,
+.rosetta-query-review__card > form label,
+.rosetta-query-review__result dl > div,
+.rosetta-query-review__candidates > li > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rosetta-query-review__header h2,
+.rosetta-query-review__card h3,
+.rosetta-query-review__result h4 {
+  margin: 0.15rem 0 0;
+}
+
+.rosetta-query-review__eyebrow {
+  margin: 0;
+  color: var(--accent, #8fc8b4);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.rosetta-query-review__badge {
+  border: 1px solid #647970;
+  border-radius: 999px;
+  color: #b7dbc9;
+  padding: 0.35rem 0.65rem;
+  white-space: nowrap;
+}
+
+.rosetta-query-review__disclosure,
+.rosetta-query-review__footer,
+.rosetta-query-review__hint {
+  color: #c5c2b8;
+  line-height: 1.5;
+}
+
+.rosetta-query-review__grid {
+  align-items: stretch;
+}
+
+.rosetta-query-review__card {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid #43524d;
+  border-radius: 0.85rem;
+  background: #18201f;
+  padding: 1rem;
+}
+
+.rosetta-query-review__card > form {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.rosetta-query-review__card > form label {
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #d5d2c8;
+}
+
+.rosetta-query-review__card input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 2.6rem;
+  box-sizing: border-box;
+  border: 1px solid #596761;
+  border-radius: 0.45rem;
+  background: #101615;
+  color: inherit;
+  padding: 0.55rem 0.7rem;
+}
+
+.rosetta-query-review__card .rosetta-query-review__check {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.rosetta-query-review__check input {
+  accent-color: #8fc8b4;
+}
+
+.rosetta-query-review__card button {
+  justify-self: start;
+  border: 1px solid #84bba7;
+  border-radius: 0.45rem;
+  background: #24483e;
+  color: #f3f4ed;
+  font: inherit;
+  font-weight: 750;
+  padding: 0.6rem 0.9rem;
+}
+
+.rosetta-query-review__card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.rosetta-query-review__result {
+  margin-top: 1rem;
+  border-top: 1px solid #40514b;
+  padding-top: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.rosetta-query-review__result dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rosetta-query-review__result dl > div {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+}
+
+.rosetta-query-review__result dt {
+  min-width: 7rem;
+  color: #b2c9be;
+  font-weight: 700;
+}
+
+.rosetta-query-review__result dd {
+  margin: 0;
+  color: #e6e3d9;
+}
+
+.rosetta-query-review__result code,
+.rosetta-query-review__candidates code {
+  overflow-wrap: anywhere;
+  color: #b7dbc9;
+}
+
+.rosetta-query-review__candidates {
+  display: grid;
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0.8rem 0;
+  padding: 0;
+}
+
+.rosetta-query-review__candidates > li {
+  border: 1px solid #394a44;
+  border-radius: 0.55rem;
+  padding: 0.75rem;
+}
+
+.rosetta-query-review__candidates > li > header {
+  align-items: baseline;
+  color: #b7dbc9;
+}
+
+.rosetta-query-review__candidates p {
+  margin: 0.4rem 0;
+}
+
+.rosetta-query-review__candidates ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.rosetta-query-review__candidates mark {
+  border-radius: 0.2rem;
+  background: #39594c;
+  color: #fff;
+  padding: 0.05rem 0.2rem;
+}
+
+.rosetta-query-review__state {
+  border-left: 3px solid #779c8d;
+  background: #202a27;
+  color: #e5e2d8;
+  line-height: 1.5;
+  padding: 0.65rem 0.8rem;
+}
+
+.rosetta-query-review__state.is-conflict,
+.rosetta-query-review__state.is-blocked {
+  border-color: #d8a66d;
+}
+
+.rosetta-query-review__state.is-error {
+  border-color: #d57671;
+}
+
+.rosetta-query-review__footer {
+  border-top: 1px solid #34433e;
+  padding-top: 0.8rem;
+}
+
+@media (max-width: 850px) {
+  .rosetta-query-review__grid {
+    flex-direction: column;
+  }
+
+  .rosetta-query-review__header {
+    flex-direction: column;
+  }
+}

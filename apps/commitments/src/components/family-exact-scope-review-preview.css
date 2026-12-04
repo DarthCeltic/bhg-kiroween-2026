@@ -1,0 +1,92 @@
+.family-exact-scope-review {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #b9c4d0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #17212b;
+}
+
+.family-exact-scope-review__header h2,
+.family-exact-scope-review__blocked h3,
+.family-exact-scope-review__ready h3 {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.family-exact-scope-review__header p,
+.family-exact-scope-review__ready p,
+.family-exact-scope-review__boundary {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.family-exact-scope-review__eyebrow {
+  color: #425b72;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.family-exact-scope-review__details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.family-exact-scope-review__details > div {
+  min-width: 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #f2f5f8;
+}
+
+.family-exact-scope-review__details dt {
+  margin-bottom: 0.25rem;
+  color: #425b72;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.family-exact-scope-review__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.family-exact-scope-review__details code {
+  font-size: 0.84em;
+}
+
+.family-exact-scope-review__details span {
+  color: #526170;
+  font-size: 0.8rem;
+}
+
+.family-exact-scope-review__blocked,
+.family-exact-scope-review__ready {
+  padding: 0.9rem;
+  border-radius: 0.5rem;
+}
+
+.family-exact-scope-review__blocked {
+  border: 1px solid #a72a2a;
+  background: #fff4f2;
+}
+
+.family-exact-scope-review__blocked ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.family-exact-scope-review__ready {
+  border: 1px solid #5b765f;
+  background: #f1f7f1;
+}
+
+.family-exact-scope-review__boundary {
+  padding-top: 0.75rem;
+  border-top: 1px solid #d5dde5;
+  color: #425b72;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,22 @@
+# Watch Catalyst inventory example tasks
+
+- [x] Add original synthetic records with a strict four-field parser and local schema/citation provenance.
+- [x] Add the synthetic inventory panel to the normal Watch workspace.
+- [x] Import two owner-selected records through the normal session source route, compare returned source IDs, and verify exact source readback.
+- [x] Compare synthetic retained fields and link each displayed field to its exact stored source line.
+- [x] Retain the last-good pair after malformed, denied, and disconnected attempts without retrying.
+- [x] Disclose session evidence and page-memory boundaries; exclude source filenames and raw input.
+- [x] Add the BHG execution-plane adapter for one TLS-verified, redirect-free inventory GET limited to one record.
+- [x] Pin the adapter to the exact 2.3.7.6 sandbox origin `https://sandboxdnac2.cisco.com:443`; reject arbitrary origins.
+- [x] Distinguish TLS verification failure before authentication from an inventory-phase failure after authentication; test that the second phase reports credentials already sent and no inventory request delivered.
+- [x] Accept an explicit empty response and a one-device response; reject missing, malformed, or multi-device responses.
+- [x] Keep the documented API contract version distinct from the provider response version field.
+- [x] Import one live observation through the normal session source route and verify exact readback; skip import for an empty result.
+- [x] Keep live observations separate from the two-timepoint synthetic comparison and preserve last-good state.
+- [x] Keep each live observation paired with its producing receipt; show a later empty-result receipt separately and say when no live observation was ever imported.
+- [x] Keep the Catalyst route behind owner verification and test refusal before any provider call.
+- [x] Run focused Go and UI checks through the guarded local build entry point.
+- [ ] Inspect the ordinary Watch workspace in the served app; the protected panel remains inaccessible while owner verification returns HTTP 409.
+- [x] Inspect the synthetic judge and seasonal surfaces in both apps; verify the Classic tab-icon source and all ten served seasonal image copies against their owner masters.
+- [x] Attempt the single authorized sandbox read through the normal route. It returned HTTP 409: `sensitive owner actions are unavailable until same-user process isolation and OS-backed user verification are qualified`. No credentials were entered and no provider request was made.
+- [ ] Independently review the pinned private candidate and report changed paths, verification receipts, UI steps, and open dependencies.

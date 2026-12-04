@@ -1,0 +1,35 @@
+# F06: synthetic lost-reply fault-injection review
+
+**Historical candidate reviewed:** `6411a8a6e51d2e4d24715eeceaed5c3d0fff5218` (A docs branch `c201cfce5496cd3a7772facb62ea81fa07104c6a`)
+**Static re-review after migration 0015:** `7ba5110fcb7e45281e269edf884e8a9a6362e39c` (A branch `codex/20261110-a-six-gate-owner-card-6411`)
+**Method:** Static review of the tagged test, synthetic fake-provider helper, six-gate receipt consumer, reconciliation interfaces, and retained guarded-run artifacts. No test/build was run for this re-review. No PayPal/account access, credentials, or provider actions.
+
+## Explicit injected boundary
+
+The retained test is `TestSyntheticFaultInjection_WatchAmendmentCorrectedDraftLostReplyRecovery` in `internal/execution/watch_corrected_draft_unknown_integration_test.go` (`//go:build bhg_synthetic_integration`). Its test comment explicitly calls this synthetic fault injection. `FailApprovedSyntheticDraftAfterCreateForIntegrationTest` in `internal/execution/synthetic_integration_testkit.go` validates synthetic-only operation/account state, then uses `syntheticIntegrationLostResponseCreator`: the fake accepts and retains exactly one fabricated DRAFT, then returns `ErrPayPalOutcomeUnknown` before returning the create response. This models a lost reply after the fake side effect; it is not a PayPal request, timeout trace, or network observation.
+
+The test asserts one fake create and zero immediate readbacks, then observes durable `UNKNOWN`. It closes and reopens the synthetic ledger and confirms the state remains `UNKNOWN`, the original amended V1 approval remains stale, and the corrected approval is consumed. Replaying the create through the consumed approval is rejected before the retry fake's create/readback methods run; the create count remains one. The test then reconciles through `SyntheticUnknownDraftReconcilerForIntegrationTest`, which implements only the `draftReconciliationClient` read methods (`searchInvoices` and `showInvoice`) and has no create capability. It asserts one exact search plus one exact-ID readback, a verified readback/receipt, no second create, and that reconciliation replay after verification performs no more search/readback/create.
+
+The companion API test `TestSyntheticSourceToUnknownRecoveryAfterRestart` in `internal/experience/api/synthetic_unknown_recovery_integration_test.go` persists the UNKNOWN ledger, closes it, and recovers it in a distinct subprocess. Its evidence contract asserts the activity is still UNKNOWN before reconciliation, reconciliation is read-only, and counts are exactly one prior create, one search, and one GET. The tagged-test evidence labels the result synthetic and excludes installed service restart, live PayPal, real owner authentication, and gate qualification.
+
+## Retained run evidence and limits
+
+The prior guarded run is retained at `<private-build-root>\outputs\a-f06-unknown-recovery-4ce0ccf5\`:
+
+- `run-manifest.json` records source SHA `4ce0ccf5a95eb5e12b24077d75dd859fad203f5b`, status `passed`, the two test names above, and `focused-test.log` / `synthetic-unknown-recovery.json` hashes.
+- `focused-test.log` records the guarded command output and both package passes.
+- `synthetic-unknown-recovery.json` records separate-process recovery, `UNKNOWN` recovery, verified receipt chain, `fake_provider_create_calls=1`, `fake_provider_search_calls=1`, `fake_provider_readback_calls=1`, and `no_create_on_reconciliation=true`.
+
+Manifest command: `go test -tags=bhg_synthetic_integration -count=1 -timeout 180s -run '^(TestSyntheticFaultInjection_WatchAmendmentCorrectedDraftLostReplyRecovery|TestSyntheticSourceToUnknownRecoveryAfterRestart)$' ./internal/execution ./internal/experience/api`. `focused-test.log` SHA-256: `0B50DAFC5CC44D695B38B774CF15EB02693514C1A4F759DAB4F16B2F05F29F66`. `synthetic-unknown-recovery.json` SHA-256: `5225B84E8BD284F3556B0A5E0D4A01D6BC4799B6D8C4FE9C8AE4801B59D8386B`. The manifest records a guarded projected C: free space of `53.78 GiB` at that historical run.
+
+The earlier statement that all listed source files were byte-for-byte unchanged from `4ce0ccf5` to the reviewed candidate was incorrect. At the current static re-review SHA, `git diff --stat 4ce0ccf5a95eb5e12b24077d75dd859fad203f5b HEAD -- internal/execution/watch_corrected_draft_unknown_integration_test.go internal/execution/synthetic_integration_testkit.go internal/execution/reconciliation.go internal/execution/draft_ledger.go internal/experience/api/synthetic_unknown_recovery_integration_test.go` shows changes in `draft_ledger.go` and `synthetic_integration_testkit.go`. The historical guarded run is therefore not source-matched evidence for those current runtime/helper files and is not a test run on SHA `7ba5110f`. The fixture's successful fake create is the injected premise; it must never be presented as evidence that PayPal accepted a real DRAFT.
+
+## Static review after migration 0015
+
+At `7ba5110fcb7e45281e269edf884e8a9a6362e39c`, the tagged F06 regression still exercises the current `dispatchDraft`/`enterDraft` boundary. `FailApprovedSyntheticDraftAfterCreateForIntegrationTest` seeds only synthetic gate fixtures and dispatches through the ledger. `loadCurrentDispatchGateReceiptsTx` now requires the latest six receipt records to match the operation, operation type, environment, account digest, exact payload digest, policy, evaluator and evidence type; it checks qualified outcome, receipt hash/history, expiry, revocation and current gate-state linkage, and verifies the exact-action receipt is bound to the exact approval. The dispatch decision, approval consumption and `may_have_sent` attempt are then persisted transactionally before the synthetic creator is called.
+
+The injected test asserts one fake create, zero immediate readbacks, durable `UNKNOWN`, and persistence across ledger close/reopen. It denies a blind replay through the consumed approval before the retry fake's create or readback methods run. Reconciliation uses a fake object with only `searchInvoices` and `showInvoice`; exact search criteria identify one retained fake invoice and exact-ID readback yields the receipt. The API restart fixture independently asserts one prior fake create, one search and one readback. The HTTP fake test's allowlist is OAuth token `POST`, read-only invoice-search `POST`, and exact invoice `GET`; it admits no second invoice-create `POST`. These are synthetic fault-injection and local fake-server boundaries, not live provider/network observations. The test definitions were inspected but not rerun at the re-review SHA.
+
+## Result
+
+The retained guarded run proves this path passed at its recorded source SHA `4ce0ccf5a95eb5e12b24077d75dd859fad203f5b`. Static review at `7ba5110fcb7e45281e269edf884e8a9a6362e39c` finds the regression still uses the migrated six-receipt dispatch boundary and still asserts durable `UNKNOWN`, read-only exact recovery, and refusal before a second invoice-create call; it was not executed at that SHA. The fault injection and all gate/owner evidence are synthetic. The six live PayPal gates remain closed; no live provider claim follows from this test.

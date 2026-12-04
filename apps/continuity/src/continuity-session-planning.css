@@ -1,0 +1,178 @@
+.continuity-session-planning {
+  box-sizing: border-box;
+  width: min(100%, 82rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #e9e5db;
+}
+
+.continuity-session-header {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+}
+
+.continuity-session-header p,
+.continuity-session-header h1 {
+  margin: 0;
+}
+
+.continuity-session-header p {
+  color: #c0a46c;
+  font: 700 0.72rem/1.4 var(--bhg-font-mono, monospace);
+  letter-spacing: 0.12em;
+}
+
+.continuity-session-header h1 {
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  font-weight: 500;
+}
+
+.continuity-session-header strong {
+  color: #f0bd7b;
+  font: 700 0.7rem/1.5 var(--bhg-font-mono, monospace);
+  letter-spacing: 0.08em;
+}
+
+.continuity-session-boundary,
+.continuity-session-error {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.1rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(224, 181, 107, 0.28);
+  border-radius: 0.85rem;
+  background: rgba(120, 78, 30, 0.12);
+}
+
+.continuity-session-boundary p,
+.continuity-session-error p {
+  margin: 0;
+  color: #d5d0c4;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.continuity-session-boundary a {
+  justify-self: start;
+  color: #e3c887;
+}
+
+.continuity-session-status,
+.continuity-session-received {
+  color: #c8c3b8;
+  font-size: 0.85rem;
+}
+
+.continuity-session-error strong {
+  color: #f0b6aa;
+}
+
+.continuity-session-planning .today-partner {
+  margin-top: 1rem;
+}
+
+.planning-handoff-scrim {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1rem;
+  background: rgba(9, 19, 17, 0.72);
+}
+
+.planning-handoff-dialog {
+  box-sizing: border-box;
+  width: min(100%, 44rem);
+  max-height: min(90vh, 58rem);
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid #d8e1d9;
+  border-radius: 1.1rem;
+  background: #fffefa;
+  color: #18302b;
+  box-shadow: 0 1.6rem 5rem rgba(4, 15, 10, 0.3);
+}
+
+.planning-handoff-dialog header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.planning-handoff-dialog > p {
+  color: #5f6d67;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.planning-handoff-choices {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+  padding: 0.8rem;
+  border: 1px solid #dce5df;
+  border-radius: 0.75rem;
+}
+
+.planning-handoff-choices legend {
+  padding: 0 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.planning-handoff-choices label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.45rem;
+}
+
+.planning-handoff-choices label > span {
+  display: grid;
+  gap: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.planning-handoff-choices small {
+  color: #64736c;
+}
+
+.planning-handoff-preview {
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  background: #f0f4ef;
+  overflow-wrap: anywhere;
+}
+
+.planning-handoff-preview ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.8rem;
+}
+
+.planning-handoff-confirm {
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.planning-handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+@media (max-width: 540px) {
+  .continuity-session-planning { padding: 0.75rem; }
+  .planning-handoff-actions { display: grid; grid-template-columns: 1fr; }
+  .planning-handoff-actions .today-button { width: 100%; }
+}

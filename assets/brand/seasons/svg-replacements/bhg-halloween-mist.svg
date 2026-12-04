@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">BHG lantern archive</title>
+  <desc id="desc">A quiet archway holds two warm memory lights above a path of three linked stones.</desc>
+  <rect x="14" y="14" width="228" height="228" rx="28" fill="#0a0d0e" stroke="#52675d" stroke-width="2" />
+  <path d="M42 214v-78a86 86 0 0 1 172 0v78" fill="#17201e" stroke="#b7d3b1" stroke-width="5" />
+  <path d="M70 214v-77a58 58 0 0 1 116 0v77" fill="#101514" stroke="#52675d" stroke-width="3" />
+  <path d="M88 214v-64q0-40 40-40t40 40v64" fill="#17201e" stroke="#c39a74" stroke-width="3" />
+  <path d="M112 142h32v42h-32z" fill="#20352c" stroke="#82927b" stroke-width="2" />
+  <circle cx="128" cy="152" r="6" fill="#e2f2cf" />
+  <path d="M128 158v14m-21 0h42" fill="none" stroke="#c39a74" stroke-width="3" stroke-linecap="round" />
+  <path d="M96 88c-2-13 4-21 16-25m48 25c2-13-4-21-16-25" fill="none" stroke="#b7d3b1" stroke-width="3" stroke-linecap="round" />
+  <circle cx="91" cy="91" r="9" fill="#c39a74" />
+  <circle cx="165" cy="91" r="9" fill="#c39a74" />
+  <path d="M75 214h106" fill="none" stroke="#b7d3b1" stroke-width="4" stroke-linecap="round" />
+  <circle cx="128" cy="224" r="4" fill="#e2f2cf" />
+  <circle cx="110" cy="224" r="3" fill="#82927b" />
+  <circle cx="146" cy="224" r="3" fill="#82927b" />
+</svg>

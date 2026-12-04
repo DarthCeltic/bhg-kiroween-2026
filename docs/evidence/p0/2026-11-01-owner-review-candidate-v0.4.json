@@ -1,0 +1,61 @@
+{
+  "schema_version": "bhg.p0-owner-review-candidate.v1",
+  "candidate_id": "bhg.p0-owner-review.v0.4",
+  "created_at": "2026-11-01",
+  "status": "draft_not_adopted",
+  "review_scope": {
+    "existing_manifest_case_count": 50,
+    "mcp_candidate_case_count": 8,
+    "manifest_status": "NOT_TESTED",
+    "mapped_tests_executed": false,
+    "provider_calls_made": false
+  },
+  "baseline": {
+    "requirement_index_path": "docs/evidence/p0/bhg-requirement-index-v0.6-2026-10-19.md",
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_path": "fixtures/p0-manifest.json",
+    "manifest_version": "candidate-0.1",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d"
+  },
+  "artifacts": [
+    {
+      "path": "docs/evidence/p0/2026-11-01-case-mapping-review-draft-v0.4.md",
+      "sha256": "41318d10e014a1c3c8060e845e5a1c22f272dd410911e3774543f1ec73be1ef3",
+      "role": "proposed row-to-requirement crosswalk and current implementation anchors"
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-p0-synthetic-oracle-test-drafts-v0.4.md",
+      "sha256": "ca038403778fb812033ae636a7af984605aa9a4587b28dc17aedf0cfd2a67b29",
+      "role": "50 synthetic scenarios and independent oracle drafts"
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-test-mapping-draft-v0.4.md",
+      "sha256": "37af727efd2f5583a1605b66190a1db83a2acc25c258192c8979df2186d46f71",
+      "role": "proposed unique package and top-level test name for each existing and MCP candidate row"
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-mcp-p0-semantic-drafts-v0.3.md",
+      "sha256": "98f80c5f1a0eeca50a71ab34f13a367ca77fa785e23ee0370a01cbf50b7cd0d8",
+      "role": "eight BHG MCP synthetic semantic case drafts"
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-p0-semantics-quality-bar.md",
+      "sha256": "72c44fc9f6e9cfac7133c01e160a641924969385494213e954c539729edf8a47",
+      "role": "owner-directed source and evidence quality bar"
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-owner-decisions-and-open-choices-v0.4.md",
+      "sha256": "83e37d7efa283564ad2b8191a0c0093195721971930b3aa8b889d567f5a784bf",
+      "role": "supplemental owner decisions and remaining review gates"
+    }
+  ],
+  "current_preflight": {
+    "path": "docs/evidence/p0/2026-11-01-adopted-index-preflight.json",
+    "sha256": "a8dbe8a9c0cf8cf455233c9456626ce9d1131016d5b4ef427591997e593e693c",
+    "mapped_execution_ready": false,
+    "mapped_tests_executed": false,
+    "provider_calls_made": false,
+    "not_tested_rows": 50
+  },
+  "adoption_boundary": "This candidate does not adopt its artifacts, edit the frozen manifest, register tests, qualify behavior, or authorize a mapped-suite run. Owner adoption must bind to the exact candidate SHA-256 after review and after any revisions."
+}

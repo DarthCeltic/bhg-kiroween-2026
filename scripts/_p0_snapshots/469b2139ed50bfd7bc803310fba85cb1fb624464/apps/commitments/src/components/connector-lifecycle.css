@@ -1,0 +1,221 @@
+.bhg-connector-lifecycle {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid rgba(149, 180, 168, 0.2);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, rgba(17, 29, 27, 0.92), rgba(12, 18, 18, 0.96));
+  color: #e8eee9;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+.bhg-connector-lifecycle__header,
+.bhg-connector-lifecycle__actions,
+.bhg-connector-lifecycle__event,
+.bhg-connector-lifecycle__event > div {
+  display: flex;
+  align-items: center;
+}
+
+.bhg-connector-lifecycle__header {
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.bhg-connector-lifecycle__eyebrow {
+  margin: 0 0 0.35rem;
+  color: #85b8a4;
+  font: 700 0.65rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.13em;
+}
+
+.bhg-connector-lifecycle h2,
+.bhg-connector-lifecycle h3,
+.bhg-connector-lifecycle p {
+  margin-top: 0;
+}
+
+.bhg-connector-lifecycle h2 {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.bhg-connector-lifecycle__state {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(133, 184, 164, 0.34);
+  border-radius: 999px;
+  background: rgba(79, 131, 108, 0.12);
+  color: #b8e4d0;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.bhg-connector-lifecycle__state.is-permission_expired,
+.bhg-connector-lifecycle__state.is-permission_revoked,
+.bhg-connector-lifecycle__state.is-unavailable {
+  border-color: rgba(255, 161, 140, 0.42);
+  background: rgba(135, 55, 48, 0.18);
+  color: #ffc4b5;
+}
+
+.bhg-connector-lifecycle__disclosure {
+  max-width: 72ch;
+  margin-bottom: 0;
+  color: #b0beb7;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.bhg-connector-lifecycle__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #d5e1da;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.bhg-connector-lifecycle__consent input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.1rem 0 0;
+  accent-color: #7fc4a2;
+}
+
+.bhg-connector-lifecycle__actions {
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.bhg-connector-lifecycle__actions button {
+  min-height: 2.35rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #8acbad;
+  border-radius: 0.7rem;
+  background: #9ad7b9;
+  color: #14231d;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.bhg-connector-lifecycle__actions button.is-secondary {
+  border-color: rgba(169, 194, 181, 0.34);
+  background: rgba(204, 223, 213, 0.06);
+  color: #d6e1da;
+}
+
+.bhg-connector-lifecycle__actions button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.bhg-connector-lifecycle__actions button:focus-visible,
+.bhg-connector-lifecycle__consent input:focus-visible {
+  outline: 2px solid #d3f4e0;
+  outline-offset: 3px;
+}
+
+.bhg-connector-lifecycle__message {
+  margin: 0;
+  color: #abd9c1;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.bhg-connector-lifecycle__message.is-error {
+  color: #ffb9aa;
+}
+
+.bhg-connector-lifecycle__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.bhg-connector-lifecycle__facts div {
+  min-width: 0;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid rgba(154, 185, 169, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(5, 12, 10, 0.3);
+}
+
+.bhg-connector-lifecycle__facts dt {
+  color: #8ea69a;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.bhg-connector-lifecycle__facts dd {
+  overflow-wrap: anywhere;
+  margin: 0.28rem 0 0;
+  color: #e2ebe5;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.bhg-connector-lifecycle__events {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(149, 180, 168, 0.15);
+}
+
+.bhg-connector-lifecycle__events h3 {
+  margin-bottom: 0;
+  font-size: 0.84rem;
+}
+
+.bhg-connector-lifecycle__event {
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid rgba(149, 180, 168, 0.14);
+  border-radius: 0.7rem;
+  background: rgba(5, 12, 10, 0.34);
+}
+
+.bhg-connector-lifecycle__event > div {
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-size: 0.73rem;
+}
+
+.bhg-connector-lifecycle__event span {
+  color: #9fb3a8;
+}
+
+.bhg-connector-lifecycle__event code {
+  flex: 0 0 auto;
+  color: #aedfc5;
+  font-size: 0.68rem;
+}
+
+.bhg-connector-lifecycle__events > p {
+  margin: 0;
+  color: #9aaca1;
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 680px) {
+  .bhg-connector-lifecycle__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bhg-connector-lifecycle__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bhg-connector-lifecycle__event {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

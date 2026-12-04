@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "bhg": {
+      "command": "go",
+      "args": ["run", "./cmd/bhg", "mcp"],
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": [
+        "bhg_read_continuity_item",
+        "bhg_read_research_proposal",
+        "bhg_request_continuity_item_access",
+        "bhg_request_research_proposal",
+        "bhg_research_plan"
+      ]
+    }
+  }
+}

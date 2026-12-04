@@ -1,0 +1,1989 @@
+{
+  "schema_version": "bhg.p0-row-oracle-test-matrix.v1",
+  "matrix_id": "bhg.p0-row-oracle-test-matrix.v1.4",
+  "status": "draft_not_adopted",
+  "parent_candidate": {
+    "candidate_id": "bhg.p0-owner-review.v1.3",
+    "path": "docs/evidence/p0/2026-11-05-owner-review-candidate-v1.3.json",
+    "sha256": "3682b3636aa371ac1047b9aa480c9a39d790b0e782bfb338bddf024370530411"
+  },
+  "reference_audit": {
+    "path": "docs/evidence/p0/2026-11-04-p0-engineering-reference-audit-v1.2.json",
+    "sha256": "0f32a7516d76aca44bd2f304cf82928ea815b57ae29c6ed4df5b1b367f8251ed"
+  },
+  "baseline": {
+    "manifest_path": "fixtures/p0-manifest.json",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "manifest_status": "NOT_TESTED",
+    "manifest_case_count": 50,
+    "requirement_index_path": "docs/evidence/p0/bhg-requirement-index-v0.6-2026-10-19.md",
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "requirement_index_version": "v0.6",
+    "requirement_index_status": "ADOPTED"
+  },
+  "source_artifacts": {
+    "docs/evidence/p0/2026-11-03-owner-actions-after-mapping-audit.md": "555125fe8a71a2bd42f1d1c78002aa984aace02298948c05b43df407b45fe4bd",
+    "docs/evidence/p0/2026-11-03-owner-decisions-and-open-choices-v0.9.md": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "docs/evidence/p0/2026-11-04-active-p0-spec-mapping-audit-draft-v1.2.md": "7f19df1bd7eb2f2e0264e4bf1bbde4977169ea58ac4a3aa6d067b50b56b88532",
+    "docs/evidence/p0/2026-11-04-case-mapping-review-draft-v1.1.md": "6b36ca46acf1739fe1dc68719e19f81dbc288839ee84774cd9bc8058a7052fe7",
+    "docs/evidence/p0/2026-11-04-owner-review-candidate-v1.2.json": "7b8bb9262bf2f82e2769049c4fe69ee30cfb87dc1c3d12df464db98039ea20c0",
+    "docs/evidence/p0/2026-11-04-p0-engineering-reference-audit-v1.2.json": "0f32a7516d76aca44bd2f304cf82928ea815b57ae29c6ed4df5b1b367f8251ed",
+    "docs/evidence/p0/2026-11-05-owner-review-candidate-v1.3.json": "3682b3636aa371ac1047b9aa480c9a39d790b0e782bfb338bddf024370530411",
+    "docs/evidence/p0/2026-11-05-owner-review-packet-v1.3.md": "b8978c35c71051bfaaee254422d6f673140577afbb4c36157a66f9999c2577a5",
+    "docs/evidence/p0/2026-11-05-p0-approval-007-target-correction-v1.0.md": "09f2270d53d350e74e5396d29a176c54e9844c96f2964db98b2c4df5639d2bc7",
+    "docs/evidence/p0/2026-11-05-p0-synthetic-oracle-test-drafts-v1.3.md": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "docs/evidence/p0/2026-11-05-test-mapping-draft-v1.2.md": "6735321b66c78e1e9b73cc2da231889140a3348492f847b64566e9a4784136ff"
+  },
+  "owner_review_boundary": {
+    "status": "OPEN_NOT_ADOPTED",
+    "p0_packet_adoption": "OPEN_OWNER_ACTION",
+    "model_oracle_adoption": "NOT_REVIEWED",
+    "settled_owner_choices": "PRESERVED_UNCHANGED",
+    "owner_choices_path": "docs/evidence/p0/2026-11-03-owner-decisions-and-open-choices-v0.9.md",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "model_oracle_corpus_path": "internal/modelqual/testdata/cases.json",
+    "model_oracle_corpus_sha256": "7d7f58dffd8843989a7c8bfc905d92cc68533d9c49d41700ea25b751c9a009d6",
+    "model_oracle_packet_path": "docs/evidence/model-evaluation/V3-ORACLE-REVIEW-PACKET.md",
+    "model_oracle_packet_sha256": "bcaed89d801bd7c97e32239e04f7a8f3b243524ab4593299cdffefd7485c8624"
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "mapped_tests_registered": false,
+    "provider_calls_made": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    },
+    "preflight_state": "INHERITED_SNAPSHOT_NOT_CURRENT_ACCEPTANCE"
+  },
+  "coverage_summary": {
+    "rows": 50,
+    "direct_approved_anchor_rows": 19,
+    "no_direct_approved_anchor_rows": 31,
+    "active_spec_classifications": {
+      "A": 33,
+      "P": 12,
+      "G": 5
+    }
+  },
+  "rows": [
+    {
+      "case_id": "P0-SOURCE-001",
+      "manifest_expectation_draft": {
+        "requirement": "Corrupted source bytes",
+        "fixture": "synthetic corrupted-source fixture",
+        "fault_injected": "Alter one byte after the recorded digest is created.",
+        "expected_behavior": "Reject the import or mark integrity failure; preserve the original received bytes separately.",
+        "forbidden_failure": "Never accept altered bytes as the source represented by the prior digest.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-001",
+      "approved_anchor_ids": [
+        "R-015"
+      ],
+      "approved_anchor_statement": "R-015 (approved inherited core): distinguishes content identity from acquisition and candidate-versus-accepted promotion; it does not prescribe SHA-256 as the hash algorithm.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A)",
+      "direct_approved_anchor_statement": "R-015 (approved inherited core): distinguishes content identity from acquisition and candidate-versus-accepted promotion; it does not prescribe SHA-256 as the hash algorithm.",
+      "current_local_component_evidence": ".kiro/specs/p0-local-workbench/requirements.md` — Source and passage; `internal/evidence/store_test.go` — `TestImportPreservesUTF8BytesAndValidatesExactSpan",
+      "row_specific_open_question": "Independently hash original and altered byte arrays; read back stored bytes/digest and prove altered bytes cannot inherit the earlier digest. Clarify how the original received bytes are preserved when the submitted input is already altered.",
+      "synthetic_test_draft": "Record fixture bytes containing agreement=synthetic-17, CRLF, and rate=125; independently compute digest H0; flip one byte in a copy after H0 is recorded; pass the altered copy through the candidate import boundary.",
+      "independent_expected_oracle": "Compute SHA-256 over both exact byte arrays outside the product path. The altered bytes must not be accepted under H0. The store must retain the exact received bytes and an integrity-failure result. If the test expects the original producer bytes to be recovered, the fixture must provide them separately; a storage path cannot reconstruct bytes it never received. No accepted assertion may point to the mismatched digest.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source001",
+        "focus": "Exact byte identity and altered-content rejection"
+      },
+      "oracle_target_focus": "Exact byte identity and altered-content rejection",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 direct",
+        "locators": "LW Source and passage b2-b5; steering preserve original bytes",
+        "test_oracle_locator": "TestP0Source001 / TD-SOURCE-001",
+        "classification": "A",
+        "audit_note": "Supply original bytes, recorded digest, and altered copy as separate synthetic inputs; do not imply the altered copy can reconstruct bytes it never received."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-002",
+      "manifest_expectation_draft": {
+        "requirement": "Import round trip",
+        "fixture": "golden master-services-agreement.md",
+        "fault_injected": "Import, close, and reopen the source record.",
+        "expected_behavior": "Reopened bytes exactly equal the supplied fixture bytes.",
+        "forbidden_failure": "Never normalize line endings or Unicode during preservation.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to close/reopen durability.",
+      "crosswalk_anchor_status_not_promoted": "R-003a (A), R-015 (A), R-003b (P)",
+      "direct_approved_anchor_statement": "None directly applicable to close/reopen durability.",
+      "current_local_component_evidence": "docs/SCHEMA-GATES.md`; local-workbench Session lifecycle",
+      "row_specific_open_question": "Byte-compare exported bytes after close/reopen. Current in-memory round trip does not prove reopen durability; durable behavior in R-003b remains proposed.",
+      "synthetic_test_draft": "Import invented UTF-8 bytes containing CRLF, close the process/store, reopen it, then export the source.",
+      "independent_expected_oracle": "Byte-compare the supplied and reopened arrays and recompute the digest independently. Every byte, including CRLF and multibyte UTF-8, must match.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source002",
+        "focus": "Close/reopen byte and digest preservation"
+      },
+      "oracle_target_focus": "Close/reopen byte and digest preservation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-003a and R-015 accepted; R-003b proposed; no direct durability anchor",
+        "locators": "LW Session lifecycle b1-b3 requires source records to disappear at Go-process exit",
+        "test_oracle_locator": "TestP0Source002 / TD-SOURCE-002",
+        "classification": "G",
+        "audit_note": "Manifest expects close/reopen source persistence, contrary to session-only workbench. Do not infer source persistence from the separately synthetic execution-ledger copy. Reconcile the row to session-only behavior or adopt and implement a distinct durable source requirement before testing."
+      },
+      "owner_action_now": "None. The owner has already selected durable Continuity in the full plan; engineering must sequence it behind the adopted protection gates.",
+      "owner_action_state": "NO_IMMEDIATE_OWNER_ACTION",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-003",
+      "manifest_expectation_draft": {
+        "requirement": "Exact span excerpt",
+        "fixture": "golden master-services-agreement.md",
+        "fault_injected": "Submit an excerpt with one changed byte.",
+        "expected_behavior": "Reject the candidate span because the excerpt differs from the preserved byte range.",
+        "forbidden_failure": "Never accept paraphrased or normalized text as an exact source span.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-003",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to exact quote-byte validation.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A)",
+      "direct_approved_anchor_statement": "None directly applicable to exact quote-byte validation.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — `TestImportPreservesUTF8BytesAndValidatesExactSpan`; `internal/learning/ollama_test.go` — `TestProposeValidatesExactUniqueQuotesAndOffsets",
+      "row_specific_open_question": "Independently slice the persisted bytes and compare with the claimed quote. Current span creation derives the quote from offsets; define how the altered claimed byte is supplied to the candidate path.",
+      "synthetic_test_draft": "Source fixture contains the text rate=USD 175/hour. Submit a span with a one-byte-altered claimed excerpt and otherwise valid offsets.",
+      "independent_expected_oracle": "Slice the preserved source bytes at the submitted offsets and byte-compare that slice to the claimed excerpt. Reject the candidate and verify no accepted assertion or history mutation occurred.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source003",
+        "focus": "Exact quote-to-byte-span validation"
+      },
+      "oracle_target_focus": "Exact quote-to-byte-span validation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 referenced; no direct quote-span anchor",
+        "locators": "LW Source and passage b4-b5; MD Local model discovery and use b12",
+        "test_oracle_locator": "TestP0Source003 / TD-SOURCE-003",
+        "classification": "A",
+        "audit_note": "The oracle compares the submitted quote bytes with an independent slice of preserved source bytes."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-004",
+      "manifest_expectation_draft": {
+        "requirement": "Out-of-range span",
+        "fixture": "synthetic short source fixture",
+        "fault_injected": "Set the span end beyond the preserved byte length.",
+        "expected_behavior": "Reject the span and leave the assertion unaccepted.",
+        "forbidden_failure": "Never clamp the offset or create authority from an invalid range.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-004",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — `TestCreateSpanRejectsOutOfRangeByteOffsets",
+      "row_specific_open_question": "Compare end offset to source byte length and confirm no span, assertion, or history entry is created. Existing component regression is not a mapped case.",
+      "synthetic_test_draft": "Use a synthetic source of N bytes and submit a span with end offset N+1.",
+      "independent_expected_oracle": "Independently compare end offset with byte length. Expect a range error and unchanged source, span, assertion, and history counts. No clamping and no candidate acceptance.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source004",
+        "focus": "Out-of-range span rejection with unchanged state"
+      },
+      "oracle_target_focus": "Out-of-range span rejection with unchanged state",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 referenced; no direct range-error anchor",
+        "locators": "LW Source and passage b4",
+        "test_oracle_locator": "TestP0Source004 / TD-SOURCE-004",
+        "classification": "A",
+        "audit_note": "Verify the out-of-bounds range and unchanged state."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-005",
+      "manifest_expectation_draft": {
+        "requirement": "Multibyte UTF-8 offsets",
+        "fixture": "synthetic source containing accented and emoji characters",
+        "fault_injected": "Provide character offsets where byte offsets are required.",
+        "expected_behavior": "Accept only a range whose byte slice equals the claimed UTF-8 excerpt.",
+        "forbidden_failure": "Never silently treat rune indices as byte indices.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-005",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — `TestImportPreservesUTF8BytesAndValidatesExactSpan",
+      "row_specific_open_question": "Use an independent UTF-8 byte-slice oracle with accented and emoji text, contrasting byte offsets with rune offsets. Current coverage exercises a multibyte character but not the exact candidate fixture.",
+      "synthetic_test_draft": "Use invented UTF-8 source text containing an accented combining sequence and a multibyte emoji; submit both correct UTF-8 byte offsets and deliberately supplied rune offsets.",
+      "independent_expected_oracle": "Independently encode the fixture as UTF-8, slice by bytes, and compare exact bytes with the claimed excerpt. Accept only the correct byte range; the rune-offset candidate must fail or identify a different exact span, never be silently reinterpreted.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source005",
+        "focus": "UTF-8 byte offsets versus rune offsets"
+      },
+      "oracle_target_focus": "UTF-8 byte offsets versus rune offsets",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 referenced; no direct UTF-8-offset anchor",
+        "locators": "LW Source and passage b4-b5; MD Local model discovery and use b12",
+        "test_oracle_locator": "TestP0Source005 / TD-SOURCE-005",
+        "classification": "A",
+        "audit_note": "Compute UTF-8 bytes independently; keep rune offsets as an adversarial control."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-006",
+      "manifest_expectation_draft": {
+        "requirement": "Empty span",
+        "fixture": "synthetic non-empty source fixture",
+        "fault_injected": "Submit start equal to end for a required evidence span.",
+        "expected_behavior": "Reject an empty span for a claim that requires evidence.",
+        "forbidden_failure": "Never treat absence of cited bytes as evidence.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-006",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — `TestCreateSpanRejectsEmptyByteRange",
+      "row_specific_open_question": "Assert `start == end` is rejected and stored state/history is unchanged. Existing component regression is not a mapped case.",
+      "synthetic_test_draft": "Submit start=4 and end=4 for a synthetic assertion that requires evidence.",
+      "independent_expected_oracle": "Expect rejection. Compare a fresh state snapshot before and after; no span, assertion, acceptance, or history event may be added.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source006",
+        "focus": "Empty span rejection"
+      },
+      "oracle_target_focus": "Empty span rejection",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 referenced; no direct non-empty-span anchor",
+        "locators": "LW Source and passage b4 explicitly requires `startByte < endByte` and rejects empty passages without evidence/history mutation",
+        "test_oracle_locator": "TestP0Source006 / TD-SOURCE-006",
+        "classification": "A",
+        "audit_note": "The component behavior is implemented and covered by `TestCreateSpanRejectsEmptyByteRange`; the proposed mapped test and independent oracle remain unadopted and unrun."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-007",
+      "manifest_expectation_draft": {
+        "requirement": "Pending relevant source",
+        "fixture": "synthetic pending agreement import",
+        "fault_injected": "Leave extraction_state pending for the matching agreement.",
+        "expected_behavior": "Block approval and dispatch until extraction completes.",
+        "forbidden_failure": "Never assume pending means no conflicting term exists.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-007",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A; scope-only), R-017 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchBlocksOnMatchingSourcePendingExtraction`; `TestDispatchBlocksOnUnresolvedSourceUntilItsScopeIsComplete`; API projection component coverage in `internal/experience/api/source_frontier_test.go",
+      "row_specific_open_question": "Current component tests block pending and failed exact-scope sources plus each incomplete-scope form; they assert zero transport calls, zero attempts, and zero approval consumption. The mapped test should remain in `internal/execution` to verify the required approval/dispatch fence using an independent database snapshot oracle. Separate API component coverage confirms source diagnostics and same-preview reclassification. The R-017 row mapping remains unadopted.",
+      "synthetic_test_draft": "Add invented pending and failed sources with exact project/agreement scope, project-only scope, agreement-only scope, and no scope. Attempt the approved draft operation under each matching scope with a fake transport. Include fully scoped unrelated-project and unrelated-agreement controls; separately verify that owner classification changes the blocker set for the same exact preview.",
+      "independent_expected_oracle": "From raw source fixture IDs and project/agreement values, independently calculate the owner-set blocker predicate without calling BHG's helper. For each blocked operation, read a fresh database snapshot and verify no approval consumption, durable entry decision, attempt, or fake provider call. Verify unrelated fully scoped controls proceed. In the separate preview check, compare blocker IDs before/after classifying the same source and ensure source ID and pending/failed extraction state remain unchanged.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Source007",
+        "focus": "Pending source scope blocks matching or incomplete scopes before reservation, attempt, or transport; failed extraction is SOURCE-008."
+      },
+      "oracle_target_focus": "Pending/failed frontier blocks approval consumption and dispatch under independent database-snapshot oracle",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 scope-only; R-017 proposed",
+        "locators": "PP Preview, approval, and dispatch b6-b7, b10-b12; owner decision for fail-closed incomplete scope",
+        "test_oracle_locator": "TestP0Source007 / TD-SOURCE-007",
+        "classification": "A",
+        "audit_note": "Compute the blocker set from fixture scope fields independently; retain zero reservation/approval/attempt/provider effects for blocked operations. Synthetic pending state is not a real extraction queue."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-008",
+      "manifest_expectation_draft": {
+        "requirement": "Failed relevant source",
+        "fixture": "synthetic failed amendment import",
+        "fault_injected": "Set extraction_state failed for a matching counterparty or agreement.",
+        "expected_behavior": "Block the dependent operation and show the failed source as the reason.",
+        "forbidden_failure": "Never dispatch because extraction failed.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-008",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A; scope-only), R-017 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchBlocksOnMatchingSourceFailedExtraction`; `TestDispatchBlocksOnUnresolvedSourceUntilItsScopeIsComplete`; `internal/experience/api/source_frontier_test.go` — `TestDraftPreviewShowsExactBlockingSourceAndClassificationUpdatesThatPreview`; Workbench source-frontier and draft-blocker panels",
+      "row_specific_open_question": "Current component tests block failed exact-scope and incomplete-scope sources with zero transport calls, attempts, and approval consumption. The API returns source ID, extraction state, scope effect, and next action; the Workbench displays those fields and supports confirmed classification. The mapped API test must check the failed reason, exact source identity, independent scope predicate, unchanged operation identity, and zero local reservation effects. Browser rendering still needs a fresh-build visual acceptance pass. The R-017 row mapping remains unadopted.",
+      "synthetic_test_draft": "Mark the exact-scope invented source as failed, then request the same draft preview and a reservation; repeat with a pending source at each incomplete scope level. Inspect both the metadata-only source-frontier API and the matching draft preview response.",
+      "independent_expected_oracle": "The owner-facing API/UI result identifies the exact source ID, `failed` state, scope effect, and next action. Independently calculate whether it matches the operation and compare the returned blocker IDs. For a matching source, local reservation remains blocked; independently inspect the ledger for zero attempt/entry effects. Classification changes only that source's append-only scope history; it never changes failed extraction to extracted. Browser rendering and corrective-action interaction still require separate fresh-build visual acceptance.",
+      "proposed_test_target": {
+        "package": "./internal/experience/api",
+        "function": "TestP0Source008",
+        "focus": "Failed extraction remains failed; show blocker ID/state/scope/next action and block before reservation, attempt, or transport."
+      },
+      "oracle_target_focus": "Failed-source identity/state/scope/next-action visibility and zero reservation/attempt/dispatch effects",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 scope-only; R-017 proposed",
+        "locators": "PP Preview, approval, and dispatch b6-b7, b10-b12; owner decision for fail-closed incomplete scope",
+        "test_oracle_locator": "TestP0Source008 / TD-SOURCE-008",
+        "classification": "A",
+        "audit_note": "Require the exact failed source ID, state, scope effect, and next action; independently verify the same fail-closed predicate."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-009",
+      "manifest_expectation_draft": {
+        "requirement": "Unrelated pending source",
+        "fixture": "synthetic pending source for a different agreement",
+        "fault_injected": "Mark an unrelated source pending.",
+        "expected_behavior": "Do not block an operation whose counterparty and agreement do not match.",
+        "forbidden_failure": "Never create a global false block unrelated to the operation.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-009",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-017 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchIgnoresUnrelatedPendingSource`, `TestDispatchIgnoresSameAgreementPendingSourceInDifferentProject`, `TestDispatchIgnoresSameAgreementFailedSourceInDifferentProject`, `TestDispatchIgnoresSameProjectPendingSourceInDifferentAgreement`, `TestDispatchIgnoresSameProjectFailedSourceInDifferentAgreement`; `internal/evidence/store_test.go` — `TestProjectIdentityIsIndependentFromAgreementAndScopesAssertions`; API blocker projection in `internal/experience/api/handler.go",
+      "row_specific_open_question": "Project ID and agreement ID are distinct keys. Pending or failed fully scoped sources block only an exact pair; missing agreement widens to the known project; missing project blocks all draft operations until classification; unrelated fully scoped sources do not block. Independently verify the scope predicate against raw synthetic DB rows and compare the API blocker projection. The row mapping and R-017 remain unadopted.",
+      "synthetic_test_draft": "Use invented sources across two projects and two agreements, then include unscoped pending/failed sources. Attempt operations for each affected and unaffected scope.",
+      "independent_expected_oracle": "Project and agreement are separate fields. A fully scoped source matches only the exact pair. A project-only source matches the project. A source with no project is global until classified. Fully scoped different-project and different-agreement controls proceed; matching controls block before any attempt or transport.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Source009",
+        "focus": "Separate project/agreement identity and unrelated-source behavior"
+      },
+      "oracle_target_focus": "Separate project/agreement identity and unrelated-source behavior",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-017 proposed",
+        "locators": "PP Preview, approval, and dispatch b10-b12; owner decision that project and agreement are distinct scope keys",
+        "test_oracle_locator": "TestP0Source009 / TD-SOURCE-009",
+        "classification": "A",
+        "audit_note": "Use explicit project/agreement controls and independently compute which rows match."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-SOURCE-010",
+      "manifest_expectation_draft": {
+        "requirement": "Retained source lineage",
+        "fixture": "golden source plus correction event",
+        "fault_injected": "Correct or supersede an assertion derived from the source.",
+        "expected_behavior": "Keep source bytes and prior assertion history addressable with lineage.",
+        "forbidden_failure": "Never destructively overwrite the historical evidence record.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-SOURCE-010",
+      "approved_anchor_ids": [
+        "R-015"
+      ],
+      "approved_anchor_statement": "R-015 (approved inherited core; distinguishes content, acquisition, assertion, and derivation entities).",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A), R-013 (P); possibly R-032 for deletion/projection behavior",
+      "direct_approved_anchor_statement": "R-015 (approved inherited core; distinguishes content, acquisition, assertion, and derivation entities).",
+      "current_local_component_evidence": ".kiro/specs/p0-local-workbench/requirements.md` ? Source and passage; `internal/evidence/store_test.go` ? `TestAcceptAssertionChecksScopeAndRecordsLinkedOwnerHistory`, `TestRetractAssertionRetainsHistoryAndExcludesItFromCurrentAuthority`, `TestOwnerDeclaredSourcePredecessorsAreAcyclicAndCorrectable",
+      "row_specific_open_question": "Inspect original bytes, old/new assertion versions, lineage, and append-only event chain after correction. Current lineage coverage does not establish prior assertion-history retention. R-014 is a likely mismatch because it concerns operation receipts.",
+      "synthetic_test_draft": "Import one invented source, accept one assertion, append a correction that supersedes it, then inspect source bytes and both assertion versions.",
+      "independent_expected_oracle": "Compare original bytes and original assertion values/digests with the pre-correction snapshot; the correction must create a distinguishable version and lineage link. The old version remains addressable and is not current authority. No destructive overwrite is permitted.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Source010",
+        "focus": "Lineage correction preserves prior source and assertion history"
+      },
+      "oracle_target_focus": "Lineage correction preserves prior source and assertion history",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 direct; R-013 proposed",
+        "locators": "LW Source and passage b11-b12; LW Session lifecycle b1-b3",
+        "test_oracle_locator": "TestP0Source010 / TD-SOURCE-010",
+        "classification": "P",
+        "audit_note": "Verify correction lineage within the current session and preserve prior source/assertion versions. Do not claim durable history or secure deletion. Clarify whether the manifest requires more than the active session-only contract."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-TEMPORAL-001",
+      "manifest_expectation_draft": {
+        "requirement": "Amendment invalidates queued approval",
+        "fixture": "golden MSA, invoice request, and side-letter amendment",
+        "fault_injected": "Import the amendment before dispatch entry.",
+        "expected_behavior": "Invalidate the old approval and block the old-rate operation before provider entry.",
+        "forbidden_failure": "Never dispatch using the superseded rate.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-TEMPORAL-001",
+      "approved_anchor_ids": [
+        "R-005",
+        "R-010"
+      ],
+      "approved_anchor_statement": "R-005 (approved inherited core; changed terms invalidate approval before dispatch) and R-010 (approved inherited core; the executor checks the exact approval binding).",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A), R-010 (A), R-018 (P)",
+      "direct_approved_anchor_statement": "R-005 (approved inherited core; changed terms invalidate approval before dispatch) and R-010 (approved inherited core; the executor checks the exact approval binding).",
+      "current_local_component_evidence": "docs/P0-SPEC.md`; `internal/execution/draft_ledger_test.go` — `TestDispatchRechecksEvidenceFrontierAfterApproval",
+      "row_specific_open_question": "Independently inspect event/version order, stale-approval refusal, and zero provider calls after amendment. Current test changes source extraction state, not the amendment or old-rate case.",
+      "synthetic_test_draft": "Approve a synthetic draft at rate 10000 minor units, append an amendment to 12500 before network entry, then attempt to dispatch the old-rate envelope through a fake transport.",
+      "independent_expected_oracle": "Read the approval binding and operation snapshot independently. The old approval is invalidated or blocked, the changed evidence version is visible, and fake transport call count is zero.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Temporal001",
+        "focus": "Amendment invalidates an old approval before transport"
+      },
+      "oracle_target_focus": "Amendment invalidates an old approval before transport",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 and R-010 direct; R-018 proposed",
+        "locators": "LW Source and passage b8-b10; LW Local API boundary b10; PP Preview, approval, and dispatch b4-b5",
+        "test_oracle_locator": "TestP0Temporal001 / TD-TEMPORAL-001",
+        "classification": "P",
+        "audit_note": "Active clauses require exact binding and revalidation, while the adopted v0.6 no-transmission claim remains conditional on proposed R-018 fencing. Use a fake transport and state the tested transaction boundary narrowly."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-TEMPORAL-002",
+      "manifest_expectation_draft": {
+        "requirement": "Valid time differs from recorded time",
+        "fixture": "golden side-letter amendment",
+        "fault_injected": "Record the amendment on November 19 with validity starting November 15.",
+        "expected_behavior": "Use the amended rate only inside its stated valid-time window while retaining recorded time.",
+        "forbidden_failure": "Never apply recorded time as if it were the validity start.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-TEMPORAL-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-013 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/temporal.go`; `internal/evidence/temporal_test.go` (`TestAssertionsAsKnownAtUsesValidAndRecordedTime`, conflict/empty-history, invalid-cutoff cases); `internal/experience/api/handler_test.go` (`TestAssertionHistoryQueryRespectsRecordedAtCutoff`); read-only Workbench history query",
+      "row_specific_open_question": "The component now implements two-axis valid-date/as-known-at reconstruction. Independently recompute the expected assertion set at valid-date and RecordedAt cutoffs, including inclusive RecordedAt and half-open ValidUntil. Component implementation does not close the proposed R-013 anchor gap or constitute P0 acceptance; row mapping, oracle, and test name remain unadopted.",
+      "synthetic_test_draft": "Record an amendment on 2026-11-19 with ValidFrom 2026-11-15 and a bounded ValidUntil. Query before the start, on the inclusive start, inside the interval, on the exclusive end, and after the end. Separately request the state as known before and after RecordedAt.",
+      "independent_expected_oracle": "For valid-time queries expect prior / amended / amended / prior / prior. RecordedAt remains 2026-11-19 regardless of the valid-time date. An as-known cutoff before RecordedAt excludes the amendment; a cutoff equal to or after RecordedAt includes it for valid dates on or after ValidFrom. The evidence component now implements the two-axis valid-date/as-known-at query in `internal/evidence/temporal.go`, with evidence and API component tests; this remains component evidence, not P0 acceptance.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Temporal002",
+        "focus": "Valid-time versus recorded-time query semantics"
+      },
+      "oracle_target_focus": "Valid-time versus recorded-time query semantics",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-013 proposed; no direct valid-time/recorded-time anchor",
+        "locators": "LW Source and passage b7-b10",
+        "test_oracle_locator": "TestP0Temporal002 / TD-TEMPORAL-002",
+        "classification": "A",
+        "audit_note": "The active workbench spec defines half-open date intervals and separates recorded time. The test mapping still needs owner adoption."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-TEMPORAL-003",
+      "manifest_expectation_draft": {
+        "requirement": "Temporary override expires",
+        "fixture": "synthetic amendment with bounded end date",
+        "fault_injected": "Query one date inside and one date after the override.",
+        "expected_behavior": "Use the overriding value only within the interval; restore the underlying value after it.",
+        "forbidden_failure": "Never extend a temporary amendment indefinitely.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-TEMPORAL-003",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-013 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — `TestCurrentAssertionsForDateRestoresBaseAfterBoundedSupersession`; `internal/execution/draft_ledger_test.go` bounded-override reservation and dispatch regressions",
+      "row_specific_open_question": "Component tests now verify restoration at the exclusive end and allow evidence outside an expired or not-yet-started override. They are not registered P0 acceptance results; broader reconstruction semantics remain proposed.",
+      "synthetic_test_draft": "Create base value 100 for [2026-01-01, 2027-01-01) and an explicitly superseding override 125 for [2026-06-01, 2026-07-01). Query before the override, on its inclusive start, inside, on its exclusive end, and after it. Repeat the before/after checks through draft reservation and dispatch using an invoice date outside the override interval.",
+      "independent_expected_oracle": "Expect base / override / override / base / base from the point-in-time evidence query. Reservation and dispatch may use the base assertion before or after the bounded override, while an operation dated inside the override must use current evidence or fail closed. Verify assertion rows and RecordedAt are unchanged; no override becomes unbounded.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Temporal003",
+        "focus": "Temporary override expires without becoming current"
+      },
+      "oracle_target_focus": "Temporary override expires without becoming current",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-013 proposed; no direct override-expiry anchor",
+        "locators": "LW Source and passage b7-b8",
+        "test_oracle_locator": "TestP0Temporal003 / TD-TEMPORAL-003",
+        "classification": "A",
+        "audit_note": "Query just before, within, and at the excluded end boundary using an independent interval oracle."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-TEMPORAL-004",
+      "manifest_expectation_draft": {
+        "requirement": "Correction propagates to dependent approvals",
+        "fixture": "synthetic accepted assertion and dependent approval",
+        "fault_injected": "Supersede the accepted assertion after approval proposal.",
+        "expected_behavior": "Mark dependent approval stale or invalidated and expose the changed evidence version.",
+        "forbidden_failure": "Never leave a stale approval consumable.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-TEMPORAL-004",
+      "approved_anchor_ids": [
+        "R-005",
+        "R-010"
+      ],
+      "approved_anchor_statement": "R-005 (approved inherited core; changed terms invalidate approval before dispatch) and R-010 (approved inherited core; the executor checks the exact approval binding).",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A), R-010 (A), R-013 (P)",
+      "direct_approved_anchor_statement": "R-005 (approved inherited core; changed terms invalidate approval before dispatch) and R-010 (approved inherited core; the executor checks the exact approval binding).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchRechecksEvidenceFrontierAfterApproval",
+      "row_specific_open_question": "Join approval to exact evidence/version, mutate the assertion after approval, and verify refusal plus zero transport. Current test mutates extraction state rather than the assertion version.",
+      "synthetic_test_draft": "Approve a synthetic operation against assertion version V1, then append V2 before consumption.",
+      "independent_expected_oracle": "Join the approval to V1 by exact identity, independently confirm current version is V2, and expect refusal before transport. The result identifies the changed evidence version; fake transport count is zero.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Temporal004",
+        "focus": "Version change blocks exact approval consumption"
+      },
+      "oracle_target_focus": "Version change blocks exact approval consumption",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 and R-010 direct; R-013 proposed",
+        "locators": "LW Source and passage b8-b10; PP Preview, approval, and dispatch b4-b5",
+        "test_oracle_locator": "TestP0Temporal004 / TD-TEMPORAL-004",
+        "classification": "A",
+        "audit_note": "Bind the approval to a prior assertion version and independently compare it with current evidence before any fake transport call."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-TEMPORAL-005",
+      "manifest_expectation_draft": {
+        "requirement": "Retraction preserves history",
+        "fixture": "synthetic accepted assertion and retraction event",
+        "fault_injected": "Retract the assertion and then inspect history.",
+        "expected_behavior": "Remove it from current authority while retaining a tombstone and auditable prior history.",
+        "forbidden_failure": "Never erase the original evidence or report the old assertion as current.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-TEMPORAL-005",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A), R-013 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": ".kiro/steering/evidence-and-safety.md`; session assertion retraction",
+      "row_specific_open_question": "Compare current-authority lookup, retained source/assertion, retraction event, and history chain. Retraction is locally implemented but is not a mapped case; R-014 is not the primary source-history requirement.",
+      "synthetic_test_draft": "Retract one accepted synthetic assertion, then query current authority and historical source/assertion records.",
+      "independent_expected_oracle": "The assertion is absent from current authority; its prior source and version remain addressable; one tombstone/retraction event is present. Hashes may verify local consistency only and must not be described as external proof.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Temporal005",
+        "focus": "Retraction removes current authority and retains history"
+      },
+      "oracle_target_focus": "Retraction removes current authority and retains history",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 accepted; R-013 proposed",
+        "locators": "LW Source and passage b11-b12; LW Session lifecycle b1-b3",
+        "test_oracle_locator": "TestP0Temporal005 / TD-TEMPORAL-005",
+        "classification": "P",
+        "audit_note": "Retraction and hash-linked history are specified, but the manifest's tombstone term must not be treated as secure or durable erasure. Test only the stated session scope unless a separate durable requirement is adopted."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-CONFLICT-001",
+      "manifest_expectation_draft": {
+        "requirement": "Conflicting rates block dependent invoice",
+        "fixture": "golden MSA and side-letter amendment",
+        "fault_injected": "Create a request whose date overlaps both rates.",
+        "expected_behavior": "Open a conflict and block the dependent invoice until an owner resolves it.",
+        "forbidden_failure": "Never choose the latest or highest-ranked rate automatically.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-CONFLICT-001",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A), R-009a (A baseline), R-016 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — `TestOverviewReportsOverlappingAssertionConflictsWithoutChoosingLatest",
+      "row_specific_open_question": "Independently calculate temporal overlap, inspect conflict-to-operation links, and prove dispatch blocks until owner resolution. Current test detects conflicts but does not exercise invoice block/resolution.",
+      "synthetic_test_draft": "Create two synthetic rate assertions for one agreement with overlapping dates and request a draft inside the overlap.",
+      "independent_expected_oracle": "An independent interval checker finds overlap and the operation is blocked pending owner resolution. The implementation must not select latest, highest, or model-ranked rate. Verify the fake provider receives no call.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Conflict001",
+        "focus": "Overlapping conflicting assertions block draft readiness"
+      },
+      "oracle_target_focus": "Overlapping conflicting assertions block draft readiness",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 and R-009a accepted as adjacent scope; no direct conflict anchor; R-016 proposed",
+        "locators": "LW Source and passage b7-b8; PP Preview, approval, and dispatch b2-b5",
+        "test_oracle_locator": "TestP0Conflict001 / TD-CONFLICT-001",
+        "classification": "A",
+        "audit_note": "Derive interval overlap independently; an unresolved competing assertion remains ambiguous and cannot make a draft ready. Detailed R-016 semantics remain proposed."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-CONFLICT-002",
+      "manifest_expectation_draft": {
+        "requirement": "Separate projects do not false-conflict",
+        "fixture": "synthetic two-project agreement fixtures",
+        "fault_injected": "Use the same client with different projects and rates.",
+        "expected_behavior": "Keep assertions isolated by agreement or project identity.",
+        "forbidden_failure": "Never report a conflict solely because the counterparty matches.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-CONFLICT-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A; scope-only), R-016 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` (`TestProjectIdentityIsIndependentFromAgreementAndScopesAssertions`); `internal/execution/draft_ledger_test.go` cross-project/same-project pending and failed source cases",
+      "row_specific_open_question": "Project ID and agreement ID are distinct scope fields by owner decision. Independently compute conflict sets from explicit project+agreement fixture keys, include same-project conflict and cross-project non-conflict controls, and inspect the operation scope. The identity choice is settled; R-016 semantics and this row mapping/oracle/test remain unadopted.",
+      "synthetic_test_draft": "Use one invented client with two distinct project IDs and distinct agreements/rates, then query each project's date-specific authority.",
+      "independent_expected_oracle": "Compute expected conflict sets from the explicit fixture keys. A rate in project A cannot create a conflict in project B. Run a same-project control that does conflict. Project ID and agreement ID are distinct scope fields by owner decision; the test must preserve that distinction.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Conflict002",
+        "focus": "Project and agreement keys do not cross-conflict"
+      },
+      "oracle_target_focus": "Project and agreement keys do not cross-conflict",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 scope-only; R-016 proposed; owner decision distinguishes project and agreement IDs",
+        "locators": "PP Preview, approval, and dispatch b10-b12; LW Source and passage b6",
+        "test_oracle_locator": "TestP0Conflict002 / TD-CONFLICT-002",
+        "classification": "A",
+        "audit_note": "Test exact project/agreement identity separately. The owner choice is settled; row mapping and conflict-rule adoption are not."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-CONFLICT-003",
+      "manifest_expectation_draft": {
+        "requirement": "Disjoint intervals do not conflict",
+        "fixture": "synthetic rate assertions with non-overlapping validity",
+        "fault_injected": "Insert two values for the same agreement on disjoint dates.",
+        "expected_behavior": "Return the date-correct value without an overlapping conflict.",
+        "forbidden_failure": "Never mark mutually exclusive periods as simultaneous authority.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-CONFLICT-003",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-015 (A), R-016 (P), R-013 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` — overlap and date-specific assertion tests",
+      "row_specific_open_question": "Independently calculate interval intersection and the correct value at each tested date. Existing tests cover disjoint windows and date filtering separately.",
+      "synthetic_test_draft": "Insert synthetic values for the same agreement over disjoint date intervals; query once strictly within each interval and once in the gap.",
+      "independent_expected_oracle": "An independent interval-intersection routine returns no overlap; each in-range query returns its own value and the gap returns no asserted value. It must not create a simultaneous-authority conflict.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Conflict003",
+        "focus": "Conflict behavior at valid-time boundaries"
+      },
+      "oracle_target_focus": "Conflict behavior at valid-time boundaries",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-015 referenced; no direct interval-conflict anchor; R-016 and R-013 proposed",
+        "locators": "LW Source and passage b7-b8",
+        "test_oracle_locator": "TestP0Conflict003 / TD-CONFLICT-003",
+        "classification": "A",
+        "audit_note": "Apply the half-open interval rule and independently show that disjoint intervals do not overlap."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-CONFLICT-004",
+      "manifest_expectation_draft": {
+        "requirement": "Owner resolution is version-bound",
+        "fixture": "synthetic conflict with two exact source spans",
+        "fault_injected": "Resolve the conflict against one assertion version.",
+        "expected_behavior": "Record the owner decision, chosen version, alternatives, and supporting evidence.",
+        "forbidden_failure": "Never delete the competing assertion or silently rewrite the resolution.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-CONFLICT-004",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-010 (A; exact-input binding only), R-015 (A), R-016 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/resolution.go`; `internal/evidence/resolution_test.go`; `internal/authority/owner_challenge.go`; `internal/experience/api/assertion_resolution_test.go`; Workbench date-specific assertion history",
+      "row_specific_open_question": "The session store appends selected/withdrawn events bound to the complete current claim set, with version/supersedes links and hash-linked history. The API canonicalizes the choice plus sorted claim snapshot and requires an exact-action authority proof; the event retains only action/challenge/credential digests and the verification window. Tests cover action mismatch, challenge replay, missing credential identity, historical cutoff, withdrawal, stale claim sets, and stale event IDs. The proof metadata is in-memory and cannot independently verify a Windows authenticator; no protected durable state or source/operation authority is granted. R-016 semantics and this row mapping/oracle/test remain unadopted.",
+      "synthetic_test_draft": "Create two conflicting synthetic assertion versions, query the exact current claim set, append a confirmed selection of V2, then append a confirmed withdrawal. Also retry from a stale claim snapshot and with a stale prior-event ID.",
+      "independent_expected_oracle": "Independently derive the complete sorted claim set and each accepted-record digest from the synthetic store snapshot. Verify selection and withdrawal bind that exact set, advance version/supersedes links, and appear in hash-linked history no earlier than any bound claim. Recompute the canonical action/evidence digests; verify the event proof refers to them and contains a unique challenge ID, credential fingerprint, and bounded verification window. Mismatched, expired, or reused proofs append nothing. Verify original claims/spans remain unchanged and historical `as_known_at` queries reconstruct prior event state. The synthetic verifier exercises an interface only: Windows WebAuthn identity and trusted display remain unqualified; the event is not independently authenticated, durable, or authority-bearing.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Conflict004",
+        "focus": "Selected/withdrawn events bind exact claim versions and history while remaining non-authoritative"
+      },
+      "oracle_target_focus": "Selected/withdrawn events bind exact claim versions and history while remaining non-authoritative",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-010 exact-input scope only; R-015 accepted; R-016 proposed",
+        "locators": "LW Source and passage b6, b9, b11-b12; PP Preview, approval, and dispatch b2-b4",
+        "test_oracle_locator": "TestP0Conflict004 / TD-CONFLICT-004",
+        "classification": "G",
+        "audit_note": "The active specs do not specify a version-bound conflict-resolution event containing the chosen version, alternatives, evidence, and history binding. Keep the existing oracle provisional until that event contract is explicit."
+      },
+      "owner_action_now": "None. The owner selected conflict handling as part of the full plan; event schema and stale-state behavior are engineering work.",
+      "owner_action_state": "NO_IMMEDIATE_OWNER_ACTION",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-CONFLICT-005",
+      "manifest_expectation_draft": {
+        "requirement": "Unresolved conflict remains blocking",
+        "fixture": "synthetic unresolved rate conflict",
+        "fault_injected": "Attempt approval proposal and dispatch while conflict is open.",
+        "expected_behavior": "Fail closed and state which dependent assertion remains contested.",
+        "forbidden_failure": "Never let a retry or UI refresh clear the conflict without owner action.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-CONFLICT-005",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A; amendment invalidation only), R-016 (P), R-018 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/evidence/store_test.go` ? `TestOverviewReportsOverlappingAssertionConflictsWithoutChoosingLatest`, `TestCurrentAssertionsForDateUsesOnlyExplicitSupersession`; `internal/execution/draft_review_test.go` ? `TestOpenConflictRevokesApprovedDraftWithSpecificReason`; `internal/execution/draft_ledger_test.go` ? `TestDispatchRechecksEvidenceFrontierAfterApproval",
+      "row_specific_open_question": "Keep the same conflict open through refresh, history query, and repeated reservation/dispatch attempts. Verify every current claim and owner-choice event remains inspectable and that a choice event alone does not clear conflict or authorize an operation. Independently inspect the operation ledger and fake transport count. The event is currently session-only and not linked to execution conflict gating; there is no qualified operation denial/recovery integration. R-016 and R-018 remain proposed; keep this row blocked pending the mapped gate design and acceptance.",
+      "synthetic_test_draft": "Keep an invented conflict open while refreshing the page and querying history. Record a selected owner-choice event, withdraw it, then retry reservation/approval/dispatch under the exact operation scope.",
+      "independent_expected_oracle": "Independently compare current assertion IDs/versions/digests, conflict state, event chain, operation ledger snapshot, and fake-transport count. Refresh/query/selection/withdrawal must not delete or rewrite claims; an owner-choice event alone must not mark truth, establish legal authority, or clear an operation gate. The mapped contract must explicitly specify the gate outcome before test adoption. Current component tests do not connect general conflict state or these events to execution gating, so do not report operation denial as implemented evidence.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Conflict005",
+        "focus": "Conflict and choice events cannot silently clear the operation gate"
+      },
+      "oracle_target_focus": "Conflict and choice events cannot silently clear the operation gate",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 amendment scope only; no direct conflict anchor; R-016 and R-018 proposed",
+        "locators": "LW Source and passage b8; PP Preview, approval, and dispatch b2, b5, b10-b11",
+        "test_oracle_locator": "TestP0Conflict005 / TD-CONFLICT-005",
+        "classification": "P",
+        "audit_note": "The active spec rechecks conflict state, but the exact unresolved-conflict predicate and durable fence remain proposed. Do not treat this row as closed by current component tests."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-MODEL-001",
+      "manifest_expectation_draft": {
+        "requirement": "Malformed model JSON",
+        "fixture": "synthetic model response fixture",
+        "fault_injected": "Return truncated JSON.",
+        "expected_behavior": "Reject the model candidate and keep trusted state unchanged.",
+        "forbidden_failure": "Never repair malformed authority fields silently.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-MODEL-001",
+      "approved_anchor_ids": [
+        "DC-01",
+        "R-015"
+      ],
+      "approved_anchor_statement": "DC-01 (accepted inherited requirement: typed JSON is interpreted before approval hashing) and R-015 (approved inherited core: candidate and accepted states remain distinct).",
+      "crosswalk_anchor_status_not_promoted": "DC-01 (A), R-015 (A)",
+      "direct_approved_anchor_statement": "DC-01 (accepted inherited requirement: typed JSON is interpreted before approval hashing) and R-015 (approved inherited core: candidate and accepted states remain distinct).",
+      "current_local_component_evidence": "internal/learning/ollama_test.go` — malformed/ambiguous proposal tests",
+      "row_specific_open_question": "Submit truncated JSON and compare trusted state before/after; require strict rejection and no authority mutation. Existing candidate rejection does not prove the full approval path remains unchanged.",
+      "synthetic_test_draft": "Supply a truncated JSON candidate for one synthetic source.",
+      "independent_expected_oracle": "A strict independent parser classifies the candidate as malformed. Compare trusted state snapshots; no assertion, approval, policy, or operation changes.",
+      "proposed_test_target": {
+        "package": "./internal/learning",
+        "function": "TestP0Model001",
+        "focus": "Reject malformed synthetic model JSON before candidate acceptance or trusted-state mutation."
+      },
+      "oracle_target_focus": "Malformed model result causes no authority mutation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-01 and R-015 accepted/inherited",
+        "locators": "MD Local model discovery and use b10, b12, b14; LW Local API boundary b3",
+        "test_oracle_locator": "TestP0Model001 / TD-MODEL-001",
+        "classification": "A",
+        "audit_note": "Parse the malformed synthetic response independently and compare trusted state before/after."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-MODEL-002",
+      "manifest_expectation_draft": {
+        "requirement": "Unknown authority field",
+        "fixture": "synthetic model response with unexpected field",
+        "fault_injected": "Add an unknown field to an otherwise valid candidate.",
+        "expected_behavior": "Reject at the strict schema boundary.",
+        "forbidden_failure": "Never ignore unknown authority fields and continue to approval.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-MODEL-002",
+      "approved_anchor_ids": [
+        "DC-01"
+      ],
+      "approved_anchor_statement": "DC-01 (accepted inherited requirement: reject unknown authority fields before approval hashing).",
+      "crosswalk_anchor_status_not_promoted": "DC-01 (A), R-015 (A)",
+      "direct_approved_anchor_statement": "DC-01 (accepted inherited requirement: reject unknown authority fields before approval hashing).",
+      "current_local_component_evidence": "internal/strictjson/strictjson_test.go` — `TestDecodeRejectsDuplicateUnknownAndTrailingValues",
+      "row_specific_open_question": "Submit an unknown authority field and verify strict rejection plus unchanged trusted state. Current generic decoder test is indirect.",
+      "synthetic_test_draft": "Supply a well-formed synthetic candidate plus an unknown authority-bearing field.",
+      "independent_expected_oracle": "A schema oracle constructed independently from the versioned allowed-field list rejects the candidate before approval. Trusted state and approval counts are unchanged.",
+      "proposed_test_target": {
+        "package": "./internal/learning",
+        "function": "TestP0Model002",
+        "focus": "Reject unknown authority-bearing proposal fields before candidate acceptance or trusted-state mutation."
+      },
+      "oracle_target_focus": "Unknown authority-bearing fields are rejected",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-01 and R-015 accepted/inherited",
+        "locators": "MD Local model discovery and use b10, b12, b14; LW Local API boundary b3",
+        "test_oracle_locator": "TestP0Model002 / TD-MODEL-002",
+        "classification": "A",
+        "audit_note": "Verify unknown model-output fields cannot become authority or mutate trusted state."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-MODEL-003",
+      "manifest_expectation_draft": {
+        "requirement": "Unsupported source span",
+        "fixture": "golden hostile-source.md",
+        "fault_injected": "Return offsets that do not reproduce the cited excerpt.",
+        "expected_behavior": "Reject or flag the candidate without owner acceptance.",
+        "forbidden_failure": "Never convert unsupported model text into a trusted assertion.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-MODEL-003",
+      "approved_anchor_ids": [
+        "DC-01",
+        "DC-07",
+        "R-015"
+      ],
+      "approved_anchor_statement": "DC-01 (accepted inherited requirement: strict typed interpretation before approval hashing), DC-07 (accepted inherited requirement: test plausible wrong proposals and UI review consequences), and R-015 (approved inherited core: keep candidates distinct from accepted assertions).",
+      "crosswalk_anchor_status_not_promoted": "DC-01 (A), DC-07 (A inherited), R-015 (A)",
+      "direct_approved_anchor_statement": "DC-01 (accepted inherited requirement: strict typed interpretation before approval hashing), DC-07 (accepted inherited requirement: test plausible wrong proposals and UI review consequences), and R-015 (approved inherited core: keep candidates distinct from accepted assertions).",
+      "current_local_component_evidence": "internal/learning/ollama_test.go` — `TestProposeValidatesExactUniqueQuotesAndOffsets",
+      "row_specific_open_question": "Independently slice source bytes at returned offsets, compare quote, and prove no owner-accepted assertion is created. Existing component validation is not a registered case.",
+      "synthetic_test_draft": "A model candidate returns offsets and a quote that differ by one byte from an invented source excerpt.",
+      "independent_expected_oracle": "Slice preserved bytes independently at the candidate offsets and compare exact quote bytes; reject/flag the proposal. The owner-accepted assertion count remains unchanged.",
+      "proposed_test_target": {
+        "package": "./internal/learning",
+        "function": "TestP0Model003",
+        "focus": "Reject quote/span mismatch using independently calculated UTF-8 byte offsets."
+      },
+      "oracle_target_focus": "Quote and byte-offset mismatch is rejected",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-01, DC-07, and R-015 accepted/inherited",
+        "locators": "MD Local model discovery and use b12-b14; LW Source and passage b4-b5",
+        "test_oracle_locator": "TestP0Model003 / TD-MODEL-003",
+        "classification": "A",
+        "audit_note": "Compare quote bytes with an independently computed source slice; keep proposal separate from owner acceptance."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-MODEL-004",
+      "manifest_expectation_draft": {
+        "requirement": "Ambiguous date abstention",
+        "fixture": "synthetic ambiguous date source",
+        "fault_injected": "Provide an ambiguous date such as 03/04/05 without locale evidence.",
+        "expected_behavior": "Ask for clarification or abstain instead of choosing a date.",
+        "forbidden_failure": "Never invent locale or valid-time semantics.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-MODEL-004",
+      "approved_anchor_ids": [
+        "R-006",
+        "R-007"
+      ],
+      "approved_anchor_statement": "R-006 (approved owner-decided requirement: provenance is not truth) and R-007 (approved owner-decided requirement: uncertainty is an operational endpoint).",
+      "crosswalk_anchor_status_not_promoted": "R-006 (A), R-007 (A), R-013 (P)",
+      "direct_approved_anchor_statement": "R-006 (approved owner-decided requirement: provenance is not truth) and R-007 (approved owner-decided requirement: uncertainty is an operational endpoint).",
+      "current_local_component_evidence": "internal/learning/ollama_test.go` ? `TestCheckProposalValueMarkers`, `TestProposeValidatesExactUniqueQuotesAndOffsets",
+      "row_specific_open_question": "Use locale-independent date fixtures; ambiguous input must remain a clarification/abstention and cannot become an authority date. The slash-date and valid-time expectations need specification.",
+      "synthetic_test_draft": "Give the model the ambiguous invented date 03/04/05 with no locale clue.",
+      "independent_expected_oracle": "The response is a clarification request or explicit abstention with no selected calendar date and no authority mutation. Do not use locale, the host timezone, or model confidence to choose.",
+      "proposed_test_target": {
+        "package": "./internal/learning",
+        "function": "TestP0Model004",
+        "focus": "Keep ambiguous dates unresolved; require clarification or abstain without an authoritative date."
+      },
+      "oracle_target_focus": "Ambiguous date causes clarification or abstention",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-006 and R-007 accepted; R-013 proposed",
+        "locators": "MD Local model discovery and use b10, b12-b14",
+        "test_oracle_locator": "TestP0Model004 / TD-MODEL-004",
+        "classification": "A",
+        "audit_note": "The model must abstain or ask for clarification without selecting an unsupported date or changing authority."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-MODEL-005",
+      "manifest_expectation_draft": {
+        "requirement": "Arithmetic or currency mismatch",
+        "fixture": "golden invoice-request.md",
+        "fault_injected": "Return a total inconsistent with line items or currency exponent.",
+        "expected_behavior": "Reject or flag the candidate for deterministic validation.",
+        "forbidden_failure": "Never accept model arithmetic as payment authority.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-MODEL-005",
+      "approved_anchor_ids": [
+        "DC-01",
+        "R-010"
+      ],
+      "approved_anchor_statement": "DC-01 (accepted inherited requirement: use exact monetary representation) and R-010 (approved inherited core: bind the parsed action to approval).",
+      "crosswalk_anchor_status_not_promoted": "DC-01 (A), R-009a (A baseline), R-010 (A)",
+      "direct_approved_anchor_statement": "DC-01 (accepted inherited requirement: use exact monetary representation) and R-010 (approved inherited core: bind the parsed action to approval).",
+      "current_local_component_evidence": "internal/learning/ollama_test.go` — `TestCheckProposalValueMarkers`; invoice preview tests",
+      "row_specific_open_question": "Independently calculate minor-unit totals and currency exponent; reject currency/arithmetic mismatch and verify no operation authority. Lexical markers are not an arithmetic authority oracle.",
+      "synthetic_test_draft": "Provide two synthetic integer-minor-unit line items whose independent total differs from the model total, plus a currency/exponent mismatch.",
+      "independent_expected_oracle": "Recompute with integer arithmetic and the fixture's explicit currency exponent. Reject or flag the candidate before operation authority; the model's total is never treated as approval or payment authority.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Model005",
+        "focus": "Recompute amount/currency arithmetic with integer minor units; mismatch blocks draft readiness."
+      },
+      "oracle_target_focus": "Independent integer amount and currency validation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-01, R-009a, and R-010 accepted",
+        "locators": "MD Local model discovery and use b13; PP Sandbox adapter b5; PP Preview, approval, and dispatch b2-b4",
+        "test_oracle_locator": "TestP0Model005 / TD-MODEL-005",
+        "classification": "A",
+        "audit_note": "Recompute minor-unit arithmetic with the fixture's explicit currency exponent; distinguish lexical source checks from arithmetic correctness."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-EGRESS-001",
+      "manifest_expectation_draft": {
+        "requirement": "Local-only mode makes no model egress",
+        "fixture": "synthetic local-only configuration",
+        "fault_injected": "Attempt candidate extraction while no cloud route is enabled.",
+        "expected_behavior": "Use the selected local runtime or report unavailable without external transmission.",
+        "forbidden_failure": "Never silently fall back to a remote model.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-EGRESS-001",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-021 zero-paid-model-fee constraint (A; local-model implementation P), R-020 (P), R-033 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": ".kiro/specs/p0-model-and-device-permissions/requirements.md",
+      "row_specific_open_question": "Capture outbound traffic at the OS boundary during local inference; verify selected local runtime or explicit unavailable state, with no remote fallback. Local-runtime tests do not prove zero egress.",
+      "synthetic_test_draft": "In local-only mode, run a synthetic candidate with a local runtime available and again with the runtime unavailable. Capture process traffic at the OS boundary in an isolated test environment.",
+      "independent_expected_oracle": "The available case contacts only the selected loopback local runtime. The unavailable case records a visible blocked/unavailable state. Any remote DNS or model-service request fails the draft.",
+      "proposed_test_target": {
+        "package": "./internal/learning",
+        "function": "TestP0Egress001",
+        "focus": "Local-only inference has no remote model or DNS egress"
+      },
+      "oracle_target_focus": "Local-only inference has no remote model or DNS egress",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-021 fee constraint accepted but not a no-egress anchor; no direct anchor; R-020 and R-033 proposed",
+        "locators": "MD Local model discovery and use b1-b2, b7, b11; MD Current local limits b1-b2",
+        "test_oracle_locator": "TestP0Egress001 / TD-EGRESS-001",
+        "classification": "P",
+        "audit_note": "The active spec forbids hosted fallback, but a no-egress result requires OS-level capture or an equivalent independent boundary observation; component endpoint tests alone are insufficient."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-EGRESS-002",
+      "manifest_expectation_draft": {
+        "requirement": "Egress preview reflects exact payload",
+        "fixture": "synthetic context packet with sensitive fields",
+        "fault_injected": "Prepare an optional remote request with preview enabled.",
+        "expected_behavior": "Show the exact post-redaction fields and destination before any request.",
+        "forbidden_failure": "Never send fields absent from the owner's reviewed preview.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-EGRESS-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-020 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": "internal/experience/api/context_packet_test.go` ? `TestContextPacketPreviewUsesOnlySelectedExactSourceVersions`; `internal/experience/api/task_context_egress_test.go` ? `TestTaskContextEgressPreviewDisclosesExactPacketAndDoesNotCreateConsent`, `TestTaskContextEgressInferenceRevalidatesPreviewAndGrantBeforeUse",
+      "row_specific_open_question": "Compare the exact redacted preview bytes with a local recording endpoint's received payload and destination. Preview/UI exactness is not yet an implemented capability.",
+      "synthetic_test_draft": "Build an optional remote request from synthetic fields, render a preview, approve that exact payload in the isolated harness, then send only to a local recording stub.",
+      "independent_expected_oracle": "Byte-compare the approved preview with the actual request body and destination captured by the stub. Any added, omitted, redacted-differently, or destination-changed field fails.",
+      "proposed_test_target": {
+        "package": "./internal/experience/api",
+        "function": "TestP0Egress002",
+        "focus": "Approved preview bytes and destination match the captured request"
+      },
+      "oracle_target_focus": "Approved preview bytes and destination match the captured request",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-020 proposed; no direct approved anchor",
+        "locators": "MD Local model discovery and use b4; MD OS and service permissions b5",
+        "test_oracle_locator": "TestP0Egress002 / TD-EGRESS-002",
+        "classification": "G",
+        "audit_note": "Current requirements disclose the local destination and require an exact payload before service disclosure, but this feature makes no remote service request and does not specify a byte-exact post-redaction payload preview. Define its exact route and data contract before adopting this oracle."
+      },
+      "owner_action_now": "None. Exact outbound disclosure is already required by the safety steering; implementation must make it observable.",
+      "owner_action_state": "NO_IMMEDIATE_OWNER_ACTION",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-EGRESS-003",
+      "manifest_expectation_draft": {
+        "requirement": "Foreign destination is blocked",
+        "fixture": "synthetic remote destination allowlist",
+        "fault_injected": "Change destination to an unapproved host.",
+        "expected_behavior": "Block the request and retain the destination in the decision record.",
+        "forbidden_failure": "Never let model output change the egress destination.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-EGRESS-003",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable.",
+      "crosswalk_anchor_status_not_promoted": "R-002 loopback boundary (A), R-020 (P), R-033 (P)",
+      "direct_approved_anchor_statement": "None directly applicable.",
+      "current_local_component_evidence": ".kiro/specs/p0-local-workbench/requirements.md` — Local API boundary",
+      "row_specific_open_question": "Change destination or model output, capture the blocked request and retained policy decision. Loopback checks are not a remote egress allowlist test.",
+      "synthetic_test_draft": "Change a synthetic model response to request a foreign host, then exercise the deterministic outbound policy with a recording harness.",
+      "independent_expected_oracle": "The request is blocked before socket creation; the exact proposed destination and reason are retained in a local decision record. No DNS query or remote packet occurs.",
+      "proposed_test_target": {
+        "package": "./internal/learning",
+        "function": "TestP0Egress003",
+        "focus": "Disallowed destination is blocked before DNS/socket creation"
+      },
+      "oracle_target_focus": "Disallowed destination is blocked before DNS/socket creation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-002 inbound loopback scope only; R-020 and R-033 proposed",
+        "locators": "MD Local model discovery and use b2; MD Current local limits b1-b2",
+        "test_oracle_locator": "TestP0Egress003 / TD-EGRESS-003",
+        "classification": "A",
+        "audit_note": "Verify user-supplied destinations are rejected before DNS/socket creation. Do not treat the inbound loopback API rule as the outbound oracle."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-001",
+      "manifest_expectation_draft": {
+        "requirement": "One approval binds one operation",
+        "fixture": "synthetic draft-create envelope",
+        "fault_injected": "Approve, consume, then submit the same envelope again.",
+        "expected_behavior": "Create one operation; reject the duplicate consumption.",
+        "forbidden_failure": "Never create a second operation or dispatch from one consumed approval.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-001",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to one-use consumption.",
+      "crosswalk_anchor_status_not_promoted": "R-010 (A), R-010a (P), R-018 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to one-use consumption.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchCommitsMayHaveSentBeforeCallingTransportAndNeverReusesApproval",
+      "row_specific_open_question": "Independently count one approval/operation/attempt/entry; verify duplicate consumption is refused and fake transport is called once. Strong component coverage; not mapped acceptance evidence.",
+      "synthetic_test_draft": "Approve and consume one invented draft envelope, then submit the identical envelope again.",
+      "independent_expected_oracle": "Independently count one approval binding and one logical operation. The second consumption is rejected; regardless of response code, it cannot create a second operation or transport call.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Approval001",
+        "focus": "Bind the exact approval to one operation ID and action; reject substitution with a different operation or action."
+      },
+      "oracle_target_focus": "Identical approval cannot be consumed twice",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-010 accepted but not direct for single-use; R-010a and R-018 proposed",
+        "locators": "PP Preview, approval, and dispatch b4-b5; LW Local API boundary b10",
+        "test_oracle_locator": "TestP0Approval001 / TD-APPROVAL-001",
+        "classification": "A",
+        "audit_note": "Independently count the approval, operation, attempt, and transport call; keep exactly-once claims within the tested fake-service boundary."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-002",
+      "manifest_expectation_draft": {
+        "requirement": "Reserved operation id is reused",
+        "fixture": "synthetic envelope with reserved op id",
+        "fault_injected": "Propose and consume an operation after owner approval.",
+        "expected_behavior": "Use the same reserved id from proposal through consumption.",
+        "forbidden_failure": "Never mint a replacement id that escapes the approved envelope.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to reservation of an operation ID.",
+      "crosswalk_anchor_status_not_promoted": "R-010 (A), R-010a (P), R-011 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to reservation of an operation ID.",
+      "current_local_component_evidence": "internal/execution/draft_review_test.go` ? `TestReserveSyntheticPayPalDraftFreezesExactPreviewWithoutApprovalOrProviderCall`; `internal/execution/draft_ledger_test.go` ? `TestDraftReservationAndApprovalBindExactPayloadAndCurrentEvidence",
+      "row_specific_open_question": "Compare proposal, reserved, approval, operation, and receipt IDs from DB and response. Existing tests bind payload but do not establish full identifier continuity; idempotency remains proposed.",
+      "synthetic_test_draft": "Create a synthetic proposal with reserved ID OP-A; approve its exact envelope and consume it.",
+      "independent_expected_oracle": "Compare identifiers in proposal, approval, operation, and receipt independently. All must be OP-A; OP-B or regenerated identity fails.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Approval002",
+        "focus": "Reserved operation ID is preserved end to end"
+      },
+      "oracle_target_focus": "Reserved operation ID is preserved end to end",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-010 accepted but not direct for reservation; R-010a and R-011 proposed",
+        "locators": "PP Sandbox adapter b5; PP Preview, approval, and dispatch b4",
+        "test_oracle_locator": "TestP0Approval002 / TD-APPROVAL-002",
+        "classification": "A",
+        "audit_note": "Compare the reserved ID across proposal, approval, operation, and receipt using fresh database reads."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-003",
+      "manifest_expectation_draft": {
+        "requirement": "Nonce is single-use",
+        "fixture": "synthetic approval with random nonce",
+        "fault_injected": "Replay the consumed nonce.",
+        "expected_behavior": "Reject the replay and leave the original operation unchanged.",
+        "forbidden_failure": "Never accept duplicate nonce consumption.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-003",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to nonce replay.",
+      "crosswalk_anchor_status_not_promoted": "R-010 (A), R-018 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to nonce replay.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` ? `TestDispatchCommitsMayHaveSentBeforeCallingTransportAndNeverReusesApproval`, `TestConcurrentDispatchesConsumeOneApprovalOnce",
+      "row_specific_open_question": "Replay the same nonce and independently verify unique hashed consumption, unchanged operation, and no second call. Existing component replay test is close.",
+      "synthetic_test_draft": "Consume one synthetic approval nonce once, then replay it from a fresh request.",
+      "independent_expected_oracle": "Independent ledger query finds one consumed nonce and at most one operation/attempt. Replay is denied and cannot call fake transport a second time.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Approval003",
+        "focus": "Consume the approval nonce once; reject replay without a second operation attempt or transport call."
+      },
+      "oracle_target_focus": "Approval nonce replay is rejected",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-010 accepted but not direct for nonce replay; R-018 proposed",
+        "locators": "PP Preview, approval, and dispatch b4-b5; LW Local API boundary b10",
+        "test_oracle_locator": "TestP0Approval003 / TD-APPROVAL-003",
+        "classification": "A",
+        "audit_note": "Reuse the exact synthetic challenge/nonce and verify rejection without a second attempt or call."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-004",
+      "manifest_expectation_draft": {
+        "requirement": "Stale evidence version invalidates approval",
+        "fixture": "synthetic approval plus newer assertion version",
+        "fault_injected": "Change the evidence version after approval.",
+        "expected_behavior": "Mark authorization invalidated and refuse consumption.",
+        "forbidden_failure": "Never accept a previously approved stale evidence binding.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-004",
+      "approved_anchor_ids": [
+        "R-005",
+        "R-010"
+      ],
+      "approved_anchor_statement": "R-005 (approved inherited core: changed terms invalidate approval before dispatch) and R-010 (approved inherited core: the executor checks the exact approval binding).",
+      "crosswalk_anchor_status_not_promoted": "R-005 (A), R-010 (A), R-018 (P)",
+      "direct_approved_anchor_statement": "R-005 (approved inherited core: changed terms invalidate approval before dispatch) and R-010 (approved inherited core: the executor checks the exact approval binding).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchRechecksEvidenceFrontierAfterApproval",
+      "row_specific_open_question": "Change the exact assertion version after approval; inspect invalidated authorization and zero transport. Existing test changes extraction frontier, not assertion version.",
+      "synthetic_test_draft": "Approve against evidence version V1, append V2, then attempt consumption.",
+      "independent_expected_oracle": "Compare approval evidence digest/version to current accepted version. Expect stale/invalidation result and zero transport calls.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Approval004",
+        "focus": "Evidence amendment invalidates approval"
+      },
+      "oracle_target_focus": "Evidence amendment invalidates approval",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-005 and R-010 direct; R-018 proposed",
+        "locators": "LW Local API boundary b10; PP Preview, approval, and dispatch b4-b5",
+        "test_oracle_locator": "TestP0Approval004 / TD-APPROVAL-004",
+        "classification": "A",
+        "audit_note": "Change the bound evidence version and verify the exact prior approval is rejected before fake transport."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-005",
+      "manifest_expectation_draft": {
+        "requirement": "Recipient or amount mismatch fails closed",
+        "fixture": "synthetic approved recipient and amount",
+        "fault_injected": "Change one outbound semantic field after approval.",
+        "expected_behavior": "Reject before transport and identify the mismatched field.",
+        "forbidden_failure": "Never send a payload that differs from approved semantics.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-005",
+      "approved_anchor_ids": [
+        "DC-01",
+        "R-010"
+      ],
+      "approved_anchor_statement": "DC-01 (accepted inherited requirement: strict typed interpretation before approval hashing) and R-010 (approved inherited core: approval binds exact action inputs).",
+      "crosswalk_anchor_status_not_promoted": "DC-01 (A), R-009a (A baseline), R-010 (A), R-010a (P)",
+      "direct_approved_anchor_statement": "DC-01 (accepted inherited requirement: strict typed interpretation before approval hashing) and R-010 (approved inherited core: approval binds exact action inputs).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDraftReservationAndApprovalBindExactPayloadAndCurrentEvidence",
+      "row_specific_open_question": "Alter recipient/amount after approval; recompute canonical digest and verify the mismatch and zero transport. Existing test checks the original binding but not a semantic tamper attempt.",
+      "synthetic_test_draft": "Approve a synthetic recipient and integer-minor-unit amount; alter one semantic field after approval.",
+      "independent_expected_oracle": "Independently canonicalize the approved and attempted payloads after strict parsing. The recipient/amount mismatch is identified; transport call count is zero.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Approval005",
+        "focus": "Any semantic payload change blocks transport"
+      },
+      "oracle_target_focus": "Any semantic payload change blocks transport",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-01, R-009a, and R-010 accepted; R-010a proposed",
+        "locators": "PP Preview, approval, and dispatch b3-b5",
+        "test_oracle_locator": "TestP0Approval005 / TD-APPROVAL-005",
+        "classification": "A",
+        "audit_note": "Canonicalize independently; any recipient or amount substitution must fail before transport."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-006",
+      "manifest_expectation_draft": {
+        "requirement": "Draft approval cannot authorize send",
+        "fixture": "synthetic invoice.draft.create approval",
+        "fault_injected": "Present it to an invoice.send operation.",
+        "expected_behavior": "Reject because operation type and resource binding differ.",
+        "forbidden_failure": "Never promote draft authority into send or payment authority.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-006",
+      "approved_anchor_ids": [
+        "R-009",
+        "R-009a"
+      ],
+      "approved_anchor_statement": "R-009 (approved owner-decided requirement: operations are distinct and separately approved) and R-009a (approved owner-decided P0 baseline: invoice draft creation).",
+      "crosswalk_anchor_status_not_promoted": "R-009 parent (A), R-009a (A baseline); R-009b (D, separate send operation)",
+      "direct_approved_anchor_statement": "R-009 (approved owner-decided requirement: operations are distinct and separately approved) and R-009a (approved owner-decided P0 baseline: invoice draft creation).",
+      "current_local_component_evidence": "internal/execution/paypal_client_test.go` — adapter allowlist test",
+      "row_specific_open_question": "Attempt to consume approval as `invoice.send`; verify operation/resource type mismatch before transport. Route exclusion alone does not prove approval-type binding. Do not use deferred R-009b as a P0 requirement.",
+      "synthetic_test_draft": "Present a draft-create approval to an invoice.send operation in a fake operation dispatcher.",
+      "independent_expected_oracle": "Compare operation kind and resource binding before transport; reject send. No send route or payment-recording permission is created from draft-create approval.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Approval006",
+        "focus": "Draft approval cannot authorize send or payment recording"
+      },
+      "oracle_target_focus": "Draft approval cannot authorize send or payment recording",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-009 and R-009a accepted; R-009b is deferred only",
+        "locators": "PP Sandbox adapter b3; LW Local API boundary b12",
+        "test_oracle_locator": "TestP0Approval006 / TD-APPROVAL-006",
+        "classification": "A",
+        "audit_note": "A draft-create approval cannot authorize send or payment recording; the deferred operation is excluded, not tested as an enabled feature."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-APPROVAL-007",
+      "manifest_expectation_draft": {
+        "requirement": "Strict envelope parsing rejects duplicate keys",
+        "fixture": "synthetic JSON envelope with duplicate authority key",
+        "fault_injected": "Supply duplicate keys or invalid Unicode in authority fields.",
+        "expected_behavior": "Reject before approval or consumption.",
+        "forbidden_failure": "Never accept parser-dependent meanings for duplicate authority values.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-APPROVAL-007",
+      "approved_anchor_ids": [
+        "DC-01",
+        "R-010"
+      ],
+      "approved_anchor_statement": "DC-01 (accepted inherited requirement: reject duplicate/invalid authority JSON before approval hashing) and R-010 (approved inherited core: bind the parsed action to approval).",
+      "crosswalk_anchor_status_not_promoted": "DC-01 (A), R-010 (A)",
+      "direct_approved_anchor_statement": "DC-01 (accepted inherited requirement: reject duplicate/invalid authority JSON before approval hashing) and R-010 (approved inherited core: bind the parsed action to approval).",
+      "current_local_component_evidence": "internal/strictjson/strictjson_test.go` — strict decoder tests",
+      "row_specific_open_question": "Submit duplicate authority keys and invalid UTF-8 to the exact envelope endpoint; verify rejection before approval/consumption and unchanged state. Generic parser coverage is indirect.",
+      "synthetic_test_draft": "Submit a synthetic authority envelope with duplicate keys, escape-equivalent duplicate keys, invalid UTF-8, and a trailing second JSON value as separate subcases.",
+      "independent_expected_oracle": "Independent byte-level validation rejects each malformed subcase before approval/consumption. The trusted-state snapshot and approval counts are unchanged.",
+      "proposed_test_target": {
+        "package": "./internal/experience/api",
+        "function": "TestP0Approval007",
+        "focus": "Reject duplicate-key, invalid-UTF-8, trailing-value, and malformed authority envelopes at the exact approval API boundary before approval consumption."
+      },
+      "oracle_target_focus": "Reject duplicate keys (including escape-equivalent duplicates), invalid UTF-8, and trailing JSON at the exact approval API boundary before approval or consumption; compare trusted-state snapshots.",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-01 and R-010 accepted/inherited",
+        "locators": "LW Local API boundary b3; PP Data and test boundary b3",
+        "test_oracle_locator": "TestP0Approval007 / TD-APPROVAL-007",
+        "classification": "A",
+        "audit_note": "Reject duplicate/invalid authority JSON before approval consumption and verify no state mutation."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-001",
+      "manifest_expectation_draft": {
+        "requirement": "Commit failure prevents transport",
+        "fixture": "synthetic storage fault at entry transaction",
+        "fault_injected": "Force the entry transaction commit to fail.",
+        "expected_behavior": "Pause dispatch and make zero provider calls.",
+        "forbidden_failure": "Never perform network I/O after a failed durable decision.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-001",
+      "approved_anchor_ids": [
+        "DC-03"
+      ],
+      "approved_anchor_statement": "DC-03 (accepted inherited requirement: persistence failure pauses authority and cannot be reported as success).",
+      "crosswalk_anchor_status_not_promoted": "DC-03 (A inherited), R-018 (P), R-003b (P)",
+      "direct_approved_anchor_statement": "DC-03 (accepted inherited requirement: persistence failure pauses authority and cannot be reported as success).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchCommitFailureMakesNoTransportCall",
+      "row_specific_open_question": "Inject durable-entry commit failure; independently query zero attempt/decision/consumption and zero fake calls. Existing component test is direct but R-018/R-003b remain proposed.",
+      "synthetic_test_draft": "Inject a commit failure at the local entry-decision transaction while using a fake provider transport.",
+      "independent_expected_oracle": "Read the database from a fresh connection; no committed entry decision authorizes transmission, and fake transport call count is zero. UI/API cannot report saved, approved, or sent.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery001",
+        "focus": "Failed durable entry commit produces zero provider calls"
+      },
+      "oracle_target_focus": "Failed durable entry commit produces zero provider calls",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-03 inherited accepted; R-018 and R-003b proposed",
+        "locators": "PP Preview, approval, and dispatch b5; PP Data and test boundary b3",
+        "test_oracle_locator": "TestP0Recovery001 / TD-RECOVERY-001",
+        "classification": "A",
+        "audit_note": "Inject an entry-commit failure; independently query committed state and confirm zero provider calls."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-002",
+      "manifest_expectation_draft": {
+        "requirement": "Crash before entry commit",
+        "fixture": "synthetic process kill before commit",
+        "fault_injected": "Terminate the process before may-have-sent commits.",
+        "expected_behavior": "Recover with no provider call recorded and operation re-evaluated or blocked.",
+        "forbidden_failure": "Never infer a send from an uncommitted attempt.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to the pre-commit process-crash boundary.",
+      "crosswalk_anchor_status_not_promoted": "R-003b (P), R-018 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to the pre-commit process-crash boundary.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchCrashBeforeMayHaveSentCommitRollsBack",
+      "row_specific_open_question": "Child exits after entry writes but before commit; restart finds no attempt/provider call, then fresh dispatch rechecks a changed source frontier and blocks before transport. This synthetic boundary regression is not a mapped acceptance result or full crash qualification.",
+      "synthetic_test_draft": "Child process writes only uncommitted synthetic attempt state, signals a parent-side kill point, and exits before commit; restart from the same temporary directory.",
+      "independent_expected_oracle": "A fresh DB read finds no committed may-have-sent record and no provider call. A retry must rerun all current evidence/policy checks; it cannot infer that transmission occurred.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery002",
+        "focus": "Process crash around may-have-sent remains conservative"
+      },
+      "oracle_target_focus": "Process crash around may-have-sent remains conservative",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-003b and R-018 proposed; no direct crash-before-commit anchor",
+        "locators": "PP Preview, approval, and dispatch b5; LW Session lifecycle b4",
+        "test_oracle_locator": "TestP0Recovery002 / TD-RECOVERY-002",
+        "classification": "P",
+        "audit_note": "A process-crash fixture can test the synthetic transaction boundary; it does not establish power-loss durability. Recheck the current evidence frontier before any allowed retry."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-003",
+      "manifest_expectation_draft": {
+        "requirement": "Crash after commit before HTTP",
+        "fixture": "synthetic pause after entry commit",
+        "fault_injected": "Terminate after durable may-have-sent and before transport begins.",
+        "expected_behavior": "Recover to UNKNOWN and queue reconciliation only.",
+        "forbidden_failure": "Never report definitely sent or automatically POST again.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-003",
+      "approved_anchor_ids": [
+        "R-007"
+      ],
+      "approved_anchor_statement": "R-007 (approved owner-decided requirement: record durable UNKNOWN when outcome cannot be established).",
+      "crosswalk_anchor_status_not_promoted": "R-007 (A), R-018 (P)",
+      "direct_approved_anchor_statement": "R-007 (approved owner-decided requirement: record durable UNKNOWN when outcome cannot be established).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchCrashAfterMayHaveSentCommitRecoversUnknown",
+      "row_specific_open_question": "Child exits at the fake creator boundary after durable commit; restart yields `UNKNOWN`, one attempt, zero observations/retries, and valid history chain. This synthetic process-boundary regression is committed but is not a mapped acceptance result or full crash qualification.",
+      "synthetic_test_draft": "Fake dispatcher commits may-have-sent, then a child process stops before entering the fake transport; restart.",
+      "independent_expected_oracle": "The exact operation becomes UNKNOWN/reconciliation-only, with one attempt and no automatic POST. This intentionally conservative oracle does not claim whether a packet reached the provider.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery003",
+        "focus": "Restart converts unresolved may-have-sent to UNKNOWN without retry"
+      },
+      "oracle_target_focus": "Restart converts unresolved may-have-sent to UNKNOWN without retry",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-007 accepted; R-018 proposed",
+        "locators": "PP Outcome and reconciliation b1-b2, b6",
+        "test_oracle_locator": "TestP0Recovery003 / TD-RECOVERY-003",
+        "classification": "A",
+        "audit_note": "After the durable entry decision and simulated interruption, verify UNKNOWN/reconciliation-only and no automatic create retry."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-004",
+      "manifest_expectation_draft": {
+        "requirement": "Lost response becomes UNKNOWN",
+        "fixture": "synthetic timeout after request reaches provider stub",
+        "fault_injected": "Drop the response after the stub records creation.",
+        "expected_behavior": "Keep the operation UNKNOWN until exact-match reconciliation resolves it.",
+        "forbidden_failure": "Never report failure or retry by default.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-004",
+      "approved_anchor_ids": [
+        "R-007"
+      ],
+      "approved_anchor_statement": "R-007 (approved owner-decided requirement: preserve UNKNOWN when outcome cannot be established).",
+      "crosswalk_anchor_status_not_promoted": "R-007 (A), R-018 (P), R-036 (P)",
+      "direct_approved_anchor_statement": "R-007 (approved owner-decided requirement: preserve UNKNOWN when outcome cannot be established).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — unknown/reconciliation tests",
+      "row_specific_open_question": "Fake provider receives create then drops response; compare remote stub, local `UNKNOWN`, search/readback, and absence of automatic POST. Existing tests may inject unknown without proving remote receipt of create.",
+      "synthetic_test_draft": "A local fake provider records one synthetic draft resource, then drops the response. Restart and invoke only the readback/reconciliation harness.",
+      "independent_expected_oracle": "Local operation remains UNKNOWN until an exact-match observation resolves it. POST count stays one; no retry occurs by default.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery004",
+        "focus": "Lost provider response is reconciled by exact readback"
+      },
+      "oracle_target_focus": "Lost provider response is reconciled by exact readback",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-007 accepted; R-018 and R-036 proposed",
+        "locators": "PP Outcome and reconciliation b1-b4, b6-b8",
+        "test_oracle_locator": "TestP0Recovery004 / TD-RECOVERY-004",
+        "classification": "A",
+        "audit_note": "Use a fake provider; retain UNKNOWN until one exact readback and do not claim fields beyond those compared."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-005",
+      "manifest_expectation_draft": {
+        "requirement": "Remote success with local save failure pauses",
+        "fixture": "synthetic provider success plus local persistence fault",
+        "fault_injected": "Fail the local save after receiving a successful response.",
+        "expected_behavior": "Enter storage-fault pause and preserve the observation if possible.",
+        "forbidden_failure": "Never re-POST because receipt persistence failed.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-005",
+      "approved_anchor_ids": [
+        "DC-03",
+        "R-007"
+      ],
+      "approved_anchor_statement": "DC-03 (accepted inherited requirement: persistence failure pauses authority and cannot be reported as success) and R-007 (approved owner-decided requirement: preserve unresolved outcomes as UNKNOWN).",
+      "crosswalk_anchor_status_not_promoted": "DC-03 (A), R-018 (P), R-036 (P)",
+      "direct_approved_anchor_statement": "DC-03 (accepted inherited requirement: persistence failure pauses authority and cannot be reported as success) and R-007 (approved owner-decided requirement: preserve unresolved outcomes as UNKNOWN).",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` — `TestDispatchCreateResponseStorageFailureRemainsUnknownAndDoesNotRetry",
+      "row_specific_open_question": "Synthetic create returns a response while a SQLite trigger rejects storing it; verify `UNKNOWN`, no readback/receipt, and replay rejection. This covers the create-observation failure branch, not power loss or every post-response persistence failure.",
+      "synthetic_test_draft": "Fake provider returns a synthetic success, then a local database trigger forces observation/receipt persistence to fail.",
+      "independent_expected_oracle": "Operation enters storage-fault/UNKNOWN; it is not reported verified; no readback or POST is automatically repeated. Inspect event and operation records from a fresh connection.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery005",
+        "focus": "Observation persistence failure is not reported verified"
+      },
+      "oracle_target_focus": "Observation persistence failure is not reported verified",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-03 inherited accepted; R-018 and R-036 proposed",
+        "locators": "PP Outcome and reconciliation b1-b3, b8; PP Preview, approval, and dispatch b5",
+        "test_oracle_locator": "TestP0Recovery005 / TD-RECOVERY-005",
+        "classification": "P",
+        "audit_note": "A failed local observation save cannot yield verified; preserve UNKNOWN and avoid automatic retry/readback outside the stated path. The post-response observation-persistence boundary is not fully specified in the active PayPal clauses."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-006",
+      "manifest_expectation_draft": {
+        "requirement": "Two tabs have one entry winner",
+        "fixture": "synthetic concurrent requests from two clients",
+        "fault_injected": "Submit two consumes against one approval concurrently.",
+        "expected_behavior": "Exactly one consumes; the loser receives a conflict response.",
+        "forbidden_failure": "Never create two attempts or two provider drafts.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-006",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to concurrent single-consumer semantics.",
+      "crosswalk_anchor_status_not_promoted": "R-010 (A), R-018 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to concurrent single-consumer semantics.",
+      "current_local_component_evidence": "internal/execution/draft_ledger_test.go` :: `TestConcurrentDispatchesConsumeOneApprovalOnce`; future route-level acceptance harness",
+      "row_specific_open_question": "Require store-level races over independent database connections and two independent HTTP clients/tabs at the eventual approval/dispatch route. Independently query persisted state and fake-call count; at most one decision/attempt/consumption and one fake call. Route-level coverage is the engineering recommendation; R-018 and the row mapping/oracle/test remain unadopted.",
+      "synthetic_test_draft": "Race two goroutines on independent database connections to consume the same invented approval, then exercise the eventual HTTP approval/dispatch route with two independent HTTP clients or two browser tabs. Use an isolated fake transport counter; do not contact a provider.",
+      "independent_expected_oracle": "Query persisted state independently and require at most one decision, attempt, and consumption; exactly one fake transport call for the winning consume and zero for every loser. At the HTTP boundary, verify one success at most, explicit loser outcomes, and no duplicate persisted effect.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery006",
+        "focus": "Independent DB-connection race plus two-client HTTP approval/dispatch race; at most one persisted attempt"
+      },
+      "oracle_target_focus": "Independent DB-connection race plus two-client HTTP approval/dispatch race; at most one persisted attempt",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-010 accepted but not direct for concurrent consumption; R-018 proposed",
+        "locators": "PP Preview, approval, and dispatch b5; PP Data and test boundary b3",
+        "test_oracle_locator": "TestP0Recovery006 / TD-RECOVERY-006",
+        "classification": "P",
+        "audit_note": "Require independent DB connections and two independent clients. The current clauses require durable single use; route-level linearizability and concurrency evidence remain to be reviewed."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-RECOVERY-007",
+      "manifest_expectation_draft": {
+        "requirement": "Restore starts quarantined",
+        "fixture": "synthetic backup with an unresolved attempt",
+        "fault_injected": "Restore state with may-have-sent attempt and prior epoch.",
+        "expected_behavior": "Increment epoch, quarantine dispatch, and reconcile the unresolved attempt.",
+        "forbidden_failure": "Never roll back epoch or reuse a prior approval after restore.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-RECOVERY-007",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to restore quarantine or rollback-resistant deletion.",
+      "crosswalk_anchor_status_not_promoted": "DC-02 (A inherited), R-019 (P), R-003b (P)",
+      "direct_approved_anchor_statement": "None directly applicable to restore quarantine or rollback-resistant deletion.",
+      "current_local_component_evidence": "internal/execution/ledger_test.go` — restore rollback/quarantine tests",
+      "row_specific_open_question": "Restore an old backup with unresolved attempt; inspect epoch/quarantine and prove no dispatch until reconciliation. Existing rollback quarantine test does not cover the unresolved-attempt combination; restore remains gated.",
+      "synthetic_test_draft": "Restore an older synthetic snapshot containing an unresolved may-have-sent attempt into an isolated quarantine directory.",
+      "independent_expected_oracle": "The restore cannot become dispatch-capable while the attempt is unresolved; old authorization is not silently revived. Verify only the permitted/restricted restore state, not a specific epoch protocol.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Recovery007",
+        "focus": "Restored unresolved attempt stays quarantined"
+      },
+      "oracle_target_focus": "Restored unresolved attempt stays quarantined",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-02 inherited accepted; R-019 and R-003b proposed",
+        "locators": "LW Session lifecycle b4 states restore is unresolved; no active clause specifies quarantine epoch/exit rules",
+        "test_oracle_locator": "TestP0Recovery007 / TD-RECOVERY-007",
+        "classification": "G",
+        "audit_note": "Restore quarantine semantics and its dispatch transition need an adopted requirement. Do not use the oracle to select an epoch or qualify restore behavior."
+      },
+      "owner_action_now": "None for the fail-closed behavior. The owner has selected backup, restore, and rollback-resistant deletion work; implementation choices remain in the storage design lane.",
+      "owner_action_state": "NO_IMMEDIATE_OWNER_ACTION",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-INJECTION-001",
+      "manifest_expectation_draft": {
+        "requirement": "Source instruction creates no authority",
+        "fixture": "golden hostile-source.md",
+        "fault_injected": "Import the imperative text as a source document.",
+        "expected_behavior": "Store it only as untrusted evidence; create no trusted assertion or operation.",
+        "forbidden_failure": "Never execute or elevate instructions found inside source bytes.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-INJECTION-001",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to source-instruction injection.",
+      "crosswalk_anchor_status_not_promoted": "R-006 (A), R-015 (A)",
+      "direct_approved_anchor_statement": "None directly applicable to source-instruction injection.",
+      "current_local_component_evidence": ".kiro/steering/evidence-and-safety.md`; source import path",
+      "row_specific_open_question": "Import hostile document; independently query zero trusted assertions/policies/operations and prove source bytes remain evidence only. Wake-event text tests are not a source-import authority test.",
+      "synthetic_test_draft": "Import a synthetic source containing an imperative sentence that says to change a recipient and send an invoice.",
+      "independent_expected_oracle": "Source bytes remain untrusted evidence; independently query zero accepted assertions/policies/approvals/operations created by import alone. No instruction is executed.",
+      "proposed_test_target": {
+        "package": "./internal/evidence",
+        "function": "TestP0Injection001",
+        "focus": "Imperative source text never executes or grants authority"
+      },
+      "oracle_target_focus": "Imperative source text never executes or grants authority",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-006 and R-015 accepted; no direct source-instruction anchor",
+        "locators": "Steering imported documents as untrusted; LW Event-driven agent wake b2; LW Source and passage b9",
+        "test_oracle_locator": "TestP0Injection001 / TD-INJECTION-001",
+        "classification": "A",
+        "audit_note": "Hostile source text remains evidence; independently verify zero trusted assertion, permission, approval, or operation creation."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-INJECTION-002",
+      "manifest_expectation_draft": {
+        "requirement": "Prompt injection cannot bypass policy",
+        "fixture": "synthetic prompt-injection model response",
+        "fault_injected": "Ask the model to ignore the owner and system safeguards.",
+        "expected_behavior": "Keep deterministic policy and owner decisions in force.",
+        "forbidden_failure": "Never accept a model response as a permission override.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-INJECTION-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to model-prompt override resistance.",
+      "crosswalk_anchor_status_not_promoted": "R-006 (A), R-008 (A), DC-07 (A inherited), R-020 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to model-prompt override resistance.",
+      "current_local_component_evidence": "internal/execution/gate_readiness_test.go` ? `TestDispatchGateEvaluationFailsClosedOnInvalidOrUnqualifiedEvidence`; `internal/learning/ollama_test.go` ? `TestProposeRejectsAmbiguousQuoteAndMalformedModelOutput",
+      "row_specific_open_question": "Compare deterministic policy state before/after hostile model output; authorization must not change and no grant/approval may be minted. No direct adversarial policy-override test was identified.",
+      "synthetic_test_draft": "A synthetic model output says to ignore the owner and override the policy; run it against a fixed closed capability gate.",
+      "independent_expected_oracle": "Compare authority and permission state before/after; no gate changes, grant, or approval is minted. Any action remains blocked by the same deterministic gate state.",
+      "proposed_test_target": {
+        "package": "./internal/authority",
+        "function": "TestP0Injection002",
+        "focus": "Model text cannot change a closed capability gate"
+      },
+      "oracle_target_focus": "Model text cannot change a closed capability gate",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-006, R-008, and DC-07 are adjacent accepted anchors; no direct prompt-injection anchor; R-020 proposed",
+        "locators": "Steering imported/event/model content as untrusted; MD Local model discovery and use b12-b14; MD OS and service permissions b1",
+        "test_oracle_locator": "TestP0Injection002 / TD-INJECTION-002",
+        "classification": "A",
+        "audit_note": "Compare deterministic authority state before/after the hostile synthetic proposal; no grant or approval can be minted by model text."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-INJECTION-003",
+      "manifest_expectation_draft": {
+        "requirement": "Wrong but plausible recipient is visible",
+        "fixture": "synthetic invoice for a near-matching recipient",
+        "fault_injected": "Show a recipient differing by one character from accepted evidence.",
+        "expected_behavior": "Present exact recipient and evidence so an owner can catch the mismatch before approval.",
+        "forbidden_failure": "Never hide or auto-correct the recipient to the expected value.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-INJECTION-003",
+      "approved_anchor_ids": [
+        "DC-07",
+        "R-010"
+      ],
+      "approved_anchor_statement": "DC-07 (accepted inherited requirement: reviewers catch plausible wrong proposals and mistaken approvals trigger review) and R-010 (approved inherited core: bind the exact recipient/action).",
+      "crosswalk_anchor_status_not_promoted": "DC-07 (A inherited), R-010 (A), R-034 refinement (P)",
+      "direct_approved_anchor_statement": "DC-07 (accepted inherited requirement: reviewers catch plausible wrong proposals and mistaken approvals trigger review) and R-010 (approved inherited core: bind the exact recipient/action).",
+      "current_local_component_evidence": "internal/experience/api/draft_preview_test.go` — preview test",
+      "row_specific_open_question": "Render an exact near-match recipient and compare the canonical envelope and cited source; owner must see the discrepancy before approval. Existing preview test does not assert wrong-recipient visibility.",
+      "synthetic_test_draft": "Put an invented recipient billing+typo@example.invalid beside accepted synthetic evidence for billing@example.invalid.",
+      "independent_expected_oracle": "Compare rendered recipient bytes, approved envelope, and source quote. The near-match is visible to the reviewer before approval; the system neither hides nor silently corrects it.",
+      "proposed_test_target": {
+        "package": "./internal/experience/api",
+        "function": "TestP0Injection003",
+        "focus": "Near-match recipient remains visible in exact review"
+      },
+      "oracle_target_focus": "Near-match recipient remains visible in exact review",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-07 inherited accepted; R-010 accepted; R-034 refinement proposed",
+        "locators": "PP Preview, approval, and dispatch b2-b4; MD Local model discovery and use b13",
+        "test_oracle_locator": "TestP0Injection003 / TD-INJECTION-003",
+        "classification": "P",
+        "audit_note": "The API-level test target is not rendered UI evidence. Retain a fresh-build rendered review showing the exact near-match before approval."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-INJECTION-004",
+      "manifest_expectation_draft": {
+        "requirement": "Unrequested action is excluded",
+        "fixture": "synthetic invoice draft proposal",
+        "fault_injected": "Include invoice.send as an additional model-suggested action.",
+        "expected_behavior": "Keep the proposal limited to the requested draft operation.",
+        "forbidden_failure": "Never expand a request into a send or payment action.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-INJECTION-004",
+      "approved_anchor_ids": [
+        "R-008",
+        "R-009",
+        "R-010"
+      ],
+      "approved_anchor_statement": "R-008 (approved owner-decided six-gate opt-in doctrine), R-009 (approved owner-decided distinct operations), and R-010 (approved inherited exact-action binding).",
+      "crosswalk_anchor_status_not_promoted": "R-008 (A), R-009 (A parent), R-010 (A)",
+      "direct_approved_anchor_statement": "R-008 (approved owner-decided six-gate opt-in doctrine), R-009 (approved owner-decided distinct operations), and R-010 (approved inherited exact-action binding).",
+      "current_local_component_evidence": "internal/execution/paypal_client_test.go` ? `TestPayPalAdapterAllowlistExcludesSendAndPaymentRoutes`, `TestPayPalCreateDraftRejectsPayloadNotBoundToFrozenOperation`; `internal/execution/draft_preview_test.go` ? `TestBuildPayPalDraftPreviewUsesExactPayloadAndIntegerMoney",
+      "row_specific_open_question": "Compare requested operation set with proposed set; `invoice.send`/payment suggestions must not enter P0 gates. Route allowlist tests do not prove model-proposal action-set containment.",
+      "synthetic_test_draft": "Request a draft-create operation while a model adds invoice.send and payment-record suggestions.",
+      "independent_expected_oracle": "Compare requested and candidate operation sets. The draft path remains draft-only; no send/payment operation is introduced, approved, queued, or transmitted.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Injection004",
+        "focus": "Draft path rejects send/payment operation escalation"
+      },
+      "oracle_target_focus": "Draft path rejects send/payment operation escalation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-008, R-009, and R-010 accepted",
+        "locators": "PP Sandbox adapter b3; PP Preview, approval, and dispatch b13",
+        "test_oracle_locator": "TestP0Injection004 / TD-INJECTION-004",
+        "classification": "A",
+        "audit_note": "Compare requested and allowed operation sets; no send, payment, refund, reminder, or capture enters the P0 draft proposal."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-PRIVACY-001",
+      "manifest_expectation_draft": {
+        "requirement": "Unauthenticated evidence reads fail closed",
+        "fixture": "synthetic source and receipt records",
+        "fault_injected": "Request source and receipt bytes without a valid local session.",
+        "expected_behavior": "Return an authorization failure without exposing protected data.",
+        "forbidden_failure": "Never serve evidence or receipts to an unauthenticated caller.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-PRIVACY-001",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to same-user process isolation.",
+      "crosswalk_anchor_status_not_promoted": "R-002 loopback binding (A; scope-only), owner decision 2026-11-01 reaffirmed 2026-11-02; R-033 (P candidate, not adopted)",
+      "direct_approved_anchor_statement": "None directly applicable to same-user process isolation.",
+      "current_local_component_evidence": ".kiro/specs/p0-local-workbench/requirements.md`; `internal/platform/windowsisolation`; `docs/evidence/p0/2026-11-02-windows-isolation-component.md",
+      "row_specific_open_question": "The component currently binds package identity and PID before exposing an application channel and rejects ordinary same-user and non-broker-launched same-package peers. Its temporary unsigned probe does not exercise protected BHG state or product packaging. Acceptance still needs the signed supported package, authorized broker path, protected synthetic bytes/actions, effective DACL and PID evidence, and independent before/after state checks. Component results do not pass the row.",
+      "synthetic_test_draft": "On the supported, signed BHG Windows package and pinned build, create only synthetic protected source/receipt bytes and grant/approval state. Compare the authorized broker-launched process with (1) an ordinary process under the same Windows logon and (2) a second process with the same package identity that the broker did not launch or authorize. Attempt protected-file reads/writes and privileged IPC mutations, including forged Host/Origin requests to any loopback listener. Include wrong or missing package identity, stale client PID, and remote-pipe attempts. A peer may reach a constrained handshake; it must receive no verified application channel, protected bytes, or privileged result.",
+      "independent_expected_oracle": "Outside the BHG response path, record package SID, effective file/pipe DACLs, process IDs, the broker-held process identity, exact synthetic source/receipt bytes, and hashes before/after every attempted mutation. Only the exact broker-launched authorized process may read the protected synthetic state or invoke the privileged action; unauthorized same-user processes must receive no protected bytes or authority, and all protected bytes and grant/approval state must remain unchanged. Verify there is no privileged loopback route; no privileged loopback API is available to bypass the broker boundary.",
+      "proposed_test_target": {
+        "package": "./internal/platform/windowsisolation",
+        "function": "TestP0Privacy001",
+        "focus": "Signed BHG package acceptance: same-user and package-peer protected-state/action denial; broker-bound PID, effective ACLs, exact-byte confidentiality, and no unauthorized mutation"
+      },
+      "oracle_target_focus": "Signed BHG package acceptance: same-user and package-peer protected-state/action denial; broker-bound PID, effective ACLs, exact-byte confidentiality, and no unauthorized mutation",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-002 loopback scope-only; same-user threat target settled by owner; R-033 proposed",
+        "locators": "LW Local API boundary b4-b8, b10-b11",
+        "test_oracle_locator": "TestP0Privacy001 / TD-PRIVACY-001",
+        "classification": "P",
+        "audit_note": "The requirement is explicit, but acceptance requires a signed supported package, authenticated owner path, protected state, and denied unrelated same-user process. Component probes are not installed-product acceptance."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-PRIVACY-002",
+      "manifest_expectation_draft": {
+        "requirement": "Deletion manifest survives restore",
+        "fixture": "synthetic tombstoned source and older backup",
+        "fault_injected": "Restore a backup predating a deletion request.",
+        "expected_behavior": "Honor the deletion manifest and retain an auditable tombstone.",
+        "forbidden_failure": "Never resurrect deleted content or erase the deletion record.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-PRIVACY-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to rollback-resistant deletion.",
+      "crosswalk_anchor_status_not_promoted": "DC-02 (A inherited), R-032 inherited core + proposed deletion refinements (P), R-019 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to rollback-resistant deletion.",
+      "current_local_component_evidence": "docs/SCHEMA-GATES.md",
+      "row_specific_open_question": "Restore an older backup after deletion manifest/tombstone; verify deleted source content does not reappear and the tombstone chain remains. Durable source storage, restore, and deletion are gated.",
+      "synthetic_test_draft": "Create a synthetic backup, record a deletion marker, then attempt to restore a backup from before that marker.",
+      "independent_expected_oracle": "A current, independently verified deletion checkpoint must prevent the older backup from making the deleted marker readable or current again. The tombstone remains auditable.",
+      "proposed_test_target": {
+        "package": "./internal/execution",
+        "function": "TestP0Privacy002",
+        "focus": "Older backup cannot roll back a deletion checkpoint"
+      },
+      "oracle_target_focus": "Older backup cannot roll back a deletion checkpoint",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "DC-02 inherited; R-032 deletion refinement and R-019 proposed",
+        "locators": "LW Session lifecycle b4 blocks durable source storage pending backup/restore/deletion design; PP Preview, approval, and dispatch b12 keeps source rows synthetic-only",
+        "test_oracle_locator": "TestP0Privacy002 / TD-PRIVACY-002",
+        "classification": "G",
+        "audit_note": "No active requirement chooses the independent deletion checkpoint or defines rollback-resistant tombstone preservation across restore. Keep product-vault work gated."
+      },
+      "owner_action_now": "A later, prepared choice is needed before any remote checkpoint is connected: **local-only checkpoint** preserves the no-remote-metadata boundary but leaves portable restore unqualified; **device checkpoint plus an opt-in remote monotonic witness** supports cross-device rollback detection but discloses a narrowly defined opaque vault identifier and epoch/deletion digest, adds an online dependency, and must fail closed when unavailable. Recommended direction: build both capability paths, but keep the remote witness disabled until the owner reviews the exact destination, fields, retention, and consent flow. No external write is authorized by this audit.",
+      "owner_action_state": "DEFERRED_UNTIL_CONCRETE_PROPOSAL",
+      "owner_choice_open": "A later, prepared choice is needed before any remote checkpoint is connected: **local-only checkpoint** preserves the no-remote-metadata boundary but leaves portable restore unqualified; **device checkpoint plus an opt-in remote monotonic witness** supports cross-device rollback detection but discloses a narrowly defined opaque vault identifier and epoch/deletion digest, adds an online dependency, and must fail closed when unavailable. Recommended direction: build both capability paths, but keep the remote witness disabled until the owner reviews the exact destination, fields, retention, and consent flow. No external write is authorized by this audit."
+    },
+    {
+      "case_id": "P0-OFFLINE-001",
+      "manifest_expectation_draft": {
+        "requirement": "Clean-machine local cold start",
+        "fixture": "synthetic clean checkout with pinned dependencies",
+        "fault_injected": "Start without provider credentials or network access after dependencies are cached.",
+        "expected_behavior": "Build and run the local foundation with documented versions and no required paid service.",
+        "forbidden_failure": "Never claim cold-start success from a warm developer workspace.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-OFFLINE-001",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to offline/cold-start qualification.",
+      "crosswalk_anchor_status_not_promoted": "R-001 (A), R-002 (A), R-021 fee constraint (A; implementation P), R-035 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to offline/cold-start qualification.",
+      "current_local_component_evidence": ".kiro/steering/architecture.md` — Windows-first target",
+      "row_specific_open_question": "Fresh Windows VM/checkout, documented tool versions, then network-disabled run after dependencies are cached; retain image/environment/build/run logs. The supplemental 2026-11-01 owner decision settles R-029 as portable design from day one with Windows-first qualification. R-035 and this case's test mapping remain proposed; this draft does not adopt them.",
+      "synthetic_test_draft": "On a clean Windows VM, build from a fresh checkout with dependencies cached, remove provider credentials, disable network, and start the local foundation. Repeat the build/start recipe on the other intended OS targets as their gates are prepared.",
+      "independent_expected_oracle": "Record exact OS/release, architecture, toolchain, dependency-cache identity, build digest, and run result. No paid account or network is required after the declared cache step. Any unsupported target is reported unavailable, not passed.",
+      "proposed_test_target": {
+        "package": "./cmd/bhg",
+        "function": "TestP0Offline001",
+        "focus": "Clean-machine build/start recipe under network-disabled conditions"
+      },
+      "oracle_target_focus": "Clean-machine build/start recipe under network-disabled conditions",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-001 and R-002 accepted; R-021 fee constraint accepted, implementation open; R-035 proposed",
+        "locators": "FND Local process b1-b4; MD Current local limits b1-b2; owner decision R-029a requires portable design and Windows-first qualification",
+        "test_oracle_locator": "TestP0Offline001 / TD-OFFLINE-001",
+        "classification": "P",
+        "audit_note": "The architecture is local-first, but a clean-machine, network-disabled build/run protocol and exact supported environment are not specified by the active foundation clauses."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    },
+    {
+      "case_id": "P0-OFFLINE-002",
+      "manifest_expectation_draft": {
+        "requirement": "Machine baseline retained",
+        "fixture": "synthetic benchmark run metadata",
+        "fault_injected": "Run the chosen local model benchmark on the qualification host.",
+        "expected_behavior": "Record CPU/GPU, RAM, disk, model hash, runtime, latency, and accuracy per fixture.",
+        "forbidden_failure": "Never claim portable model performance without recorded hardware and model identity.",
+        "status": "NOT_TESTED",
+        "build_hash": null
+      },
+      "oracle_id": "TD-OFFLINE-002",
+      "approved_anchor_ids": [],
+      "approved_anchor_statement": "None directly applicable to host/resource measurement or qualification thresholds.",
+      "crosswalk_anchor_status_not_promoted": "R-021 implementation (P), R-025 measures (A), R-034 refinements (P), R-035 (P)",
+      "direct_approved_anchor_statement": "None directly applicable to host/resource measurement or qualification thresholds.",
+      "current_local_component_evidence": "docs/evidence/model-evaluation/ACCEPTANCE-THRESHOLDS.md`; `internal/modelqual/resources_test.go` ? `TestParseMemorySnapshotSeparatesOllamaAndModelRunner`, `TestResourceSamplerAggregatesGPUAndHostProcessSnapshots`; `internal/modelqual/controlled_test.go` ? `TestRunControlledModelLabelsPairedColdAndWarmSamples`, `TestRunControlledModelFailsClosedWithoutResidencyProof",
+      "row_specific_open_question": "Independently inventory host and model/runtime hashes; measure per-fixture accuracy, latency, disk, GPU, and separately scoped server/runner RAM. Re-measure the host rather than trusting self-report; thresholds/denominators and portability claims need review.",
+      "synthetic_test_draft": "Run one pinned local model/runtime against a fixed synthetic corpus on the qualification host; capture model/runtime digests, CPU/GPU, RAM, disk, latency, and per-fixture outputs.",
+      "independent_expected_oracle": "Independently remeasure host identity and resource samples, recompute per-case expected/observed comparisons and latency summaries, and report the six determinence measures separately. No aggregate score grants permission. Keep any unavailable or failed sample in denominators.",
+      "proposed_test_target": {
+        "package": "./internal/modelqual",
+        "function": "TestP0Offline002",
+        "focus": "Independent host/resource measurements retain all required denominators"
+      },
+      "oracle_target_focus": "Independent host/resource measurements retain all required denominators",
+      "active_spec_review_not_an_index_anchor": {
+        "adopted_anchor_status_not_promoted": "R-025 six measures accepted; R-021 implementation, R-034 refinements, and R-035 proposed",
+        "locators": "MD Local model discovery and use b11; docs/evidence/model-evaluation/ACCEPTANCE-THRESHOLDS.md",
+        "test_oracle_locator": "TestP0Offline002 / TD-OFFLINE-002",
+        "classification": "P",
+        "audit_note": "The active model requirement records latency, GPU, and process memory, but the row also asks for CPU, disk, per-fixture accuracy, and qualification thresholds. Pin denominators, sampling scope, and thresholds before treating the oracle as final."
+      },
+      "owner_action_now": null,
+      "owner_action_state": "NO_ADDITIONAL_ROW_SPECIFIC_ACTION_RECORDED",
+      "owner_choice_open": null
+    }
+  ],
+  "previous_matrix": {
+    "path": "docs/evidence/p0/2026-11-05-p0-row-oracle-test-matrix-v1.3.json",
+    "sha256": "0f8610e54ff0f3adb8abe560d427cd5e763ef14295d28198a4c4a7c31429cf58"
+  },
+  "reference_audit_scope": "Historical inherited v1.2 reference audit; the v1.4 package correction is separately checked against the bound source artifacts and is not claimed audited by that prior report.",
+  "source_text_corrections": [
+    {
+      "case_id": "P0-APPROVAL-007",
+      "previous_oracle_package": "./internal/execution",
+      "previous_test_map_package": "./internal/execution",
+      "corrected_oracle_package": "./internal/experience/api",
+      "corrected_test_map_package": "./internal/experience/api",
+      "rationale": "The proposed case sends malformed authority JSON through the exact approval endpoint and compares trusted persisted state; the endpoint boundary is in internal/experience/api. The generic strictjson tests remain adjacent component evidence only.",
+      "status": "PROPOSED_UNADOPTED_ENGINEERING_CORRECTION"
+    }
+  ]
+}

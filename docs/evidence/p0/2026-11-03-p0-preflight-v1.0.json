@@ -1,0 +1,583 @@
+{
+  "schema_version": "bhg.p0-preflight.v2",
+  "mode": "preflight_only",
+  "suite": "p0",
+  "generated_at": "2026-11-03T06:23:16.2021747Z",
+  "scope_note": "This command checks recorded preconditions only, including whether each reference is an approved P0 anchor in the adopted index; it cannot authenticate the author of a local decision record, judge mapping/oracle quality, or review mapped test code. It executes zero mapped tests, performs no provider calls, and does not change manifest statuses.",
+  "manifest_version": "candidate-0.1",
+  "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+  "manifest_status": "NOT_TESTED",
+  "requirement_index_status": "record_verified",
+  "requirement_index_version": "v0.6",
+  "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+  "requirement_index_record_verified": true,
+  "build": {
+    "go_version": "go1.27.2",
+    "binary_sha256": "3f6ca3ba88387b9d59f721a4cb7bb254244d2992be0c7c66c7382f4e7419d414",
+    "host_os": "windows",
+    "host_architecture": "amd64",
+    "host_cpu_count": 12
+  },
+  "case_count": 50,
+  "manifest_statuses": {
+    "NOT_TESTED": 50
+  },
+  "ready_for_mapped_test_execution": false,
+  "mapped_tests_executed": false,
+  "provider_calls_made": false,
+  "blockers": [
+    "50 of 50 cases lack verified adopted mappings and/or independent oracles"
+  ],
+  "cases": [
+    {
+      "case_id": "P0-SOURCE-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-006",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-007",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-008",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-009",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-010",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-EGRESS-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-EGRESS-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-EGRESS-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-006",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-007",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-006",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-007",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-PRIVACY-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-PRIVACY-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-OFFLINE-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    },
+    {
+      "case_id": "P0-OFFLINE-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_mapped_test_execution": false,
+      "blockers": [
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified",
+        "acceptance test package/name mapping is unset"
+      ]
+    }
+  ]
+}

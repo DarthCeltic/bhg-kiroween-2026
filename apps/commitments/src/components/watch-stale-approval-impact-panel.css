@@ -1,0 +1,103 @@
+.bhg-watch-stale-approval {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--border-subtle, #39414c);
+  border-radius: 0.8rem;
+  background: var(--surface-raised, #171c22);
+  color: var(--text-primary, #f3f4f6);
+}
+
+.bhg-watch-stale-approval__header,
+.bhg-watch-stale-approval__row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.bhg-watch-stale-approval__header h3,
+.bhg-watch-stale-approval p,
+.bhg-watch-stale-approval ul {
+  margin: 0;
+}
+
+.bhg-watch-stale-approval__eyebrow {
+  color: var(--text-muted, #aab0bb);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bhg-watch-stale-approval__notice,
+.bhg-watch-stale-approval__partial,
+.bhg-watch-stale-approval__boundary,
+.bhg-watch-stale-approval__empty,
+.bhg-watch-stale-approval__error,
+.bhg-watch-stale-approval__readback {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-subtle, #39414c);
+  border-radius: 0.6rem;
+  background: var(--surface-base, #101419);
+  line-height: 1.45;
+}
+
+.bhg-watch-stale-approval__partial,
+.bhg-watch-stale-approval__error {
+  border-color: var(--warning-border, #856c34);
+}
+
+.bhg-watch-stale-approval__rows,
+.bhg-watch-stale-approval__readback ul {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.1rem;
+}
+
+.bhg-watch-stale-approval__rows > li {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--border-subtle, #39414c);
+  border-radius: 0.65rem;
+}
+
+.bhg-watch-stale-approval__row-heading span,
+.bhg-watch-stale-approval__header > span {
+  color: var(--text-muted, #aab0bb);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.bhg-watch-stale-approval code {
+  overflow-wrap: anywhere;
+  font-family: var(--bhg-font-mono);
+}
+
+.bhg-watch-stale-approval__reuse {
+  color: var(--warning-text, #e3c77d);
+  font-weight: 600;
+}
+
+.bhg-watch-stale-approval__boundary,
+.bhg-watch-stale-approval__empty {
+  color: var(--text-muted, #aab0bb);
+  font-size: 0.88rem;
+}
+
+.bhg-watch-stale-approval button {
+  justify-self: start;
+}
+
+@media (max-width: 640px) {
+  .bhg-watch-stale-approval__row-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bhg-watch-stale-approval__row-heading span {
+    text-align: left;
+  }
+}

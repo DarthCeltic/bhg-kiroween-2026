@@ -1,0 +1,26 @@
+=== RUN   TestWindowsProtectedSnapshotRoundTripAndMarkerScan
+--- PASS: TestWindowsProtectedSnapshotRoundTripAndMarkerScan (0.02s)
+=== RUN   TestCreateRefusesExistingStoreWithoutReplacingIt
+--- PASS: TestCreateRefusesExistingStoreWithoutReplacingIt (0.00s)
+=== RUN   TestWrongKeyAndTamperedSnapshotFailClosed
+--- PASS: TestWrongKeyAndTamperedSnapshotFailClosed (0.02s)
+=== RUN   TestFailedCandidateUpdateLeavesLastDurableSnapshot
+--- PASS: TestFailedCandidateUpdateLeavesLastDurableSnapshot (0.01s)
+=== RUN   TestPersistFailureLeavesLastDurableSnapshot
+--- PASS: TestPersistFailureLeavesLastDurableSnapshot (0.02s)
+=== RUN   TestUpdateCannotAttachFileBackedDatabase
+--- PASS: TestUpdateCannotAttachFileBackedDatabase (0.00s)
+=== RUN   TestUpdateCannotCreateVirtualTable
+--- PASS: TestUpdateCannotCreateVirtualTable (0.00s)
+=== RUN   TestUpdateCannotVacuumIntoFileBackedDatabase
+--- PASS: TestUpdateCannotVacuumIntoFileBackedDatabase (0.00s)
+=== RUN   TestTempDatabaseUsesMemoryAndWritesNoTempFile
+--- PASS: TestTempDatabaseUsesMemoryAndWritesNoTempFile (0.04s)
+=== RUN   TestInterruptedPendingSnapshotLeavesPreviousVersion
+--- PASS: TestInterruptedPendingSnapshotLeavesPreviousVersion (0.01s)
+=== RUN   TestEncryptedSnapshotUpdateAtMaximumContinuitySize
+EXPLORATORY_MAX_SIZE_SNAPSHOT_BYTES=8409445
+EXPLORATORY_MAX_SIZE_UPDATE_MS=30
+--- PASS: TestEncryptedSnapshotUpdateAtMaximumContinuitySize (0.05s)
+PASS
+ok  	github.com/DarthCeltic/brain-housing-group/experiments/protected-storage-container-spike	0.921s

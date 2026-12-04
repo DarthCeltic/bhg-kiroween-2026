@@ -1,0 +1,31 @@
+{
+  "name": "brain-housing-group",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/commitments",
+    "apps/continuity"
+  ],
+  "scripts": {
+    "dev:commitments": "npm run dev --workspace @bhg/commitments",
+    "dev:continuity": "npm run dev --workspace @bhg/continuity",
+    "dev:embedded": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-local.ps1",
+    "qa:embedded": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-local-qa.ps1",
+    "qa:verify": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local-qa.ps1",
+    "build:commitments": "npm run build --workspace @bhg/commitments",
+    "build:continuity": "npm run build --workspace @bhg/continuity",
+    "build": "npm run build:commitments && npm run build:continuity",
+    "build:all": "npm run build && go build -buildvcs=false ./...",
+    "check:text": "python scripts/check_text_integrity.py",
+    "check:p0-review": "python scripts/verify_p0_owner_review_v26.py",
+    "test:text": "python -m unittest discover -s scripts -p test_*.py"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}

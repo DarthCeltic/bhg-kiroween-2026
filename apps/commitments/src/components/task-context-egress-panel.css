@@ -1,0 +1,175 @@
+.task-context-egress {
+  display: grid;
+  gap: 1rem;
+  color: var(--text-primary, #f3f4f6);
+}
+
+.task-context-egress header h2,
+.task-context-egress h3,
+.task-context-egress p {
+  margin: 0;
+}
+
+.task-context-egress header {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.task-context-egress__eyebrow {
+  color: var(--text-muted, #aab0bb);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.task-context-egress__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.task-context-egress__summary div,
+.task-context-egress__review {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border-subtle, #39414c);
+  border-radius: 0.7rem;
+  background: var(--surface-raised, #171c22);
+}
+
+.task-context-egress__summary dt {
+  color: var(--text-muted, #aab0bb);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.task-context-egress__summary dd {
+  margin: 0.3rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.task-context-egress button {
+  justify-self: start;
+  border: 1px solid var(--accent-border, #8c7cff);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--accent-surface, #292448);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.task-context-egress button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.task-context-egress__review {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.task-context-egress code,
+.task-context-egress pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--bhg-font-mono);
+}
+
+.task-context-egress details {
+  border-top: 1px solid var(--border-subtle, #39414c);
+  padding-top: 0.65rem;
+}
+
+.task-context-egress summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.task-context-egress pre {
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--surface-inset, #0d1116);
+}
+
+.task-context-egress__consent {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid var(--accent-border, #8c7cff);
+  border-radius: 0.6rem;
+}
+
+.task-context-egress__lifecycle {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  border-inline-start: 3px solid var(--warning-border, #d6a94d);
+  border-radius: 0.45rem;
+  background: var(--warning-surface, #282216);
+}
+
+.task-context-egress__run {
+  border-color: var(--warning-border, #d6a94d);
+  background: var(--warning-surface, #282216);
+}
+
+.task-context-egress__result {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--accent-border, #8c7cff);
+  border-radius: 0.7rem;
+  background: var(--surface-raised, #171c22);
+}
+
+.task-context-egress__candidate {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  border-inline-start: 3px solid var(--accent-border, #8c7cff);
+  background: var(--surface-inset, #0d1116);
+}
+
+.task-context-egress__candidate p,
+.task-context-egress__candidate blockquote {
+  margin: 0;
+}
+
+.task-context-egress__candidate blockquote {
+  padding-inline-start: 0.7rem;
+  border-inline-start: 2px solid var(--border-subtle, #39414c);
+  color: var(--text-muted, #aab0bb);
+}
+
+.task-context-egress__consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.task-context-egress__consent input {
+  margin-top: 0.25rem;
+}
+
+.task-context-egress__error {
+  color: var(--danger-text, #ff9a9a);
+}
+
+.task-context-egress__boundary {
+  color: var(--text-muted, #aab0bb);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 600px) {
+  .task-context-egress__summary {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,10 @@
+=== RUN   TestBitemporalConflictRevokesTheBoundApprovalBeforeProviderEntry
+--- PASS: TestBitemporalConflictRevokesTheBoundApprovalBeforeProviderEntry (0.07s)
+=== RUN   TestDispatchRejectsApprovalAfterOverlappingAmendment
+--- PASS: TestDispatchRejectsApprovalAfterOverlappingAmendment (0.06s)
+=== RUN   TestLinkedAmendmentInvalidatesOnlyTheBoundPayPalApproval
+--- PASS: TestLinkedAmendmentInvalidatesOnlyTheBoundPayPalApproval (0.11s)
+=== RUN   TestDispatchAfterLinkedAmendmentMakesNoProviderRequests
+--- PASS: TestDispatchAfterLinkedAmendmentMakesNoProviderRequests (0.07s)
+PASS
+ok  	github.com/DarthCeltic/brain-housing-group/internal/execution	0.466s

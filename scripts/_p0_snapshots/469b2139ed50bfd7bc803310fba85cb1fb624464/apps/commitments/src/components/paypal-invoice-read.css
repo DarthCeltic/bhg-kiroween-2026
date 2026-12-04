@@ -1,0 +1,311 @@
+.bhg-paypal-invoice-read {
+  display: grid;
+  gap: .85rem;
+  padding: 1rem;
+  color: #e6ede8;
+  background: linear-gradient(145deg, #141e1c, #0c1212);
+  border: 1px solid #94b0a233;
+  border-radius: 1rem;
+}
+
+.bhg-paypal-invoice-read__header,
+.bhg-paypal-invoice-read__collection > header,
+.bhg-paypal-invoice-read__paging {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.bhg-paypal-invoice-read__eyebrow,
+.bhg-paypal-invoice-read__scope,
+.bhg-paypal-invoice-read__receipt code,
+.bhg-paypal-invoice-read__rows code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.bhg-paypal-invoice-read__eyebrow {
+  margin: 0 0 .3rem;
+  color: #86b49f;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.bhg-paypal-invoice-read h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.bhg-paypal-invoice-read__header > span {
+  padding: .32rem .6rem;
+  color: #b8e4d0;
+  background: #4f836c1f;
+  border: 1px solid #7fc4a261;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-invoice-read__disclosure,
+.bhg-paypal-invoice-read__limits,
+.bhg-paypal-invoice-read__boundary,
+.bhg-paypal-invoice-read__collection > p,
+.bhg-paypal-invoice-read__detail > p {
+  margin: 0;
+  color: #b3c0b8;
+  font-size: .76rem;
+  line-height: 1.55;
+}
+
+.bhg-paypal-invoice-read__disclosure {
+  padding: .7rem .8rem;
+  background: #6aa1861a;
+  border-left: 2px solid #82c5a3;
+  border-radius: .45rem;
+}
+
+.bhg-paypal-invoice-read__scope {
+  display: grid;
+  gap: .45rem;
+  padding: .7rem .8rem;
+  background: #050c0a4d;
+  border: 1px solid #94b0a221;
+  border-radius: .75rem;
+  font-size: .68rem;
+}
+
+.bhg-paypal-invoice-read__scope span {
+  display: grid;
+  gap: .18rem;
+  color: #91a89b;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-invoice-read__scope code,
+.bhg-paypal-invoice-read__receipt code {
+  color: #b9e4cf;
+  font-size: .68rem;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-invoice-read__actions,
+.bhg-paypal-invoice-read__search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.bhg-paypal-invoice-read__search {
+  padding: .75rem;
+  background: #050c0a4d;
+  border: 1px solid #94b0a221;
+  border-radius: .75rem;
+}
+
+.bhg-paypal-invoice-read__search h3 {
+  flex-basis: 100%;
+  margin: 0;
+  color: #cde9d9;
+  font-size: .82rem;
+}
+
+.bhg-paypal-invoice-read__search > label:not(:has(input[type="checkbox"])) {
+  display: grid;
+  gap: .25rem;
+  color: #aebeb4;
+  font-size: .7rem;
+}
+
+.bhg-paypal-invoice-read label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: .48rem;
+  color: #d2ded6;
+  font-size: .74rem;
+  line-height: 1.5;
+}
+
+.bhg-paypal-invoice-read input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: .1rem 0 0;
+  accent-color: #7fc4a2;
+}
+
+.bhg-paypal-invoice-read select {
+  min-height: 2rem;
+  padding: .32rem .45rem;
+  color: #e6ede8;
+  background: #101817;
+  border: 1px solid #94b0a255;
+  border-radius: .45rem;
+}
+
+.bhg-paypal-invoice-read button {
+  min-height: 2.15rem;
+  padding: .4rem .68rem;
+  color: #14231d;
+  background: #9ad7b9;
+  border: 1px solid #8acbad;
+  border-radius: .65rem;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-paypal-invoice-read button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.bhg-paypal-invoice-read button:focus-visible,
+.bhg-paypal-invoice-read input:focus-visible,
+.bhg-paypal-invoice-read select:focus-visible,
+.bhg-paypal-invoice-read summary:focus-visible {
+  outline: 2px solid #d3f4e0;
+  outline-offset: 3px;
+}
+
+.bhg-paypal-invoice-read__paging span {
+  color: #aebeb4;
+  font-size: .7rem;
+}
+
+.bhg-paypal-invoice-read__collection,
+.bhg-paypal-invoice-read__detail {
+  display: grid;
+  gap: .65rem;
+  padding-top: .75rem;
+  border-top: 1px solid #94b0a226;
+}
+
+.bhg-paypal-invoice-read__collection > header {
+  color: #cde9d9;
+  font-size: .8rem;
+}
+
+.bhg-paypal-invoice-read__collection > header span {
+  color: #aebeb4;
+  font-size: .7rem;
+}
+
+.bhg-paypal-invoice-read__rows {
+  display: grid;
+  gap: .45rem;
+}
+
+.bhg-paypal-invoice-read__rows article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem .7rem;
+  background: #050c0a4d;
+  border: 1px solid #9ab9a91f;
+  border-radius: .68rem;
+  font-size: .72rem;
+}
+
+.bhg-paypal-invoice-read__rows article > div {
+  display: grid;
+  gap: .2rem;
+}
+
+.bhg-paypal-invoice-read__rows article > div span,
+.bhg-paypal-invoice-read__rows time {
+  color: #91a89b;
+  font-size: .67rem;
+}
+
+.bhg-paypal-invoice-read__detail h3 {
+  margin: 0;
+  color: #cde9d9;
+  font-size: .86rem;
+}
+
+.bhg-paypal-invoice-read__detail dl,
+.bhg-paypal-invoice-read__receipt dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+}
+
+.bhg-paypal-invoice-read__detail dl > div,
+.bhg-paypal-invoice-read__receipt dl > div {
+  display: grid;
+  gap: .18rem;
+}
+
+.bhg-paypal-invoice-read__detail dt,
+.bhg-paypal-invoice-read__receipt dt {
+  color: #91a89b;
+  font-size: .65rem;
+}
+
+.bhg-paypal-invoice-read__detail dd,
+.bhg-paypal-invoice-read__receipt dd {
+  margin: 0;
+  color: #dce8df;
+  font-size: .71rem;
+}
+
+.bhg-paypal-invoice-read__detail ul {
+  display: grid;
+  gap: .28rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #dce8df;
+  font-size: .7rem;
+}
+
+.bhg-paypal-invoice-read__receipt {
+  padding-top: .6rem;
+  border-top: 1px solid #94b0a21f;
+}
+
+.bhg-paypal-invoice-read__receipt summary {
+  color: #b8d5c4;
+  font-size: .74rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bhg-paypal-invoice-read__receipt dl {
+  margin-top: .55rem;
+}
+
+.bhg-paypal-invoice-read__receipt p {
+  margin: .55rem 0 0;
+  color: #91a89b;
+  font-size: .67rem;
+}
+
+.bhg-paypal-invoice-read__error {
+  margin: 0;
+  color: #ffb9aa;
+  font-size: .76rem;
+}
+
+.bhg-paypal-invoice-read__boundary {
+  padding-top: .5rem;
+  border-top: 1px solid #94b0a21f;
+}
+
+@media (max-width: 620px) {
+  .bhg-paypal-invoice-read__rows article {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .bhg-paypal-invoice-read__rows article > strong {
+    grid-column: 1;
+  }
+
+  .bhg-paypal-invoice-read__rows article > button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

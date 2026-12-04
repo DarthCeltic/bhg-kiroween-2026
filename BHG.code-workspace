@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "editor.formatOnSave": true,
+    "go.formatTool": "gofmt"
+  },
+  "extensions": {
+    "recommendations": [
+      "golang.go"
+    ]
+  }
+}

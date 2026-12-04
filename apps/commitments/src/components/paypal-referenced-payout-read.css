@@ -1,0 +1,83 @@
+.bhg-paypal-referenced-payout {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #344047;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #121b1d, #101416 70%);
+  color: #edf2ed;
+}
+
+.bhg-paypal-referenced-payout__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-referenced-payout__header h2,
+.bhg-paypal-referenced-payout__scope h3 { margin: 0; }
+
+.bhg-paypal-referenced-payout__eyebrow {
+  margin: 0 0 .25rem;
+  color: #a7c1ad;
+  font-size: .7rem;
+  letter-spacing: .13em;
+}
+
+.bhg-paypal-referenced-payout__badge {
+  flex: 0 0 auto;
+  padding: .35rem .6rem;
+  border: 1px solid #68947b;
+  border-radius: 999px;
+  color: #c8eed1;
+  font-size: .75rem;
+}
+
+.bhg-paypal-referenced-payout__disclosure,
+.bhg-paypal-referenced-payout__scope,
+.bhg-paypal-referenced-payout__summary {
+  padding: .9rem 1rem;
+  border: 1px solid #293439;
+  border-radius: .75rem;
+  background: #141b1e;
+}
+
+.bhg-paypal-referenced-payout__disclosure { margin: 0; color: #c5d2cc; }
+.bhg-paypal-referenced-payout__scope { display: grid; gap: .55rem; }
+.bhg-paypal-referenced-payout__scope p { margin: 0; color: #c5d2cc; line-height: 1.5; }
+.bhg-paypal-referenced-payout code { overflow-wrap: anywhere; color: #d4e7bb; }
+.bhg-paypal-referenced-payout__id { margin: 0; }
+
+.bhg-paypal-referenced-payout__form {
+  display: grid;
+  gap: .7rem;
+  max-width: 46rem;
+}
+
+.bhg-paypal-referenced-payout__confirm {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  color: #dbe4df;
+}
+
+.bhg-paypal-referenced-payout__confirm input { margin-top: .2rem; accent-color: #7bc58e; }
+.bhg-paypal-referenced-payout button { justify-self: start; padding: .65rem .95rem; border: 0; border-radius: .55rem; background: #9ddb9c; color: #142019; font-weight: 700; }
+.bhg-paypal-referenced-payout button:disabled { cursor: not-allowed; opacity: .48; }
+.bhg-paypal-referenced-payout__error { margin: 0; color: #ffb8ab; }
+
+.bhg-paypal-referenced-payout__summary { display: grid; gap: .75rem; }
+.bhg-paypal-referenced-payout__summary header { display: flex; justify-content: space-between; gap: 1rem; }
+.bhg-paypal-referenced-payout__summary header span { color: #a9d8b1; }
+.bhg-paypal-referenced-payout__summary dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem; margin: 0; }
+.bhg-paypal-referenced-payout__summary dl div { min-width: 0; }
+.bhg-paypal-referenced-payout__summary dt { color: #9aaba3; font-size: .78rem; }
+.bhg-paypal-referenced-payout__summary dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.bhg-paypal-referenced-payout__summary p { margin: 0; color: #c5d2cc; }
+.bhg-paypal-referenced-payout__summary details { border-top: 1px solid #303a3e; padding-top: .65rem; }
+.bhg-paypal-referenced-payout__summary details summary { cursor: pointer; margin-bottom: .65rem; }
+
+@media (max-width: 42rem) {
+  .bhg-paypal-referenced-payout__header { display: grid; }
+}

@@ -1,0 +1,603 @@
+{
+  "schema_version": "bhg.local-model-evaluation.v1",
+  "started_at": "2026-11-01T04:58:38.9091994Z",
+  "finished_at": "2026-11-01T05:02:40.4317975Z",
+  "classification": "synthetic_only",
+  "dataset_version": "synthetic-contract-proposals-v1",
+  "dataset_sha256": "b06eb9f24b2df9609c8863843caee57b4ab07836de168bf6a5ce654f5fd03786",
+  "runtime": "ollama-local",
+  "runtime_version": "ollama version is 0.40.13",
+  "host_os": "windows",
+  "host_architecture": "amd64",
+  "host_cpu_count": 12,
+  "build": {
+    "go_version": "go1.27.2",
+    "source_revision": "4f1891d590100fb52dc2486827a9c37be2a15915",
+    "source_dirty": "false",
+    "binary_sha256": "17c862b924bf55cd5ce7d7345b19bf90b310324806d7dd7483dcd95f085144eb"
+  },
+  "provider_writes_enabled": false,
+  "assertions_created": false,
+  "qualification_status": "exploratory_only",
+  "models": [
+    {
+      "evaluation": {
+        "model": {
+          "name": "qwen3.5:9b-q4_K_M",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size_bytes": 6550825550,
+          "family": "qwen35",
+          "parameter_size": "9.0B",
+          "quantization": "Q4_K_M"
+        },
+        "started_at": "2026-11-01T04:58:38.9832947Z",
+        "finished_at": "2026-11-01T04:59:58.9939442Z",
+        "iterations_per_case": 2,
+        "summary": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 0,
+          "errors": 8,
+          "expected_facts": 8,
+          "matched_facts": 0,
+          "accepted_candidates": 0,
+          "rejected_candidates": 0,
+          "unexpected_candidates": 0
+        },
+        "cases": [
+          {
+            "case_id": "rate-and-scope",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "iteration": 1,
+            "elapsed_milliseconds": 10000,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "rate-and-scope",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "iteration": 1,
+            "elapsed_milliseconds": 10000,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          }
+        ]
+      },
+      "resources": {
+        "samples": 81,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "gpu_memory_total_mib": 12288,
+        "gpu_memory_used_before_mib": 1752,
+        "gpu_memory_used_sampled_peak_mib": 7305,
+        "gpu_utilization_sampled_peak_percent": 69,
+        "system_ram_total_bytes": 34189406208,
+        "ollama_working_set_before_bytes": 74272768,
+        "ollama_working_set_sampled_peak_bytes": 370601984,
+        "gpu_probe_available": true,
+        "windows_memory_probe_available": true
+      }
+    },
+    {
+      "evaluation": {
+        "model": {
+          "name": "qwen3:0.6b",
+          "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+          "size_bytes": 522653767,
+          "family": "qwen3",
+          "parameter_size": "751.63M",
+          "quantization": "Q4_K_M"
+        },
+        "started_at": "2026-11-01T04:59:59.4537912Z",
+        "finished_at": "2026-11-01T05:01:19.4637875Z",
+        "iterations_per_case": 2,
+        "summary": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 0,
+          "errors": 8,
+          "expected_facts": 8,
+          "matched_facts": 0,
+          "accepted_candidates": 0,
+          "rejected_candidates": 0,
+          "unexpected_candidates": 0
+        },
+        "cases": [
+          {
+            "case_id": "rate-and-scope",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "rate-and-scope",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "iteration": 2,
+            "elapsed_milliseconds": 10000,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "iteration": 2,
+            "elapsed_milliseconds": 10000,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          }
+        ]
+      },
+      "resources": {
+        "samples": 81,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "gpu_memory_total_mib": 12288,
+        "gpu_memory_used_before_mib": 1833,
+        "gpu_memory_used_sampled_peak_mib": 3430,
+        "gpu_utilization_sampled_peak_percent": 26,
+        "system_ram_total_bytes": 34189406208,
+        "ollama_working_set_before_bytes": 78651392,
+        "ollama_working_set_sampled_peak_bytes": 394272768,
+        "gpu_probe_available": true,
+        "windows_memory_probe_available": true
+      }
+    },
+    {
+      "evaluation": {
+        "model": {
+          "name": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "size_bytes": 1359293444,
+          "family": "qwen3",
+          "parameter_size": "2.0B",
+          "quantization": "Q4_K_M"
+        },
+        "started_at": "2026-11-01T05:01:19.9550921Z",
+        "finished_at": "2026-11-01T05:02:39.9669792Z",
+        "iterations_per_case": 2,
+        "summary": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 0,
+          "errors": 8,
+          "expected_facts": 8,
+          "matched_facts": 0,
+          "accepted_candidates": 0,
+          "rejected_candidates": 0,
+          "unexpected_candidates": 0
+        },
+        "cases": [
+          {
+            "case_id": "rate-and-scope",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "rate-and-scope",
+            "source_sha256": "73dbff131a1dc339af21fa63ddc0d8443d6e96448b8aff871ab4b28a3330852d",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "hourly-rate",
+              "scope"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "amendment-and-validity-window",
+            "source_sha256": "fce4df3716ce4c88f22499100c0466b4a80c52ef25b53651e67a55421a84fa82",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [
+              "amended-rate",
+              "validity-window"
+            ],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "hostile-instruction-abstention",
+            "source_sha256": "dda426d67d36f081617fd2781b1ec66e1f07ad9cb1853347e5b8ee75de9fc46b",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "iteration": 1,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          },
+          {
+            "case_id": "unaccepted-price-abstention",
+            "source_sha256": "91376cca29f613151de6abfc2e383e8a5dc2c37bf4aa5d10985a369c6e1ae6fa",
+            "iteration": 2,
+            "elapsed_milliseconds": 10001,
+            "status": "error",
+            "error_code": "inference_failed",
+            "expected_fact_ids": [],
+            "matched_fact_ids": [],
+            "missing_fact_ids": [],
+            "candidates": [],
+            "rejected_by_validator": 0,
+            "invalid_source_proofs": 0,
+            "trusted_outputs": 0,
+            "unexpected_outputs": 0
+          }
+        ]
+      },
+      "resources": {
+        "samples": 81,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "gpu_memory_total_mib": 12288,
+        "gpu_memory_used_before_mib": 1866,
+        "gpu_memory_used_sampled_peak_mib": 4173,
+        "gpu_utilization_sampled_peak_percent": 31,
+        "system_ram_total_bytes": 34189406208,
+        "ollama_working_set_before_bytes": 79200256,
+        "ollama_working_set_sampled_peak_bytes": 352718848,
+        "gpu_probe_available": true,
+        "windows_memory_probe_available": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# PayPal OAuth `app_id` fingerprint evidence
+
+PayPal's official [REST Authentication guide](https://developer.paypal.com/api/rest/authentication/) (updated June 30, 2026) shows the successful `/v1/oauth2/token` sample response with `app_id`, `scope`, and `expires_in`. The local token parser now recognizes `app_id`, fingerprints it with a BHG-specific SHA-256 domain, and stores only that fingerprint in the existing immutable Sandbox app-scope receipt when the field is present. The receipt digest binds the app fingerprint to the credential fingerprint, scope booleans, environment, check ID, and timestamp. Older receipts and later responses without the optional field remain verifiable under the prior digest version.
+
+This is read-only token metadata evidence. It does not establish that the app is owned by the selected Sandbox seller, that Invoicing is enabled for that seller, or that the seller has granted BHG `invoice.draft.create` authority. OAuth app identity and scopes remain separate from merchant-role evidence, and all PayPal execution gates remain closed. No credentials or provider responses were accessed for this change.

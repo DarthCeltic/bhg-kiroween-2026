@@ -1,0 +1,759 @@
+.gmail-source-review {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.2));
+  border-radius: 0.9rem;
+  padding: 1rem;
+  color: var(--wb-text, #eef0e9);
+  background: var(--wb-panel, rgba(8, 13, 13, 0.58));
+}
+
+.gmail-source-review__header,
+.gmail-source-review__section-head,
+.gmail-source-review__thread,
+.gmail-source-review__sources li,
+.gmail-source-review__actions,
+.gmail-source-review__flow > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.gmail-source-review__header,
+.gmail-source-review__section-head {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.gmail-source-review__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--wb-copper-bright, #ddb088);
+  font: 700 0.62rem/1.3 "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+}
+
+.gmail-source-review h2,
+.gmail-source-review h3,
+.gmail-source-review h4,
+.gmail-source-review p {
+  margin-top: 0;
+}
+
+.gmail-source-review h2 {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+.gmail-source-review h3 {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.gmail-source-review h4 {
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+}
+
+.gmail-source-review__status,
+.gmail-source-review__section-head > span {
+  flex: 0 0 auto;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.24));
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+  color: var(--wb-muted, #b5bdb4);
+  font: 0.61rem/1.25 "DM Mono", ui-monospace, monospace;
+}
+
+.gmail-source-review__status.is-connected {
+  border-color: rgba(137, 185, 150, 0.4);
+  color: #a8d8b5;
+}
+
+.gmail-source-review__status.is-owner_required,
+.gmail-source-review__status.is-unavailable,
+.gmail-source-review__status.is-package_unqualified,
+.gmail-source-review__status.is-consent_required,
+.gmail-source-review__status.is-review_required {
+  border-color: rgba(219, 161, 141, 0.38);
+  color: #efb8a5;
+}
+
+.gmail-source-review__boundary,
+.gmail-source-review__owner,
+.gmail-source-review__gate,
+.gmail-source-review__error,
+.gmail-source-review__notice,
+.gmail-source-review__flow,
+.gmail-source-review__account,
+.gmail-source-review__selection,
+.gmail-source-review__detail,
+.gmail-source-review__model,
+.gmail-source-review__sources,
+.gmail-source-review__disconnect {
+  min-width: 0;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.17));
+  border-radius: 0.62rem;
+  padding: 0.7rem;
+  background: rgba(4, 8, 8, 0.22);
+}
+
+.gmail-source-review__boundary {
+  display: grid;
+  gap: 0.27rem;
+  border-left: 3px solid var(--wb-copper-bright, #ddb088);
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__owner {
+  display: grid;
+  gap: 0.6rem;
+  border-color: rgba(221, 176, 136, 0.28);
+}
+
+.gmail-source-review__owner > p,
+.gmail-source-review__owner-review > p {
+  margin: 0;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__owner-review {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.gmail-source-review__owner-review dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.gmail-source-review__owner-review dl > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.35fr) minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.gmail-source-review__owner-review dt {
+  color: var(--wb-dim, #959e96);
+  font-size: 0.65rem;
+}
+
+.gmail-source-review__owner-review dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.gmail-source-review__owner-review details {
+  min-width: 0;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.4rem;
+}
+
+.gmail-source-review__owner-review summary {
+  color: var(--wb-text, #eef0e9);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gmail-source-review__owner-review pre {
+  overflow: auto;
+  max-height: 16rem;
+  margin: 0.45rem 0 0;
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--wb-text, #eef0e9);
+  background: rgba(0, 0, 0, 0.2);
+  font: 0.65rem/1.5 ui-monospace, "Cascadia Code", monospace;
+}
+
+.gmail-source-review__owner-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.gmail-source-review__boundary strong {
+  color: var(--wb-text, #eef0e9);
+}
+
+.gmail-source-review__gate,
+.gmail-source-review__error {
+  border-color: rgba(219, 161, 141, 0.3);
+  color: #efb8a5;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__notice,
+.gmail-source-review__receipt {
+  color: #cdd9c2;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.7rem;
+}
+
+.gmail-source-review__account strong {
+  color: var(--wb-text, #eef0e9);
+}
+
+.gmail-source-review code,
+.gmail-source-review__provenance {
+  overflow-wrap: anywhere;
+  color: var(--wb-copper-bright, #ddb088);
+  font: 0.65rem/1.5 "DM Mono", ui-monospace, monospace;
+}
+
+.gmail-source-review__connect,
+.gmail-source-review__flow {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.gmail-source-review__connect p,
+.gmail-source-review__flow p,
+.gmail-source-review__sources > p,
+.gmail-source-review__disconnect > p,
+.gmail-source-review__thread p,
+.gmail-source-review__message p {
+  margin: 0;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__flow small {
+  color: var(--wb-dim, #959e96);
+  font-size: 0.65rem;
+}
+
+.gmail-source-review__selection,
+.gmail-source-review__detail,
+.gmail-source-review__model,
+.gmail-source-review__sources,
+.gmail-source-review__disconnect {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.gmail-source-review__selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.gmail-source-review__selection-grid label {
+  display: grid;
+  gap: 0.28rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.68rem;
+}
+
+.gmail-source-review__selection-grid input,
+.gmail-source-review__selection-grid select {
+  min-width: 0;
+  min-height: 2.2rem;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.24));
+  border-radius: 0.46rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--wb-text, #eef0e9);
+  background: var(--wb-panel-raised, #111a19);
+  font: inherit;
+}
+
+.gmail-source-review input:focus-visible,
+.gmail-source-review textarea:focus-visible,
+.gmail-source-review select:focus-visible,
+.gmail-source-review button:focus-visible {
+  outline: 2px solid var(--wb-copper-bright, #ddb088);
+  outline-offset: 2px;
+}
+
+.gmail-source-review__selection-summary,
+.gmail-source-review__provenance,
+.gmail-source-review__untrusted,
+.gmail-source-review__footer {
+  margin: 0;
+  color: var(--wb-dim, #959e96);
+  font-size: 0.67rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.gmail-source-review button {
+  min-height: 2.1rem;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.26));
+  border-radius: 0.48rem;
+  padding: 0.42rem 0.65rem;
+  color: var(--wb-text, #eef0e9);
+  background: rgba(14, 20, 19, 0.8);
+  font: inherit;
+  font-size: 0.69rem;
+  cursor: pointer;
+}
+
+.gmail-source-review button:hover:not(:disabled) {
+  border-color: var(--wb-copper-bright, #ddb088);
+}
+
+.gmail-source-review button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.gmail-source-review button.gmail-source-review__primary {
+  border-color: rgba(221, 176, 136, 0.55);
+  color: #131817;
+  background: var(--wb-copper-bright, #ddb088);
+  font-weight: 700;
+}
+
+.gmail-source-review__threads,
+.gmail-source-review__messages {
+  display: grid;
+  gap: 0.48rem;
+}
+
+.gmail-source-review__threads > h4 {
+  margin: 0;
+  color: var(--wb-text, #eef0e9);
+}
+
+.gmail-source-review__thread {
+  align-items: flex-start;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.55rem;
+}
+
+.gmail-source-review__thread > div {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.gmail-source-review__thread strong {
+  overflow-wrap: anywhere;
+  color: var(--wb-text, #eef0e9);
+  font-size: 0.73rem;
+}
+
+.gmail-source-review__thread span {
+  color: var(--wb-dim, #959e96);
+  font-size: 0.65rem;
+}
+
+.gmail-source-review__detail {
+  border-color: rgba(221, 176, 136, 0.28);
+}
+
+.gmail-source-review__model {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  border: 1px solid rgba(221, 176, 136, 0.24);
+  border-radius: 0.55rem;
+  padding: 0.65rem;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.gmail-source-review__qualification {
+  border: 1px solid rgba(219, 161, 141, 0.42);
+  border-radius: 999px;
+  padding: 0.22rem 0.45rem;
+  color: #efb8a5;
+  font: 700 0.59rem/1.25 "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.07em;
+}
+
+.gmail-source-review__model > p,
+.gmail-source-review__model-review > p,
+.gmail-source-review__model-results > p {
+  margin: 0;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__model-boundary {
+  border-left: 2px solid rgba(221, 176, 136, 0.48);
+  padding-left: 0.5rem;
+}
+
+.gmail-source-review__model-source {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.45rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.65rem;
+}
+
+.gmail-source-review__model-source strong,
+.gmail-source-review__model-source code,
+.gmail-source-review__model-review code {
+  overflow-wrap: anywhere;
+}
+
+.gmail-source-review__model-select {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.68rem;
+}
+
+.gmail-source-review__model-select select {
+  min-width: 0;
+  min-height: 2.2rem;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.24));
+  border-radius: 0.46rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--wb-text, #eef0e9);
+  background: var(--wb-panel-raised, #111a19);
+  font: inherit;
+}
+
+.gmail-source-review__model-review,
+.gmail-source-review__model-results {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.55rem;
+}
+
+.gmail-source-review__model-review details,
+.gmail-source-review__model-results details {
+  min-width: 0;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.18));
+  border-radius: 0.42rem;
+  padding: 0.45rem;
+}
+
+.gmail-source-review__model-review summary,
+.gmail-source-review__model-results summary {
+  color: var(--wb-text, #eef0e9);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gmail-source-review__model-review pre,
+.gmail-source-review__model-results pre {
+  overflow: auto;
+  max-height: 20rem;
+  margin: 0.4rem 0 0;
+  padding: 0.5rem;
+  border-radius: 0.35rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--wb-text, #eef0e9);
+  background: rgba(0, 0, 0, 0.24);
+  font: 0.66rem/1.5 ui-monospace, "Cascadia Code", monospace;
+}
+
+.gmail-source-review__model-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gmail-source-review__proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+}
+
+.gmail-source-review__model-results article {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.5rem;
+}
+
+.gmail-source-review__model-results article > span {
+  color: var(--wb-copper-bright, #ddb088);
+  font: 0.61rem/1.4 "DM Mono", ui-monospace, monospace;
+}
+
+.gmail-source-review__model-results article > strong {
+  overflow-wrap: anywhere;
+  color: var(--wb-text, #eef0e9);
+  font-size: 0.72rem;
+}
+
+.gmail-source-review__model-results blockquote {
+  margin: 0;
+  border-left: 2px solid rgba(221, 176, 136, 0.42);
+  padding-left: 0.45rem;
+  color: var(--wb-muted, #b5bdb4);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.67rem;
+}
+
+.gmail-source-review__model-results small {
+  color: var(--wb-dim, #959e96);
+  font: 0.59rem/1.4 "DM Mono", ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.gmail-source-review__detail .gmail-source-review__provenance {
+  color: var(--wb-copper-bright, #ddb088);
+}
+
+.gmail-source-review__untrusted {
+  border-left: 2px solid rgba(221, 176, 136, 0.48);
+  padding-left: 0.55rem;
+}
+
+.gmail-source-review__message {
+  min-width: 0;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.55rem;
+}
+
+.gmail-source-review__message pre,
+.gmail-source-review__passport > textarea {
+  overflow: auto;
+  max-height: 30rem;
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.2));
+  border-radius: 0.42rem;
+  padding: 0.55rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--wb-text, #eef0e9);
+  background: rgba(0, 0, 0, 0.2);
+  font: 0.72rem/1.58 ui-monospace, "Cascadia Code", monospace;
+}
+
+.gmail-source-review__passport {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.6rem;
+}
+
+.gmail-source-review__passport h5 {
+  margin: 0;
+  color: var(--wb-text, #eef0e9);
+  font-size: 0.74rem;
+}
+
+.gmail-source-review__passport > p,
+.gmail-source-review__passport form > p,
+.gmail-source-review__passport-receipt > p {
+  margin: 0;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gmail-source-review__passport form {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.gmail-source-review__passport label {
+  display: grid;
+  gap: 0.22rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.66rem;
+}
+
+.gmail-source-review__passport input,
+.gmail-source-review__passport form textarea {
+  min-width: 0;
+  border: 1px solid var(--wb-line, rgba(184, 196, 183, 0.24));
+  border-radius: 0.42rem;
+  padding: 0.42rem 0.5rem;
+  color: var(--wb-text, #eef0e9);
+  background: var(--wb-panel-raised, #111a19);
+  font: inherit;
+}
+
+.gmail-source-review__passport form textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+.gmail-source-review__passport blockquote {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  border-left: 2px solid var(--wb-copper-bright, #ddb088);
+  padding: 0.35rem 0 0.35rem 0.55rem;
+  color: var(--wb-text, #eef0e9);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.gmail-source-review__passport blockquote span {
+  color: var(--wb-copper-bright, #ddb088);
+  font: 700 0.57rem/1.3 "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+.gmail-source-review__passport-receipt {
+  display: grid;
+  gap: 0.4rem;
+  border: 1px solid rgba(137, 185, 150, 0.3);
+  border-radius: 0.48rem;
+  padding: 0.55rem;
+  background: rgba(31, 65, 45, 0.12);
+}
+
+.gmail-source-review__passport-receipt strong {
+  color: #a8d8b5;
+  font-size: 0.7rem;
+}
+
+.gmail-source-review__passport-receipt dl {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+}
+
+.gmail-source-review__passport-receipt dl > div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.32fr) minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.gmail-source-review__passport-receipt dt {
+  color: var(--wb-dim, #959e96);
+  font-size: 0.62rem;
+}
+
+.gmail-source-review__passport-receipt dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.63rem;
+}
+
+.gmail-source-review__sources ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gmail-source-review__sources li {
+  align-items: flex-start;
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.45rem;
+}
+
+.gmail-source-review__sources li > span {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.gmail-source-review__sources li strong {
+  color: var(--wb-text, #eef0e9);
+  font-size: 0.68rem;
+}
+
+.gmail-source-review__sources li small {
+  color: var(--wb-dim, #959e96);
+  font: 0.61rem/1.4 "DM Mono", ui-monospace, monospace;
+}
+
+.gmail-source-review__empty {
+  border: 1px dashed var(--wb-line, rgba(184, 196, 183, 0.24));
+  border-radius: 0.48rem;
+  padding: 0.6rem;
+  color: var(--wb-dim, #959e96);
+  font-size: 0.7rem;
+}
+
+.gmail-source-review__disconnect {
+  border-color: rgba(219, 161, 141, 0.22);
+}
+
+.gmail-source-review__disconnect h3 {
+  color: #efb8a5;
+}
+
+.gmail-source-review__disconnect label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: var(--wb-muted, #b5bdb4);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.gmail-source-review__disconnect button {
+  justify-self: start;
+  border-color: rgba(219, 161, 141, 0.42);
+  color: #efb8a5;
+}
+
+.gmail-source-review__footer {
+  border-top: 1px solid var(--wb-line, rgba(184, 196, 183, 0.16));
+  padding-top: 0.6rem;
+}
+
+@media (max-width: 620px) {
+  .gmail-source-review {
+    padding: 0.72rem;
+  }
+
+  .gmail-source-review__selection-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gmail-source-review__owner-review dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .gmail-source-review__thread,
+  .gmail-source-review__sources li {
+    display: grid;
+    align-items: start;
+  }
+
+  .gmail-source-review__thread button,
+  .gmail-source-review__sources li button {
+    justify-self: start;
+  }
+}

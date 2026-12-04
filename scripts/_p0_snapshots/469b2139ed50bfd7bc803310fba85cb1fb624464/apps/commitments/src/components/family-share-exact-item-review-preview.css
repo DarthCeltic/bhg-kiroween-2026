@@ -1,0 +1,161 @@
+.family-share-review__consumer {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.family-share-review {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid rgba(127, 168, 153, 0.35);
+  border-radius: 0.9rem;
+  background: linear-gradient(150deg, rgba(22, 32, 35, 0.96), rgba(12, 19, 23, 0.98));
+  color: #e4ece8;
+}
+
+.family-share-review__header h3 {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.family-share-review__header p,
+.family-share-review__boundary,
+.family-share-review__next {
+  margin: 0;
+  color: #adbfba;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.family-share-review__eyebrow {
+  color: #a2d9c4;
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.family-share-review__state {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(134, 190, 164, 0.28);
+  border-radius: 0.7rem;
+  background: rgba(39, 77, 60, 0.28);
+  color: #c8f0d8;
+  font-weight: 800;
+}
+
+.family-share-review__state.is-blocked {
+  border-color: rgba(237, 141, 128, 0.4);
+  background: rgba(90, 34, 32, 0.3);
+  color: #ffd0c8;
+}
+
+.family-share-review dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.family-share-review dl > div {
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(153, 181, 172, 0.16);
+  border-radius: 0.65rem;
+  background: rgba(2, 9, 12, 0.35);
+}
+
+.family-share-review dt {
+  margin-bottom: 0.2rem;
+  color: #91aaa3;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.family-share-review dd {
+  margin: 0;
+  color: #e2ebe7;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.family-share-review code {
+  font-size: 0.74em;
+  overflow-wrap: anywhere;
+}
+
+.family-share-review__blockers {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #ffc2b8;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.family-share-review__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: #c3d4ce;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.family-share-review button {
+  justify-self: start;
+  padding: 0.62rem 0.9rem;
+  border: 1px solid rgba(152, 212, 184, 0.5);
+  border-radius: 999px;
+  background: #244c3a;
+  color: #edfff4;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.family-share-review button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.family-share-review__refresh {
+  justify-self: start;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(153, 181, 172, 0.28);
+  border-radius: 999px;
+  background: rgba(16, 31, 32, 0.8);
+  color: #cfe2dc;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.family-share-review__receipt {
+  margin: 0;
+  color: #a8e5bd;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.family-share-review__error {
+  margin: 0;
+  color: #ffc2b8;
+}
+
+.family-share-review__boundary {
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(153, 181, 172, 0.18);
+  font-size: 0.74rem;
+}
+
+@media (max-width: 620px) {
+  .family-share-review dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

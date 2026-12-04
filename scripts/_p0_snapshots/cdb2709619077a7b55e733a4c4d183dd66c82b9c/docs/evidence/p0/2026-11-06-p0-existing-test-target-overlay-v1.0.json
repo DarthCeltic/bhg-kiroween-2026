@@ -1,0 +1,324 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.0",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v1.7",
+    "candidate_path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.7.json",
+    "candidate_sha256": "79630fb1685fe88c0b4bef0a8813d7485b31de12b942f5d6e6f4ef5fb2b03cb5",
+    "packet_path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.7.md",
+    "packet_sha256": "e179116852eb8c54804f162c176c2975c78aedc974f4f3a22aaeb2477211214b"
+  },
+  "source_snapshot": {
+    "commit": "1bb4eaaf2d12b041e57467ddb201145ff6a0c145",
+    "description": "Static `git show` inspection only; no mapped Go test was run."
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 4,
+    "existing_test_targets": 11,
+    "classes": {
+      "G": 1,
+      "P": 3
+    },
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "rows": [
+    {
+      "case_id": "P0-CONFLICT-004",
+      "requirement": "Owner resolution is version-bound",
+      "classification": "G",
+      "approved_anchor_ids": [],
+      "oracle_binding": {
+        "oracle_id": "TD-CONFLICT-004",
+        "oracle_sha256": "c6bafba33aac9f2242a4813f733214cb23ea47cef9c2faec5e40623677c6047f",
+        "matrix_path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+        "matrix_sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+      },
+      "inherited_proposed_target": {
+        "package": "./internal/evidence",
+        "symbol": "TestP0Conflict004",
+        "focus": "Selected/withdrawn events bind exact claim versions and history while remaining non-authoritative"
+      },
+      "existing_behavior_targets": [
+        {
+          "package": "./internal/evidence",
+          "source_file": "internal/evidence/resolution_test.go",
+          "symbol": "TestAssertionResolutionIsExactAppendOnlyAndDateScoped",
+          "role": "primary",
+          "supports": "Exact version/date binding and append-only resolution history.",
+          "limit": "Synthetic evidence only; does not prove Windows authenticator or protected durable-storage acceptance.",
+          "source_sha256": "feff58463e31ec885c271756348c47136bec55a35abf7fc054ca5c7634aa930f",
+          "symbol_line": 10,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/evidence -run '^TestAssertionResolutionIsExactAppendOnlyAndDateScoped$' -count=1",
+          "target_id": "P0-CONFLICT-004:primary:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/experience/api",
+          "source_file": "internal/experience/api/assertion_resolution_test.go",
+          "symbol": "TestAssertionResolutionRouteRequiresConfirmationAndExactCurrentClaims",
+          "role": "companion-1",
+          "supports": "The route requires confirmation against the exact current claim set.",
+          "limit": "Component/API behavior only; not installed owner-authenticator evidence.",
+          "source_sha256": "64cead50e929def7859d6efd39d264c962f3f2ed49372c716886337939b3e1d2",
+          "symbol_line": 28,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/experience/api -run '^TestAssertionResolutionRouteRequiresConfirmationAndExactCurrentClaims$' -count=1",
+          "target_id": "P0-CONFLICT-004:companion-1:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/experience/api",
+          "source_file": "internal/experience/api/assertion_resolution_test.go",
+          "symbol": "TestAssertionResolutionRequiresExactActionAuthorizer",
+          "role": "companion-2",
+          "supports": "The action authorizer must match the exact resolution action.",
+          "limit": "Synthetic authorization proof only; not physical authenticator qualification.",
+          "source_sha256": "64cead50e929def7859d6efd39d264c962f3f2ed49372c716886337939b3e1d2",
+          "symbol_line": 109,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/experience/api -run '^TestAssertionResolutionRequiresExactActionAuthorizer$' -count=1",
+          "target_id": "P0-CONFLICT-004:companion-2:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        }
+      ],
+      "coverage_limit": "These source references support review of existing synthetic behavior only. They are not the row's independent acceptance result, do not replace its oracle, and have not been executed.",
+      "owner_choice_state": "INHERITED_UNCHANGED"
+    },
+    {
+      "case_id": "P0-TEMPORAL-001",
+      "requirement": "Amendment invalidates queued approval",
+      "classification": "P",
+      "approved_anchor_ids": [
+        "R-005",
+        "R-010"
+      ],
+      "oracle_binding": {
+        "oracle_id": "TD-TEMPORAL-001",
+        "oracle_sha256": "a1e71feb8f85888237d1bdcbc2da06d8b8e1994d69e960d1c0d9229ecfc9fb27",
+        "matrix_path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+        "matrix_sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+      },
+      "inherited_proposed_target": {
+        "package": "./internal/execution",
+        "symbol": "TestP0Temporal001",
+        "focus": "Amendment invalidates an old approval before transport"
+      },
+      "existing_behavior_targets": [
+        {
+          "package": "./internal/execution",
+          "source_file": "internal/execution/draft_review_test.go",
+          "symbol": "TestLinkedAmendmentInvalidatesOnlyTheBoundPayPalApproval",
+          "role": "primary",
+          "supports": "A linked amendment invalidates the exact dependent approval.",
+          "limit": "Synthetic ledger behavior; does not prove installed-provider acceptance.",
+          "source_sha256": "00a9776804ab131dea4dc33cd7fc69faa6b46994f284a523995c2243a8777240",
+          "symbol_line": 340,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/execution -run '^TestLinkedAmendmentInvalidatesOnlyTheBoundPayPalApproval$' -count=1",
+          "target_id": "P0-TEMPORAL-001:primary:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/experience/api",
+          "source_file": "internal/experience/api/amendment_watch_draft_scope_integration_test.go",
+          "symbol": "TestSyntheticAmendmentQueuesWatchEventAndStalesOnlyExactDraftScope",
+          "role": "companion-1",
+          "supports": "The API amendment path queues the event and stales only the exact draft scope.",
+          "limit": "Synthetic API integration; no provider request is issued.",
+          "source_sha256": "6b94ff701cde7f85308c5d714da2d12266c7267f1fc98035befa873a9f6d8054",
+          "symbol_line": 18,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/experience/api -run '^TestSyntheticAmendmentQueuesWatchEventAndStalesOnlyExactDraftScope$' -count=1",
+          "target_id": "P0-TEMPORAL-001:companion-1:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/execution",
+          "source_file": "internal/execution/paypal_amendment_provider_boundary_test.go",
+          "symbol": "TestDispatchAfterLinkedAmendmentMakesNoProviderRequests",
+          "role": "companion-2",
+          "supports": "Stale approval is rejected before provider-adapter entry.",
+          "limit": "Fake/recording boundary only; not live PayPal qualification.",
+          "source_sha256": "943873b98c39e53152d0a62df2d6f3ee33290680f71b7940209c11b4fd30029d",
+          "symbol_line": 12,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/execution -run '^TestDispatchAfterLinkedAmendmentMakesNoProviderRequests$' -count=1",
+          "target_id": "P0-TEMPORAL-001:companion-2:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        }
+      ],
+      "coverage_limit": "These source references support review of existing synthetic behavior only. They are not the row's independent acceptance result, do not replace its oracle, and have not been executed.",
+      "owner_choice_state": "INHERITED_UNCHANGED"
+    },
+    {
+      "case_id": "P0-TEMPORAL-005",
+      "requirement": "Retraction preserves history",
+      "classification": "P",
+      "approved_anchor_ids": [],
+      "oracle_binding": {
+        "oracle_id": "TD-TEMPORAL-005",
+        "oracle_sha256": "115ff2181524be0226f6a623260c43a0a8bfc8110e2ecaffe5d934a3b1a31196",
+        "matrix_path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+        "matrix_sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+      },
+      "inherited_proposed_target": {
+        "package": "./internal/evidence",
+        "symbol": "TestP0Temporal005",
+        "focus": "Retraction removes current authority and retains history"
+      },
+      "existing_behavior_targets": [
+        {
+          "package": "./internal/experience/api",
+          "source_file": "internal/experience/api/f04_retraction_after_approval_currentness_test.go",
+          "symbol": "TestSyntheticAssertionRetractionInvalidatesExactDraftApproval",
+          "role": "primary",
+          "supports": "Retraction invalidates the exact draft approval through the API journey.",
+          "limit": "Requires build tag bhg_synthetic_integration; synthetic SQLite/API acceptance only.",
+          "source_sha256": "47d1a4565c2f9e6ac771dbf47ec47fdd8323089c0e849f3aca9d536d2dcd42bd",
+          "symbol_line": 21,
+          "go_build_constraints": [
+            "bhg_synthetic_integration"
+          ],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test -tags bhg_synthetic_integration ./internal/experience/api -run '^TestSyntheticAssertionRetractionInvalidatesExactDraftApproval$' -count=1",
+          "target_id": "P0-TEMPORAL-005:primary:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/execution",
+          "source_file": "internal/execution/assertion_retraction_test.go",
+          "symbol": "TestSyntheticAssertionRetractionInvalidatesOnlyDependentApprovalAndBlocksReuse",
+          "role": "companion-1",
+          "supports": "Only dependent approval is invalidated and cannot be reused.",
+          "limit": "Synthetic execution-ledger behavior only.",
+          "source_sha256": "da6cb4f80d986781b5da87d98abbd078405dec32ec5d7363e852681007bfa5fa",
+          "symbol_line": 12,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/execution -run '^TestSyntheticAssertionRetractionInvalidatesOnlyDependentApprovalAndBlocksReuse$' -count=1",
+          "target_id": "P0-TEMPORAL-005:companion-1:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/execution",
+          "source_file": "internal/execution/assertion_retraction_test.go",
+          "symbol": "TestSyntheticAssertionRetractionLedgerFailureRollsBackAndKeepsApprovalCurrent",
+          "role": "companion-2",
+          "supports": "A failed ledger invalidation rolls back rather than partially mutating state.",
+          "limit": "Synthetic SQLite failure injection only.",
+          "source_sha256": "da6cb4f80d986781b5da87d98abbd078405dec32ec5d7363e852681007bfa5fa",
+          "symbol_line": 140,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/execution -run '^TestSyntheticAssertionRetractionLedgerFailureRollsBackAndKeepsApprovalCurrent$' -count=1",
+          "target_id": "P0-TEMPORAL-005:companion-2:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        }
+      ],
+      "coverage_limit": "These source references support review of existing synthetic behavior only. They are not the row's independent acceptance result, do not replace its oracle, and have not been executed.",
+      "owner_choice_state": "INHERITED_UNCHANGED"
+    },
+    {
+      "case_id": "P0-RECOVERY-005",
+      "requirement": "Remote success with local save failure pauses",
+      "classification": "P",
+      "approved_anchor_ids": [
+        "DC-03",
+        "R-007"
+      ],
+      "oracle_binding": {
+        "oracle_id": "TD-RECOVERY-005",
+        "oracle_sha256": "c72fb9576606ee5857b7cc0708a28245e2023e195ff11d4ec92a52d721525555",
+        "matrix_path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+        "matrix_sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+      },
+      "inherited_proposed_target": {
+        "package": "./internal/execution",
+        "symbol": "TestP0Recovery005",
+        "focus": "Observation persistence failure is not reported verified"
+      },
+      "existing_behavior_targets": [
+        {
+          "package": "./internal/execution",
+          "source_file": "internal/execution/draft_ledger_test.go",
+          "symbol": "TestDispatchCreateResponseStorageFailureRemainsUnknownAndDoesNotRetry",
+          "role": "primary",
+          "supports": "A create response that cannot be persisted remains UNKNOWN and is not re-posted.",
+          "limit": "Synthetic provider response and SQLite persistence failure only.",
+          "source_sha256": "3540321b576dbddab842ad154356ef06626577fab74bd0e37ddabea7eac070a0",
+          "symbol_line": 816,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/execution -run '^TestDispatchCreateResponseStorageFailureRemainsUnknownAndDoesNotRetry$' -count=1",
+          "target_id": "P0-RECOVERY-005:primary:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        },
+        {
+          "package": "./internal/execution",
+          "source_file": "internal/execution/p0_recovery005_readback_persistence_test.go",
+          "symbol": "TestReadbackObservationStorageFailureRemainsUnknownAndDoesNotRetry",
+          "role": "companion-1",
+          "supports": "A failed readback-observation write remains UNKNOWN and is not retried as create.",
+          "limit": "Synthetic readback/persistence failure only; not a power-loss or installed-service restart test.",
+          "source_sha256": "e03d156e2d837639821f2b631bc6f2a9d3ab898f3051fc0efc2a7753a706bd69",
+          "symbol_line": 9,
+          "go_build_constraints": [],
+          "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+          "proposed_command_not_executed": "go test ./internal/execution -run '^TestReadbackObservationStorageFailureRemainsUnknownAndDoesNotRetry$' -count=1",
+          "target_id": "P0-RECOVERY-005:companion-1:existing-behavior-reference",
+          "target_kind": "existing_supporting_behavior_test",
+          "execution_state": "NOT_RUN",
+          "registration_state": "PROPOSED_UNREGISTERED"
+        }
+      ],
+      "coverage_limit": "These source references support review of existing synthetic behavior only. They are not the row's independent acceptance result, do not replace its oracle, and have not been executed.",
+      "owner_choice_state": "INHERITED_UNCHANGED"
+    }
+  ]
+}

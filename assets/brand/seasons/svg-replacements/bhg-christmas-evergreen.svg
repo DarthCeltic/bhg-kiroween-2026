@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">BHG evergreen record tree</title>
+  <desc id="desc">A geometric evergreen built from three small record-shaped branches under a copper star.</desc>
+  <rect x="14" y="14" width="228" height="228" rx="28" fill="#0a100f" stroke="#385b4b" stroke-width="2" />
+  <path d="m128 35 9 18 20 3-14 14 3 20-18-10-18 10 3-20-14-14 20-3z" fill="#f0d3a8" stroke="#d8b687" stroke-width="2" stroke-linejoin="round" />
+  <path d="M128 87 77 138h28l-31 34h39l-24 31h78l-24-31h39l-31-34h28z" fill="#1b4938" stroke="#d8b687" stroke-width="4" stroke-linejoin="round" />
+  <path d="M128 88v109" fill="none" stroke="#f0d3a8" stroke-width="3" stroke-linecap="round" />
+  <circle cx="128" cy="111" r="6" fill="#c39a74" />
+  <circle cx="104" cy="145" r="5" fill="#f0d3a8" />
+  <circle cx="152" cy="145" r="5" fill="#f0d3a8" />
+  <circle cx="128" cy="177" r="6" fill="#c39a74" />
+  <path d="M115 126h26m-39 35h52" fill="none" stroke="#a8d4c2" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M117 203v20m22-20v20" fill="none" stroke="#77573a" stroke-width="7" stroke-linecap="round" />
+  <path d="M83 224h90" fill="none" stroke="#d8b687" stroke-width="3" stroke-linecap="round" />
+</svg>

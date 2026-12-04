@@ -1,0 +1,582 @@
+{
+  "schema_version": "bhg.p0-preflight.v1",
+  "mode": "preflight_only",
+  "suite": "p0",
+  "generated_at": "2026-11-01T14:50:33.686148Z",
+  "scope_note": "This command checks recorded preconditions only; it cannot authenticate the author of a local decision record or judge mapping/oracle quality, executes zero acceptance cases, performs no provider calls, and does not change manifest statuses.",
+  "manifest_version": "candidate-0.1",
+  "manifest_sha256": "e3d6f36152fa8f28e807bc7e0888d2735b862868e0e62888f07e2ae1ffbf9384",
+  "manifest_status": "NOT_TESTED",
+  "requirement_index_status": "not_recorded",
+  "requirement_index_record_verified": false,
+  "build": {
+    "go_version": "go1.27.2",
+    "binary_sha256": "d54af1b0cdb304ff79ecc41eb7557e26c4f1d3ed3b889d1fcd5c072cf6d52e0c",
+    "host_os": "windows",
+    "host_architecture": "amd64",
+    "host_cpu_count": 12
+  },
+  "case_count": 50,
+  "statuses": {
+    "NOT_TESTED": 50
+  },
+  "ready_for_acceptance_run": false,
+  "acceptance_cases_executed": false,
+  "provider_writes_enabled": false,
+  "blockers": [
+    "hash-bound local owner-adoption record is not present",
+    "50 of 50 cases lack verified adopted mappings and/or independent oracles"
+  ],
+  "cases": [
+    {
+      "case_id": "P0-SOURCE-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-006",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-007",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-008",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-009",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-SOURCE-010",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-TEMPORAL-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-CONFLICT-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-MODEL-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-EGRESS-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-EGRESS-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-EGRESS-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-006",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-APPROVAL-007",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-005",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-006",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-RECOVERY-007",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-003",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-INJECTION-004",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-PRIVACY-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-PRIVACY-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-OFFLINE-001",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    },
+    {
+      "case_id": "P0-OFFLINE-002",
+      "manifest_status": "NOT_TESTED",
+      "ready_for_acceptance_run": false,
+      "blockers": [
+        "hash-bound local owner-adoption record is not verified",
+        "requirement reference is unset",
+        "row-level requirement mapping is open",
+        "independent oracle is not specified"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Private Continuity UI/API trace at d11c00fc
+
+**Evidence class:** static source trace only. Base `d11c00fceb5d0b607b0d09a87d77f80233b15f2e`. No test, build, browser, installed app, protected API, or service operation was run for this note. Fresh-machine rehearsal remains **NOT RUN**; Kiro use remains **NOT CAPTURED**.
+
+## Request path and boundaries
+
+| User step | UI request | Protected handler/storage behavior |
+| --- | --- | --- |
+| Open normal Continuity | `GET /api/v1/continuity/items` with `cache: no-store`; on initial mount the ETag reference is empty. | `api_routes.go` registers list/create/revise/delete as `apiRouteOwnerVerified`. The wrapper requires the qualified sensitive owner boundary. `handler.go:listContinuityItems` returns items, retention/recovery/vault labels and an ETag; a conditional GET may return 304. |
+| Save fixed V1 | `POST /api/v1/continuity/items`, `If-Match` current list ETag, fixed title/body and owner-reviewed citation provenance. | In the packaged synthetic-only runtime, `service_windows.go` only mounts the fixed demo when the service store is unlocked, `RealDataImportAllowed` is false, state is `synthetic-only-unqualified`, and the SQLCipher engine is pinned. `runtime.go` attaches `SyntheticContinuityDemoRepository`; this does not enable general Continuity storage or flip the import flag. The repository accepts only the bundled passage, references, hashes, offsets, title/body and `owner_reviewed` provenance, and persists only its `synthetic_only=1` row. |
+| Correct V1 to V2 | `POST /api/v1/continuity/items/{itemID}/correction`, `If-Match`, `expected_version: 1`, and `confirm_exact_version: true`. | The lifecycle route is registered and wrapped in sensitive owner authorization. The fixed repository accepts only the exact V2, appends version 2, preserves citation fields and marks its provenance `owner_corrected`. It rejects general revisions. |
+| Confirm save/correction | After a successful write the UI clears its ETag and performs an unconditional fresh `GET /api/v1/continuity/items`; it checks item identity/current version and, for correction, full prior history/provenance. | The API returns no Continuity receipt ID. The correction response has item ID, kind, current version, revision and retention/recovery/vault labels; the fresh list is the readback. A mismatched readback or ambiguous write is shown as unknown and sends no blind retry. For an ambiguous request the UI clears cached items until a later read. |
+| Select share | The UI builds a local packet preview; an explicit download creates a JSON file on that device and says nothing was sent. | This action has no share-delivery API call. It does not establish an external export or recipient receipt. |
+| Forget V2 | `POST /api/v1/continuity/items/{itemID}/forget`, `If-Match`, exact `expected_version`, and confirmation. Then the UI requests a fresh list. | The protected handler checks store identity/revision and exact version. The synthetic table delete is scoped to the fixed slot and `synthetic_only=1`; its revision advances. The UI confirms absence from the new GET. The API's `absent_from_current_session` field and fresh-list absence do not prove secure erasure. |
+
+The exact source paths are `apps/continuity/src/ContinuityWorkbench.tsx`, `apps/continuity/src/continuity-synthetic-source.ts`, `internal/experience/api/api_routes.go`, `internal/experience/api/handler.go`, `internal/experience/api/continuity_forget.go`, `cmd/bhg/service_windows.go`, `cmd/bhg/runtime.go`, and `internal/storage/privatepersonal/synthetic_continuity_demo.go`.
+
+## Restart readback precondition
+
+When the workbench remains open, it polls `GET /api/v1/owner-verification/status`. If `service_started_at` changes, it snapshots the displayed items in component memory, clears the old ETag and visible list, and triggers a fresh protected GET. The comparison checks item ID, kind, all versions, timestamps and provenance. A matching message still says database-candidate retention and restart recovery are unqualified.
+
+When BHG is closed before the service restart and then freshly opened, that in-memory comparison snapshot no longer exists. The new component starts with an empty ETag, so its initial protected list request is a full GET, but it can only display the current result; it cannot automatically compare it with the closed app's former view. For a cold-relaunch demonstration, retain a redacted pre-stop record of item ID, kind, version 2, exact V1/V2 wording, citation source/quote hashes and byte offsets, service start time, and ETag. After fresh login, compare those fields with the newly read protected item and record the new service start time/ETag. Do not use browser storage to bridge the restart.
+
+There is **no signed Continuity receipt field or receipt endpoint** in this path. The UI deliberately labels its result **Protected readback reference (not a signed receipt)**. The ETag binds the list revision; it is not a receipt, owner proof, or independent signature. Therefore the installed demo can show a matching item/version/citation readback, but must not claim a signed receipt unless that contract is implemented and separately reviewed.
+
+## Findings and next gate
+
+- No missing save/correction/reopen/forget UI-to-API route was found in this source trace. The correction and forget routes are registered in the shared API mux, and protected-runtime composition selects the fixed synthetic repository without enabling general data import.
+- A live protected GET still requires the owner-qualified service boundary. When unqualified, the API fails closed with 409 before item actions; with no core at the Vite proxy it can fail with 502. The normal workbench does not fall back to the browser-only preview.
+- The last retained installed-app report concerns package `.69`, which exited before opening a window; it is not an installed run of `d11c00fc`. The `6f52` host's 409 is historical. No `d11c00fc` package/runtime GET, Hello/FIDO login, real service restart, or post-restart readback is recorded here.
+- SQLCipher/API acceptance source files describe synthetic close/reopen/readback and deletion cases, but they were not run by this task and are not installation evidence.
+
+**Next action:** root supplies a reviewed package bound to the final source SHA and completes the guarded candidate checks. Owner approves the disposable machine/account and is physically present for the actual Hello/FIDO action. Only after a successful first launch and owner-authenticated V1 save can the approved operator restart the service, capture before/after service identity, and compare the fresh-login GET with the retained pre-stop record. Keep all data synthetic and `RealDataImportAllowed=false`.

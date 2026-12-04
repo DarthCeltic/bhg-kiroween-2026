@@ -1,0 +1,9 @@
+# Watch manual-review workspace design
+
+The Watch panel is a full-screen popout from the compact Commitments overview. It reuses the evidence overview and selected-pair comparison API, and adds a process-session registry for owner-selected imported source versions. No source is fetched, and no registry state survives a core restart.
+
+The upper panel shows session counts and an imported-snapshot inventory. The list is bounded in height and scrolls independently so a large session does not make the page unmanageable. A second panel contains two labeled selectors and an explicit Compare button. The result reports only digest equality and aggregate quote-presence counts; the detailed evidence view remains the place for individual quote, side-by-side source, lineage, and owner-hold review.
+
+After a changed pair, the owner may prepare a metadata-only event. That action opens Events & Agents and runs the existing read-only recipient preview. Routing remains a separate form submission. The UI does not imply that snapshots are monitored in the background or that an owner-declared graph is verified impact.
+
+The status summary reads imported source, predecessor, event, and active-hold counts from the current process overview. When an owner manually adds a newer imported snapshot to an active Watch entry, exact digest inequality queues a `watch.source.changed` event through a dedicated constructor. It carries opaque IDs and digests only, is available only to explicitly opted-in profiles, and remains a reference-only queued wake. Generic intake cannot create this kind. Retry uses the same current version and idempotency key; pause or revoke blocks intake and cancels queued Watch wakes. Every registry, event, subscription, and queue record is session-only. Fetching and scheduled checks are unavailable.

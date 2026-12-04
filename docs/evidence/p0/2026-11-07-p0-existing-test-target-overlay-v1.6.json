@@ -1,0 +1,101 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.6",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v2.3",
+    "candidate_path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.3.json",
+    "candidate_sha256": "a95e0016d6559f565740281a53d44920b50911aa7801f32c89b5245fa816c697",
+    "packet_path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.3.md",
+    "packet_sha256": "9de9ea6a1e46d0e8800fb276a73e2e55a0ecdc3c86cbce09af6fd69bf29d56aa",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.5.json",
+    "prior_overlay_sha256": "480bbb04bf7ea2e260c22358129678fcbd2a51ac3c7bbc7b03f89e17d62d7cf5",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.5"
+  },
+  "source_snapshot": {
+    "commit": "47069716eb181bf8fef13b21814a84ca719855d0",
+    "description": "Exact integration source snapshot with the F04 retraction-to-ledger invalidation repair; source inspected by git object only."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "existing_supporting_tests": 1,
+    "complete_row_oracles": 0,
+    "direct_approved_anchor_rows": 0,
+    "approved_anchor_ids": [],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-TEMPORAL-005",
+    "requirement": "Retraction preserves history",
+    "classification": "P",
+    "approved_anchor_ids": [],
+    "anchor_state": "NO_DIRECT_APPROVED_ANCHOR_IN_FROZEN_MATRIX; NONE_PROMOTED",
+    "oracle_binding": {
+      "oracle_id": "TD-TEMPORAL-005",
+      "oracle_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+      "matrix_row_sha256": "2d9f258b80d78b1d16596fe21bd665beac9fe7ba350bc6abb88729207316732b"
+    },
+    "existing_supporting_behavior_test": {
+      "package": "./internal/experience/api",
+      "source_file": "internal/experience/api/f04_retraction_after_approval_currentness_test.go",
+      "symbol": "TestSyntheticAssertionRetractionInvalidatesExactDraftApproval",
+      "target_id": "P0-TEMPORAL-005:assertion-retraction-approval-currentness:supporting-test",
+      "target_kind": "existing_supporting_behavior_test",
+      "role": "supporting API integration regression",
+      "supports": "The tagged synthetic API journey retracts the exact owner-accepted assertion after draft approval, proves the approval readiness is stale, verifies repeated retraction is idempotent, rejects a fresh preview using the retracted assertion, verifies the execution receipt chain, and records zero fake create/readback calls.",
+      "limit": "This is supporting evidence, not a complete P0-TEMPORAL-005 oracle: the test does not independently read back the original source and assertion history after retraction. It uses an in-memory Evidence store and ordinary SQLite test ledger, not the protected product store or installed service.",
+      "proposed_command_not_executed": "go test -tags bhg_synthetic_integration ./internal/experience/api -run '^TestSyntheticAssertionRetractionInvalidatesExactDraftApproval$' -count=1",
+      "execution_state": "NOT_RUN_AS_MAPPED_P0",
+      "registration_state": "PROPOSED_UNREGISTERED",
+      "source_sha256": "47d1a4565c2f9e6ac771dbf47ec47fdd8323089c0e849f3aca9d536d2dcd42bd",
+      "symbol_line": 21,
+      "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE",
+      "go_build_constraints": [
+        "bhg_synthetic_integration"
+      ],
+      "engineering_run_record": {
+        "record_path": "docs/COMPLETION-LEDGER.md",
+        "record_sha256": "453e7a53570840ad0c26fa9ef97dd8443bf60e39092f90a6278f63c0c97c77c5",
+        "record_line": 1056,
+        "recorded_test_symbol": "TestSyntheticAssertionRetractionInvalidatesExactDraftApproval",
+        "fix_commit": "aceb8bff",
+        "integration_commit": "6f951663",
+        "recorded_result": "PASS_RECORDED_IN_COMPLETION_LEDGER; NOT_RERUN_DURING_PACKET_PREPARATION",
+        "recorded_scope": "tagged synthetic API regression and race; in-memory Evidence plus ordinary SQLite ledger",
+        "record_excerpt_sha256": "438ed8aabab53aca16368ddc93f25be24926bbbba83dca3254ef9abeece28677"
+      }
+    },
+    "synthetic_expected_facts": [
+      "A synthetic accepted source assertion is cited by an exact draft with a fresh owner-confirmed approval.",
+      "Retracting that exact assertion makes the bound approval stale before any fake create or readback call.",
+      "Repeating the exact retraction returns the same recorded event; a fresh preview using the retracted assertion is rejected.",
+      "The execution receipt chain remains verifiable and no provider result receipt is created by this stale-action path."
+    ],
+    "independent_oracle_gap": "The frozen row additionally requires an independent current-authority query to show the assertion is absent and a historical source/assertion readback to show the old version remains addressable with a tombstone. The cited regression does not independently read those Evidence history records.",
+    "remaining_acceptance_gap": "This exact API regression is supporting synthetic behavior only. It is not a complete P0-TEMPORAL-005 oracle, has no direct approved anchor in the frozen matrix, is not registered as a mapped target, and was not rerun as P0 during this packet preparation. Packaged service, protected durable store, and installed restart acceptance remain open.",
+    "owner_choice_state": "INHERITED_UNCHANGED"
+  },
+  "exclusion_note": "This overlay binds one existing synthetic API regression to the retraction row as partial supporting evidence only. It changes no matrix, oracle, anchor, owner choice, manifest state, or test registration. P0-TEMPORAL-005 remains NOT_TESTED."
+}

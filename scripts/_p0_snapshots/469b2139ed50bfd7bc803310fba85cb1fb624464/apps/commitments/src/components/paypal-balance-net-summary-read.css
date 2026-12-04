@@ -1,0 +1,256 @@
+.bhg-paypal-balance-net {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(134, 159, 185, 0.25);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(22, 34, 49, 0.96), rgba(14, 22, 34, 0.96));
+  color: #e8eef5;
+}
+
+.bhg-paypal-balance-net__header,
+.bhg-paypal-balance-net__scope,
+.bhg-paypal-balance-net__result-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-balance-net__header h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+}
+
+.bhg-paypal-balance-net__eyebrow {
+  margin: 0;
+  color: #8ca6c1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.bhg-paypal-balance-net__header > span {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(113, 202, 173, 0.35);
+  border-radius: 99px;
+  color: #9ae3c4;
+  font-size: 0.75rem;
+}
+
+.bhg-paypal-balance-net__disclosure,
+.bhg-paypal-balance-net__limit,
+.bhg-paypal-balance-net__boundary {
+  margin: 0;
+  color: #b7c4d2;
+  line-height: 1.5;
+}
+
+.bhg-paypal-balance-net__scope {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  color: #a6b8cb;
+  font-size: 0.8rem;
+}
+
+.bhg-paypal-balance-net code {
+  color: #c8d8ec;
+  overflow-wrap: anywhere;
+}
+
+.bhg-paypal-balance-net__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.bhg-paypal-balance-net__filters label {
+  display: grid;
+  gap: 0.35rem;
+  color: #b7c4d2;
+  font-size: 0.82rem;
+}
+
+.bhg-paypal-balance-net__filters input {
+  min-width: 0;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid rgba(134, 159, 185, 0.3);
+  border-radius: 0.55rem;
+  background: #0e1723;
+  color: #e8eef5;
+  font: inherit;
+}
+
+.bhg-paypal-balance-net__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #c6d1dc;
+  font-size: 0.86rem;
+}
+
+.bhg-paypal-balance-net__consent input {
+  margin-top: 0.2rem;
+}
+
+.bhg-paypal-balance-net__actions button {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: #b6dbcf;
+  color: #10221d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-paypal-balance-net__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bhg-paypal-balance-net__error {
+  margin: 0;
+  color: #ffb9aa;
+}
+
+.bhg-paypal-balance-net__result {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid rgba(134, 159, 185, 0.22);
+  border-radius: 0.8rem;
+  background: rgba(8, 14, 22, 0.42);
+}
+
+.bhg-paypal-balance-net__result h3,
+.bhg-paypal-balance-net__activity-grid h4 {
+  margin: 0 0 0.6rem;
+}
+
+.bhg-paypal-balance-net__fixture-label {
+  margin: 0 0 0.5rem;
+  color: #f3c780;
+  font-size: 0.76rem;
+}
+
+.bhg-paypal-balance-net__result-heading span {
+  color: #9fb1c4;
+  font-size: 0.82rem;
+}
+
+.bhg-paypal-balance-net__signal {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.55rem;
+  font-size: 0.85rem;
+}
+
+.bhg-paypal-balance-net__signal.is-passed {
+  background: rgba(59, 140, 107, 0.16);
+  color: #9ae3c4;
+}
+
+.bhg-paypal-balance-net__signal.is-review {
+  background: rgba(166, 119, 46, 0.18);
+  color: #f3c780;
+}
+
+.bhg-paypal-balance-net__table-wrap {
+  overflow-x: auto;
+}
+
+.bhg-paypal-balance-net__table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+.bhg-paypal-balance-net__table-wrap th,
+.bhg-paypal-balance-net__table-wrap td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid rgba(134, 159, 185, 0.17);
+  white-space: nowrap;
+}
+
+.bhg-paypal-balance-net__table-wrap th {
+  color: #9fb1c4;
+  font-size: 0.74rem;
+}
+
+.bhg-paypal-balance-net__activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.bhg-paypal-balance-net__activity-grid article {
+  padding: 0.8rem;
+  border: 1px solid rgba(134, 159, 185, 0.18);
+  border-radius: 0.65rem;
+}
+
+.bhg-paypal-balance-net__activity-grid dl {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.bhg-paypal-balance-net__activity-grid dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.bhg-paypal-balance-net__activity-grid dt {
+  color: #9fb1c4;
+}
+
+.bhg-paypal-balance-net__activity-grid dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bhg-paypal-balance-net__receipt {
+  color: #b7c4d2;
+  font-size: 0.8rem;
+}
+
+.bhg-paypal-balance-net__receipt dl {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.bhg-paypal-balance-net__receipt dl div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.7fr) minmax(0, 1.3fr);
+  gap: 0.6rem;
+}
+
+.bhg-paypal-balance-net__receipt dt {
+  color: #879caf;
+}
+
+.bhg-paypal-balance-net__receipt dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.bhg-paypal-balance-net__boundary {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(134, 159, 185, 0.18);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .bhg-paypal-balance-net__result-heading,
+  .bhg-paypal-balance-net__scope {
+    flex-direction: column;
+  }
+
+  .bhg-paypal-balance-net__receipt dl div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

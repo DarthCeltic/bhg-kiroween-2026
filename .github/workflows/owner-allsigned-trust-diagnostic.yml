@@ -1,0 +1,74 @@
+name: BHG owner AllSigned trust diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_synthetic_only:
+        description: Confirm this run uses only temporary synthetic code-signing certificates and marker scripts
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  trust-contract-diagnostic:
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/gmail-adapter-integration-20261104') && inputs.confirm_synthetic_only == true
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the private diagnostic script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run CurrentUser TrustedPublisher-only AllSigned contract diagnostic
+        id: diagnostic
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $reportPath = Join-Path $env:RUNNER_TEMP 'bhg-owner-allsigned-trust-diagnostic.json'
+          $scriptPath = Join-Path $env:GITHUB_WORKSPACE 'scripts\diagnose-owner-allsigned-trust.ps1'
+          $powerShellPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+          & $powerShellPath -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $scriptPath `
+            -ConfirmSyntheticOnly -ReportPath $reportPath
+          $diagnosticExitCode = $LASTEXITCODE
+          "report_path=$reportPath" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          if ($diagnosticExitCode -ne 0) { exit $diagnosticExitCode }
+
+      - name: Summarize trust observation without qualifying a bundle
+        if: always()
+        shell: pwsh
+        env:
+          DIAGNOSTIC_REPORT: ${{ steps.diagnostic.outputs.report_path }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:DIAGNOSTIC_REPORT -or -not (Test-Path -LiteralPath $env:DIAGNOSTIC_REPORT -PathType Leaf)) {
+            @('## AllSigned trust diagnostic', '', 'No report was retained. The diagnostic did not qualify a package or owner bundle.') | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+            exit 0
+          }
+          $report = Get-Content -LiteralPath $env:DIAGNOSTIC_REPORT -Raw | ConvertFrom-Json
+          $noPublisher = if ($report.results.no_publisher) { $report.results.no_publisher.Execution.Outcome } else { 'not run' }
+          $publisherOnly = if ($report.results.trusted_publisher_only) { $report.results.trusted_publisher_only.Execution.Outcome } else { 'not run' }
+          @(
+            '## AllSigned trust diagnostic'
+            ''
+            "- Diagnostic status: **$($report.status)**"
+            "- Root-absent/no-publisher control: **$noPublisher**"
+            "- Root-absent/TrustedPublisher-only case: **$publisherOnly**"
+            "- Policy attribution: $($report.powershell.policy_attribution)"
+            "- CurrentUser Root: read-only inspection only"
+            '- Result is diagnostic evidence only; no MSIX, owner bundle, or release qualification was produced.'
+          ) | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Retain the exact synthetic trust report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bhg-owner-allsigned-trust-diagnostic-${{ github.sha }}-run-${{ github.run_id }}
+          path: ${{ runner.temp }}\bhg-owner-allsigned-trust-diagnostic.json
+          if-no-files-found: warn
+          retention-days: 14

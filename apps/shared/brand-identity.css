@@ -1,0 +1,93 @@
+:root {
+  --bhg-font-sans: "Segoe UI Variable", "Segoe UI", system-ui, Arial, sans-serif;
+  --bhg-font-display: var(--bhg-font-sans);
+  --bhg-font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  --bhg-font-brand: var(--bhg-font-sans);
+  --bhg-font-brand-label: var(--bhg-font-mono);
+  --bhg-mark-surface: #101514;
+  --bhg-mark-outline: #c39a74;
+  --bhg-mark-letter: #e8d8c7;
+  --bhg-mark-network: #c39a74;
+  --bhg-mark-size: 80px;
+  --bhg-action-icon-size: 16px;
+  --bhg-space-1: 4px;
+  --bhg-space-2: 8px;
+  --bhg-space-3: 12px;
+  --bhg-space-4: 16px;
+  --bhg-space-5: 24px;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--bhg-font-sans);
+}
+
+.bhg-brand-identity {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-family: var(--bhg-font-brand);
+  text-decoration: none;
+}
+
+.bhg-brand-symbol {
+  display: inline-grid;
+  width: var(--bhg-mark-size);
+  height: var(--bhg-mark-size);
+  flex: 0 0 var(--bhg-mark-size);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+
+.bhg-brand-symbol img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.bhg-brand-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bhg-brand-copy strong {
+  color: inherit;
+  font: 750 15px/1 var(--bhg-font-brand);
+  letter-spacing: .16em;
+}
+
+.bhg-brand-copy small {
+  color: var(--bhg-mark-network);
+  font: 700 9px/1.2 var(--bhg-font-brand-label);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.bhg-action-icon {
+  display: inline-block;
+  width: var(--bhg-action-icon-size);
+  height: var(--bhg-action-icon-size);
+  flex: 0 0 var(--bhg-action-icon-size);
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 540px) {
+  :root { --bhg-mark-size: 64px; }
+  .bhg-brand-identity { gap: 8px; }
+  .bhg-brand-copy small { font-size: 8px; }
+}

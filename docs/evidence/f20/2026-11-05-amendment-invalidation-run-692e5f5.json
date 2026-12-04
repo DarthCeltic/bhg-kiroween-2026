@@ -1,0 +1,79 @@
+{
+  "schema_version": "bhg.synthetic-amendment-invalidation-run.v1",
+  "status": "synthetic_component_evidence_only",
+  "recorded_on": "2026-11-05",
+  "code_commit": "692e5f5aaca6f10e9f4ecd82b1ea77980e6092f0",
+  "runtime": {
+    "go": "go1.27.2",
+    "platform": "windows/amd64"
+  },
+  "api_journey": {
+    "command": "go test -tags=bhg_synthetic_integration ./internal/experience/api -run '^TestSyntheticApprovedDraftIsInvalidatedByAmendmentBeforeFreshResult$' -count=1 -v",
+    "test": "TestSyntheticApprovedDraftIsInvalidatedByAmendmentBeforeFreshResult",
+    "result": "PASS",
+    "result_json": "docs/evidence/f20/2026-11-05-amendment-api-journey-692e5f5.json",
+    "result_json_sha256": "624fc60d37fa90286a5626fec352a3630c86f16274a6b2ad159e9cebaf4efc5a",
+    "output_log": "docs/evidence/f20/2026-11-05-amendment-api-test-output-692e5f5.txt",
+    "output_log_sha256": "a804ed724fc39120941f64370339427e6da7b8f7699298e78e3ad748228cfa46",
+    "observed": {
+      "old_approval_readiness": "stale",
+      "old_draft_review_http_status": 409,
+      "old_operation_authorization": "revoked",
+      "old_operation_execution": "blocked",
+      "old_operation_attempt": "none",
+      "old_operation_receipt": "none",
+      "old_approval_rejected_before_dispatch": true,
+      "fresh_review_and_exact_approval_required": true,
+      "fresh_synthetic_result": "verified",
+      "fake_provider_create_calls_for_fresh_operation": 1,
+      "fake_provider_readback_calls_for_fresh_operation": 1,
+      "real_paypal_request": false
+    }
+  },
+  "execution_boundary_tests": {
+    "command": "go test ./internal/execution -run '^(TestLinkedAmendmentInvalidatesOnlyTheBoundPayPalApproval|TestDispatchAfterLinkedAmendmentMakesNoProviderRequests|TestDispatchRejectsApprovalAfterOverlappingAmendment|TestBitemporalConflictRevokesTheBoundApprovalBeforeProviderEntry)$' -count=1 -v",
+    "result": "PASS",
+    "tests": [
+      "TestLinkedAmendmentInvalidatesOnlyTheBoundPayPalApproval",
+      "TestDispatchAfterLinkedAmendmentMakesNoProviderRequests",
+      "TestDispatchRejectsApprovalAfterOverlappingAmendment",
+      "TestBitemporalConflictRevokesTheBoundApprovalBeforeProviderEntry"
+    ],
+    "output_log": "docs/evidence/f20/2026-11-05-amendment-ledger-test-output-692e5f5.txt",
+    "output_log_sha256": "e4e512e765d702c54d0a5986ff054f6b24b0b1c029d2a48113ff29fb370f7b90",
+    "exact_scope_controls": "the affected assertion/draft approval becomes stale; unrelated-project and same-project/different-agreement approvals remain current",
+    "stale_dispatch_effects": "zero HTTP requests, attempts, dispatch decisions, or approval consumptions"
+  },
+  "bound_source_hashes": {
+    "internal/execution/stale_approvals.go": {
+      "sha256": "8763af66bdd93ce273a3892fe6389be7ef5c2ba2860471ef5fd08aabf95bf699",
+      "purpose": "transactional approval invalidation implementation"
+    },
+    "internal/execution/draft_review_test.go": {
+      "sha256": "4d925ca2f6e63bd023f7d898b1425f547a18df837ae3274ed9892c7f462d3978",
+      "purpose": "exactly affected approval and unrelated-scope currentness test"
+    },
+    "internal/execution/paypal_amendment_provider_boundary_test.go": {
+      "sha256": "943873b98c39e53152d0a62df2d6f3ee33290680f71b7940209c11b4fd30029d",
+      "purpose": "zero provider route, attempts, dispatch decisions, and approval consumption"
+    },
+    "internal/execution/draft_bitemporal_conflicts_test.go": {
+      "sha256": "9bacddb9a38b3c5a4725696e5137d13fc19f99dd77c63a277e50b2633d5e8930",
+      "purpose": "bitemporal-conflict stale approval denial"
+    },
+    "internal/experience/api/synthetic_approval_invalidation_integration_test.go": {
+      "sha256": "08149fa0e1c301144335522a7e0fb564aac7b8e1393f8f56cd80820d41d27072",
+      "purpose": "tagged synthetic API amendment-to-fresh-result journey"
+    },
+    "internal/experience/api/draft_approval_readiness_api.go": {
+      "sha256": "da931804005210b9967a9e70f8de5b4c6a303f8ebe7abebb7c0b7bb99b8f3a26",
+      "purpose": "read-only user-visible readiness API"
+    }
+  },
+  "limits": [
+    "Tagged test authenticator and local fake provider only; no installed-product or real owner-authenticator evidence.",
+    "No PayPal credential, network request, or provider write was used.",
+    "This does not qualify full F20: durable source registry, graph-wide impact, selective reevaluation, owner-reviewed holds/corrections, recipient look-back, and installed UI acceptance remain open.",
+    "All frozen P0 cases remain NOT_TESTED; the mapped P0 suite was not run."
+  ]
+}

@@ -1,0 +1,117 @@
+.bhg-paypal-identity {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line, #39454a);
+  border-radius: 0.8rem;
+  background: var(--surface-raised, #151d20);
+  color: var(--ink, #e9eeea);
+}
+
+.bhg-paypal-identity__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bhg-paypal-identity__header h4,
+.bhg-paypal-identity__receipt h5 {
+  margin: 0;
+}
+
+.bhg-paypal-identity__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--muted, #aab8b2);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.bhg-paypal-identity__refresh {
+  flex: 0 0 auto;
+  border: 1px solid var(--line, #52615b);
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.bhg-paypal-identity__refresh:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.bhg-paypal-identity__boundary,
+.bhg-paypal-identity__freshness,
+.bhg-paypal-identity__partner-limit,
+.bhg-paypal-identity__receipt > p {
+  margin: 0;
+  color: var(--muted, #c0c9c3);
+  line-height: 1.5;
+}
+
+.bhg-paypal-identity__facts,
+.bhg-paypal-identity__receipt dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.bhg-paypal-identity__facts > div,
+.bhg-paypal-identity__receipt dl > div {
+  min-width: 0;
+  padding: 0.55rem;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.bhg-paypal-identity__facts dt,
+.bhg-paypal-identity__receipt dt {
+  color: var(--muted, #aab8b2);
+  font-size: 0.72rem;
+}
+
+.bhg-paypal-identity__facts dd,
+.bhg-paypal-identity__receipt dd {
+  overflow-wrap: anywhere;
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+}
+
+.bhg-paypal-identity__message {
+  margin: 0;
+  padding: 0.7rem;
+  border-left: 3px solid var(--accent, #d2a657);
+  background: color-mix(in srgb, var(--accent, #d2a657) 9%, transparent);
+}
+
+.bhg-paypal-identity__receipt {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line, #39454a);
+  border-radius: 0.6rem;
+}
+
+.bhg-paypal-identity__receipt.is-stale {
+  border-color: var(--warning, #bd8038);
+}
+
+.bhg-paypal-identity__receipt code {
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+}
+
+.bhg-paypal-identity__freshness,
+.bhg-paypal-identity__partner-limit {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 38rem) {
+  .bhg-paypal-identity__header {
+    flex-direction: column;
+  }
+}

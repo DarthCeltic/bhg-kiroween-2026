@@ -1,0 +1,11 @@
+# Watch Catalyst inventory example design
+
+Mount one panel near the top of the existing Commitments Watch workspace. Keep synthetic comparison and the optional direct read as separate flows.
+
+For the synthetic flow, the owner selects exactly two JSON records or confirms use of the bundled pair. Validate both records completely before the first request. Normalize each to the exact four-field schema, assign A/B slots, and build Markdown with the local schema, documented API contract, operation, and Cisco citation. Import through the existing session source endpoint, compare the returned source IDs, read both sources back, and verify their digest and exact normalized text. Show field changes with the exact source line from each side. This path demonstrates only a synthetic two-timepoint comparison.
+
+For the live flow, a separate explicit checkbox authorizes one request. Send the credentials to the local BHG API in the request body and clear the inputs after the attempt. The API route is behind the existing owner-verification middleware. Its execution-plane adapter is pinned to the Cisco Always On HTTPS host, verifies TLS, refuses redirects, obtains one token, and issues one GET with limit=1. It does not retry. Parse the provider response strictly, require an explicit response array, accept zero or one record, reject multiple records, and project only family and softwareVersion. Add BHG observation time and the fixed source scope. Never retain provider identifiers, raw response text, credentials, or token.
+
+Return a redacted receipt with the documented API contract version distinct from the provider response version field. A zero-record result is shown honestly, produces no source import, and keeps any prior last-good state. For one record, import a single normalized Markdown source through the normal session source route and read it back by ID, digest, and exact text before displaying it. Do not compare that live observation to a second device or a synthetic historical record. Preserve last-good synthetic and live state after denied, invalid, or disconnected attempts without automatic retries.
+
+The BHG session evidence service holds the normalized source text. The panel and receipt are held in page memory. The source citation describes the API contract; it does not establish synthetic origin or imply a live read.

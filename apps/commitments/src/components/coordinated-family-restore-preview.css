@@ -1,0 +1,106 @@
+.coordinated-family-restore {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line, #d7d7d7);
+  border-radius: 1rem;
+  background: var(--surface, #fff);
+}
+
+.coordinated-family-restore header,
+.coordinated-family-restore dl,
+.coordinated-family-restore__assessment {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.coordinated-family-restore h2,
+.coordinated-family-restore h3,
+.coordinated-family-restore p {
+  margin: 0;
+}
+
+.coordinated-family-restore__eyebrow {
+  color: var(--muted, #59616b);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.coordinated-family-restore__disclosure {
+  color: var(--muted, #59616b);
+  line-height: 1.5;
+}
+
+.coordinated-family-restore__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.coordinated-family-restore button {
+  justify-self: start;
+  border: 0;
+  border-radius: 0.65rem;
+  padding: 0.7rem 0.95rem;
+  background: var(--accent, #314f8a);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.coordinated-family-restore button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.coordinated-family-restore__assessment {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line, #d7d7d7);
+}
+
+.coordinated-family-restore__assessment dl {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  margin: 0;
+}
+
+.coordinated-family-restore__assessment dl div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.coordinated-family-restore__assessment dt {
+  color: var(--muted, #59616b);
+  font-size: 0.8rem;
+}
+
+.coordinated-family-restore__assessment dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.coordinated-family-restore__result {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  background: #e7f3eb;
+  color: #173b24;
+  font-weight: 700;
+}
+
+.coordinated-family-restore__result.is-blocked,
+.coordinated-family-restore__error {
+  background: #fff0ee;
+  color: #812e26;
+}
+
+.coordinated-family-restore__blockers {
+  border-left: 3px solid #9a3c31;
+  padding: 0.75rem 1rem;
+  background: #fff7f5;
+}
+
+.coordinated-family-restore__blockers ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}

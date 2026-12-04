@@ -1,0 +1,267 @@
+.bhg-paypal-search {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid rgba(148, 176, 162, 0.2);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, rgba(20, 30, 28, 0.96), rgba(12, 18, 18, 0.96));
+  color: #e6ede8;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+.bhg-paypal-search__header,
+.bhg-paypal-search__result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.bhg-paypal-search__eyebrow {
+  margin: 0 0 0.35rem;
+  color: #86b49f;
+  font: 700 0.62rem/1.2 var(--bhg-font-mono);
+  letter-spacing: 0.12em;
+}
+
+.bhg-paypal-search h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.bhg-paypal-search__badge {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(127, 196, 162, 0.38);
+  border-radius: 999px;
+  background: rgba(79, 131, 108, 0.12);
+  color: #b8e4d0;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-search__disclosure,
+.bhg-paypal-search__limit,
+.bhg-paypal-search__write-boundary {
+  margin: 0;
+  color: #b3c0b8;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.bhg-paypal-search__disclosure {
+  padding: 0.7rem 0.8rem;
+  border-left: 2px solid #82c5a3;
+  border-radius: 0.45rem;
+  background: rgba(106, 161, 134, 0.1);
+}
+
+.bhg-paypal-search__scope {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(148, 176, 162, 0.13);
+  border-radius: 0.75rem;
+  background: rgba(5, 12, 10, 0.3);
+  font-size: 0.71rem;
+}
+
+.bhg-paypal-search__scope span {
+  display: grid;
+  gap: 0.2rem;
+  color: #91a89b;
+}
+
+.bhg-paypal-search__scope code,
+.bhg-paypal-search__receipt code {
+  overflow-wrap: anywhere;
+  color: #b9e4cf;
+  font-size: 0.68rem;
+}
+
+.bhg-paypal-search__filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.bhg-paypal-search__filters label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  color: #b7c5bc;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.bhg-paypal-search__filters input,
+.bhg-paypal-search__filters select {
+  width: 100%;
+  min-height: 2.15rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgba(148, 176, 162, 0.24);
+  border-radius: 0.55rem;
+  background: rgba(6, 12, 10, 0.6);
+  color: #e6ede8;
+  font: inherit;
+  font-size: 0.74rem;
+}
+
+.bhg-paypal-search__filters input:focus-visible,
+.bhg-paypal-search__filters select:focus-visible,
+.bhg-paypal-search__consent input:focus-visible,
+.bhg-paypal-search__actions button:focus-visible {
+  outline: 2px solid #d3f4e0;
+  outline-offset: 3px;
+}
+
+.bhg-paypal-search__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: #d2ded6;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.bhg-paypal-search__consent input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.1rem 0 0;
+  accent-color: #7fc4a2;
+}
+
+.bhg-paypal-search__actions button {
+  min-height: 2.35rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #8acbad;
+  border-radius: 0.7rem;
+  background: #9ad7b9;
+  color: #14231d;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bhg-paypal-search__actions button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.bhg-paypal-search__error {
+  margin: 0;
+  color: #ffb9aa;
+  font-size: 0.78rem;
+}
+
+.bhg-paypal-search__result {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(148, 176, 162, 0.15);
+}
+
+.bhg-paypal-search__result-heading {
+  color: #cde9d9;
+  font-size: 0.82rem;
+}
+
+.bhg-paypal-search__rows {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bhg-paypal-search__rows article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid rgba(154, 185, 169, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(5, 12, 10, 0.3);
+  font-size: 0.72rem;
+}
+
+.bhg-paypal-search__rows time {
+  color: #aebdb4;
+}
+
+.bhg-paypal-search__rows article > span {
+  color: #92bba4;
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.bhg-paypal-search__receipt {
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(148, 176, 162, 0.12);
+}
+
+.bhg-paypal-search__receipt summary {
+  color: #b8d5c4;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bhg-paypal-search__receipt dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.65rem 0 0;
+}
+
+.bhg-paypal-search__receipt dl > div {
+  min-width: 0;
+  padding: 0.55rem;
+  border-radius: 0.6rem;
+  background: rgba(5, 12, 10, 0.3);
+}
+
+.bhg-paypal-search__receipt dt {
+  color: #8ea69a;
+  font-size: 0.63rem;
+}
+
+.bhg-paypal-search__receipt dd {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+  color: #e2ebe5;
+  font-size: 0.68rem;
+}
+
+.bhg-paypal-search__receipt > p {
+  color: #9aaca1;
+  font-size: 0.68rem;
+}
+
+.bhg-paypal-search__write-boundary {
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(148, 176, 162, 0.12);
+  color: #98aaa0;
+  font-size: 0.71rem;
+}
+
+@media (max-width: 620px) {
+  .bhg-paypal-search__header,
+  .bhg-paypal-search__result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bhg-paypal-search__filters,
+  .bhg-paypal-search__receipt dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bhg-paypal-search__rows article {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .bhg-paypal-search__rows time {
+    grid-column: 1 / -1;
+  }
+}

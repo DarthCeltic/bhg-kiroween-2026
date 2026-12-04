@@ -1,0 +1,31 @@
+# C static integration review at 52302d1
+
+Status: private source review only, performed 2026-11-10 against integrated source `52302d1f3f7baa50016f1f24a002562e7bd53063` on `codex/delivery-synthetic-20261110`. No tests, builds, package operations, screenshots, browser actions, service requests, or machine rehearsal were performed. The integrated checkout had a separate dirty `docs/COMPLETION-LEDGER.md` at review time; it was left untouched. This note is not package, runtime, or release qualification.
+
+## Continuity route and fixed synthetic record
+
+`apps/continuity/src/App.tsx` routes `/continuity/?view=workbench` to `ContinuityWorkbench`. The explicit `mode=synthetic-preview` query selects the separate `ContinuitySyntheticPreview`, which uses browser-profile `localStorage`. The normal workbench has no `localStorage`, `sessionStorage`, or IndexedDB fallback: it reads and writes through the protected `/api/v1/continuity/items` API.
+
+The protected demo's fixed cited record comes from `apps/continuity/src/continuity-synthetic-source.ts`: source/ref/message IDs, exact synthetic passage, title `Community room planning note`, V1 text, and one fixed V2 correction. The UI computes source and quote SHA-256 values and UTF-8 byte offsets, requires the exact-source review confirmation, and labels its item/version/hash/ETag view a protected readback reference, not a signed receipt.
+
+Static save/correction/readback flow:
+
+1. Initial protected `GET /api/v1/continuity/items` uses `cache: no-store` and the current `If-None-Match` token when available. A failed read clears the in-memory rows and ETag, records the HTTP status, and keeps the workbench locked. It does not show an old row as current or fall back to the browser preview.
+2. A fixed V1 create uses `POST /api/v1/continuity/items`, the list `If-Match` value, fixed provenance, and `review_state: owner_reviewed`. On success, the UI discards the old ETag, issues a fresh list read, and checks the exact current version before presenting confirmation.
+3. The single V2 correction uses `POST /api/v1/continuity/items/{id}/correction`, the current list ETag, the exact expected version, and explicit version confirmation. The fresh read must contain the corrected version plus the exact earlier version/provenance history; the current provenance must be `owner_corrected`.
+4. While the workbench remains open, it polls `/api/v1/owner-verification/status`. A changed `service_started_at` causes it to clear the view and perform a fresh protected list read; it compares the previous in-memory item/version snapshot and reports the core's retention/recovery labels. This is source behavior only. Reloading the app creates a fresh list read but loses that in-memory before/after comparison. No actual service restart or fresh-login read is evidenced here.
+5. Exact forget uses `POST /api/v1/continuity/items/{id}/forget` with the current list ETag, exact expected version, and confirmation, then performs a fresh list read to confirm absence. The UI explicitly does not claim secure erasure.
+
+For `409`/`412` write rejection, source clears the stale ETag, asks the user to recheck and reload, and does not resubmit the write. If a mutation may have reached the core but the response or exact readback is missing, the UI hides rows, enters `WRITE OUTCOME UNKNOWN`, and disables further writes; there is no blind retry. A first list `409`/`502` hides data and blocks item actions. The existing mounted tests define 409 fail-closed/no-browser-fallback, neutral write-409/no-resubmit, and a mocked fixed synthetic journey; none were run in this review, and the mocked restart is not a service restart.
+
+## First live failure and required evidence
+
+The current protected-list result on the selected integrated candidate is **unknown**. The retained HTTP 409 is from the older `6f52ccccdac2a353a466151f6dec990bd37599a6` QA host. Root's later report that installed `1.0.0.69` repairs/starts is not a protected GET, and no `.69` running-image/source/package hash binding was retained. A Vite source preview without a core at its configured proxy target can return 502, but no such request was made here. Do not present either historical result as a new candidate failure.
+
+Next owner action: root must select and hash-bind an approved source/package/core image, then record `/healthz` identity and the first `GET /api/v1/continuity/items` response with timestamp and redacted body. If it returns 409 or 502, stop before any item mutation. Actual owner authentication still requires Owner/admin and the approved Hello/FIDO ceremony. To establish the requested persistence journey later, capture V1 save, exact V2 correction/history, process restart, fresh login, same citation/version readback, exact forget, and fresh-list absence as separate events. Do not call browser reload or a mocked test restart recovery.
+
+## Rights, brand, and judge status
+
+Both app source entrypoints use the shared `SeasonalExperience` and `apps/shared/seasonal-artwork.ts`, with five in-repository inline geometric SVG scenes. Both workbench headers share `BrandIdentity`, `BHGActionIcon`, and local system-font tokens. A read-only path comparison from the prior embedded-bundle audit revision found no generated static-tree changes through this candidate SHA. The checked-in embedded JavaScript remains stale relative to the SVG source and still references the five historical hashed seasonal PNGs; no verifier or build was run at `52302d1`. Historical OpenArt/art provenance conflicts remain unresolved, and source authorship is not an independent originality, trademark, redistribution, contest, or public-release clearance.
+
+Fresh-machine/second-tester rehearsal remains **NOT RUN**. Genuine Kiro use remains **NOT CAPTURED**. The two judge routes described in the private quickstart are synthetic browser previews, not protected service recovery: Commitments is page-memory-only, while the explicit Continuity synthetic preview is browser-profile-only. The normal protected route depends on an owner-qualified core. The synthetic journeys need no Owner mailbox, provider credentials, or paid AI. Public upload, registration, submission, and release remain owner decisions.

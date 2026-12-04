@@ -1,0 +1,32 @@
+# Local JavaScript tooling
+/.npm-cache/
+/node_modules/
+/apps/*/node_modules/
+/apps/*/dist/
+
+# Local .NET build outputs
+**/bin/
+**/obj/
+
+# Local configuration and credentials
+/.env
+/.env.*
+!/.env.example
+*.pem
+*.key
+
+# Runtime and generated files
+/dist/
+/coverage/
+__pycache__/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.test
+
+# User-provided image bundle; keep local until rights and intended use are recorded
+/openart-download/
+
+# Local Go build output (not source; attach release binaries via GitHub Releases instead)
+/runtime/

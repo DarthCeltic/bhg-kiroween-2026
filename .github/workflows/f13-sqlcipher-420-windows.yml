@@ -1,0 +1,346 @@
+name: F13 SQLCipher CE 4.20.0 Windows spike
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_synthetic_only:
+        description: Confirm that this run contains only disposable synthetic data
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sqlcipher-windows-spike:
+    if: inputs.confirm_synthetic_only == true
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check out BHG
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Go toolchain
+        id: setup_go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: storage-spikes/sqlcipher-4.20.0/go.mod
+          cache: false
+
+      - name: Install isolated UCRT64 build tools
+        id: msys2_setup
+        uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+        with:
+          msystem: UCRT64
+          update: true
+          path-type: inherit
+          install: >-
+            base-devel
+            git
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-tcl
+
+      - name: Verify exact upstream SQLCipher tag and source archive
+        id: source_pin
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pinPath = 'storage-spikes/sqlcipher-4.20.0/source-pin.json'
+          $pin = Get-Content -Raw $pinPath | ConvertFrom-Json
+          $sourceDirectory = Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-v420-source'
+          $archivePath = Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-v420-source.tar'
+          git clone --filter=blob:none --no-checkout $pin.repository $sourceDirectory
+          if ($LASTEXITCODE -ne 0) { throw 'SQLCipher clone failed.' }
+          $tagRef = "refs/tags/$($pin.release_tag)"
+          git -C $sourceDirectory fetch --force origin "$($tagRef):$($tagRef)"
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned SQLCipher tag fetch failed.' }
+          $tagObject = (git -C $sourceDirectory rev-parse $tagRef).Trim()
+          if ($LASTEXITCODE -ne 0 -or $tagObject -ne $pin.annotated_tag_object) {
+            throw 'Fetched SQLCipher annotated tag object does not match the committed source pin.'
+          }
+          $peeledRef = "$tagRef^{}"
+          $sourceCommit = (git -C $sourceDirectory rev-parse $peeledRef).Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceCommit -ne $pin.peeled_source_commit) {
+            throw 'Fetched SQLCipher source commit does not match the committed source pin.'
+          }
+          git -C $sourceDirectory checkout --detach $sourceCommit
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned SQLCipher checkout failed.' }
+          git -C $sourceDirectory archive --format=tar --output=$archivePath $sourceCommit
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned SQLCipher source archive failed.' }
+          $archiveHash = (Get-FileHash -Algorithm SHA256 $archivePath).Hash.ToLowerInvariant()
+          $licensePairs = @(
+            @('LICENSE.md', 'SQLCIPHER-LICENSE.md'),
+            @('SQLITE_LICENSE.md', 'SQLITE-LICENSE.md'),
+            @('autosetup/LICENSE', 'AUTOSETUP-LICENSE.md')
+          )
+          foreach ($pair in $licensePairs) {
+            $upstreamPath = Join-Path $sourceDirectory $pair[0]
+            $retainedPath = Join-Path $env:GITHUB_WORKSPACE (Join-Path 'storage-spikes/sqlcipher-4.20.0/licenses' $pair[1])
+            $upstreamText = [System.IO.File]::ReadAllText($upstreamPath) -replace '\r\n?', "`n"
+            $retainedText = [System.IO.File]::ReadAllText($retainedPath) -replace '\r\n?', "`n"
+            $upstreamText = $upstreamText -replace '[ \t]+(?=\n|$)', ''
+            $retainedText = $retainedText -replace '[ \t]+(?=\n|$)', ''
+            if (-not $upstreamText.EndsWith("`n")) { $upstreamText += "`n" }
+            if (-not $retainedText.EndsWith("`n")) { $retainedText += "`n" }
+            if ($upstreamText -cne $retainedText) {
+              throw "Retained license text does not match the pinned upstream file: $($pair[1])"
+            }
+          }
+          "tag=$($pin.release_tag)" | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          "tag_object=$tagObject" | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          "source_commit=$sourceCommit" | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          "source_archive_format=$($pin.source_archive_format)" | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          "source_archive_sha256=$archiveHash" | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          'license_texts_match_pinned_upstream_after_lf_and_trailing_horizontal_whitespace_normalization=SQLCIPHER,SQLite,autosetup' | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          "source_directory=$sourceDirectory" | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+          "archive=$archivePath" | Add-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt')
+
+      - name: Record UCRT64 toolchain and package notices
+        id: toolchain
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          report_dir="$(cygpath -u "$RUNNER_TEMP")/bhg-sqlcipher-evidence"
+          mkdir -p "$report_dir"
+          exec > >(tee "$report_dir/toolchain-collection.log") 2>&1
+          pacman -Q > "$report_dir/msys2-packages.txt"
+          pacman -Qi mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-tcl make git > "$report_dir/msys2-package-licenses.txt"
+          {
+            go version
+            gcc --version | head -n 1
+            openssl version -a | head -n 4
+            tclsh <<< 'puts "Tcl [info patchlevel]"'
+            printf '\nCGO_ENABLED=1\nGOOS=windows\nGOARCH=amd64\n'
+            printf 'SQLCIPHER_CONFIGURE=--with-tempstore=always --enable-static --disable-shared\n'
+            printf 'SQLCIPHER_CFLAGS=-DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown\n'
+            printf 'SQLCIPHER_LDFLAGS=-lcrypto\n'
+            printf 'CGO_CFLAGS=-DSQLITE_HAS_CODEC -I<prefix>/include\n'
+            printf 'CGO_LDFLAGS=-L<prefix>/lib -L/ucrt64/lib -lsqlite3 -l:libcrypto.dll.a -lws2_32 -lbcrypt -lcrypt32\n'
+          } > "$report_dir/toolchain-and-build-flags.txt"
+
+      - name: Build pinned SQLCipher static library
+        id: sqlcipher_build
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          runner_temp="$(cygpath -u "$RUNNER_TEMP")"
+          source_dir="$runner_temp/bhg-sqlcipher-v420-source"
+          prefix="$runner_temp/bhg-sqlcipher-prefix"
+          report_dir="$runner_temp/bhg-sqlcipher-evidence"
+          mkdir -p "$prefix"
+          exec > >(tee "$report_dir/sqlcipher-build.log") 2>&1
+          cd "$source_dir"
+          export CFLAGS='-DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown'
+          export LDFLAGS='-lcrypto'
+          ./configure --prefix="$prefix" --with-tempstore=always --enable-static --disable-shared
+          make -j2 sqlite3.h sqlite3.c
+          make -j2 lib
+          make install-lib install-headers
+          test -s "$prefix/lib/libsqlite3.a"
+          test -s "$prefix/include/sqlite3.h"
+          cp config.log "$report_dir/sqlcipher-config.log"
+          printf 'SQLCipher static library: %s\n' "$prefix/lib/libsqlite3.a" > "$report_dir/sqlcipher-build-result.txt"
+          sha256sum "$prefix/lib/libsqlite3.a" >> "$report_dir/sqlcipher-build-result.txt"
+          printf 'OpenSSL dynamic runtime dependency: /ucrt64/bin/libcrypto-3-x64.dll\n' >> "$report_dir/sqlcipher-build-result.txt"
+          sha256sum /ucrt64/bin/libcrypto-3-x64.dll >> "$report_dir/sqlcipher-build-result.txt"
+          printf 'SQLITE_TEMP_STORE=3 compile option configured by --with-tempstore=always\n' >> "$report_dir/sqlcipher-build-result.txt"
+
+      - name: Build and run the standalone Go CGo qualification binary
+        id: qualification
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          runner_temp="$(cygpath -u "$RUNNER_TEMP")"
+          prefix="$runner_temp/bhg-sqlcipher-prefix"
+          windows_prefix="$(cygpath -m "$prefix")"
+          windows_ucrt64_lib="$(cygpath -m /ucrt64/lib)"
+          report_dir="$runner_temp/bhg-sqlcipher-evidence"
+          module_dir="$(cygpath -u "$GITHUB_WORKSPACE")/storage-spikes/sqlcipher-4.20.0"
+          export CGO_ENABLED=1
+          export GOOS=windows
+          export GOARCH=amd64
+          export CC=gcc
+          export CGO_CFLAGS="-DSQLITE_HAS_CODEC -I$windows_prefix/include"
+          export CGO_LDFLAGS="-L$windows_prefix/lib -L$windows_ucrt64_lib -lsqlite3 -l:libcrypto.dll.a -lws2_32 -lbcrypt -lcrypt32"
+          {
+            printf 'windows_prefix=%s\n' "$windows_prefix"
+            printf 'CGO_CFLAGS=%s\n' "$CGO_CFLAGS"
+            printf 'CGO_LDFLAGS=%s\n' "$CGO_LDFLAGS"
+            go env CGO_CFLAGS CC
+          } | tee "$report_dir/cgo-environment.txt"
+          test -s "$windows_prefix/include/sqlite3.h"
+          printf '#include <sqlite3.h>\n' | gcc -DSQLITE_HAS_CODEC -I"$windows_prefix/include" -x c -E - >/dev/null
+          printf 'gcc_header_preflight=passed\n' | tee "$report_dir/cgo-header-preflight.txt"
+          cd "$module_dir"
+          go test -x -c -o "$report_dir/sqlcipher-spike.test.exe" . 2>&1 | tee "$report_dir/go-cgo-build.log"
+          objdump -p "$report_dir/sqlcipher-spike.test.exe" > "$report_dir/native-import-table.txt"
+          grep -qi 'DLL Name: libcrypto-3-x64.dll' "$report_dir/native-import-table.txt"
+          if grep -Eqi 'DLL Name: .*sqlite3.*\.dll' "$report_dir/native-import-table.txt"; then
+            printf 'Unexpected dynamic SQLite dependency in the test executable.\n' >&2
+            exit 1
+          fi
+          sha256sum "$report_dir/sqlcipher-spike.test.exe" | tee "$report_dir/test-binary-sha256.txt"
+          set +e
+          "$report_dir/sqlcipher-spike.test.exe" -test.v -test.timeout=4m 2>&1 | tee "$report_dir/qualification-test.log"
+          test_status=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$test_status" > "$report_dir/test-exit-code.txt"
+          if [ "$test_status" -ne 0 ]; then
+            exit "$test_status"
+          fi
+          product_root="$(cygpath -u "$GITHUB_WORKSPACE")"
+          cd "$product_root"
+          set +e
+          go test -tags bhg_sqlcipher ./storage/sqlcipher ./internal/platform/windowsprotectedstore 2>&1 | tee "$report_dir/product-sqlcipher-candidate-test.log"
+          product_test_status=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$product_test_status" > "$report_dir/product-sqlcipher-candidate-test-exit-code.txt"
+          if [ "$product_test_status" -ne 0 ]; then
+            exit "$product_test_status"
+          fi
+          set +e
+          go test -run '^$' -tags bhg_sqlcipher ./cmd/bhg 2>&1 | tee "$report_dir/product-sqlcipher-service-build.log"
+          product_build_status=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$product_build_status" > "$report_dir/product-sqlcipher-service-build-exit-code.txt"
+          if [ "$product_build_status" -ne 0 ]; then
+            exit "$product_build_status"
+          fi
+
+      - name: Exercise the product opener in restricted LocalService
+        id: protected_store_service_probe
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          runner_temp="$(cygpath -u "$RUNNER_TEMP")"
+          prefix="$runner_temp/bhg-sqlcipher-prefix"
+          windows_prefix="$(cygpath -m "$prefix")"
+          windows_ucrt64_lib="$(cygpath -m /ucrt64/lib)"
+          report_dir="$runner_temp/bhg-sqlcipher-evidence"
+          export CGO_ENABLED=1
+          export GOOS=windows
+          export GOARCH=amd64
+          export CC=gcc
+          export CGO_CFLAGS="-DSQLITE_HAS_CODEC -I$windows_prefix/include"
+          export CGO_LDFLAGS="-L$windows_prefix/lib -L$windows_ucrt64_lib -lsqlite3 -l:libcrypto.dll.a -lws2_32 -lbcrypt -lcrypt32"
+          export BHG_RUN_PROTECTED_STORE_SERVICE_PROBE=1
+          export BHG_PROTECTED_STORE_EVIDENCE_PATH="$(cygpath -m "$report_dir/product-localservice-protected-store.json")"
+          set +e
+          go test -v -tags bhg_sqlcipher -count=1 ./internal/platform/windowsisolation -run '^TestWindowsProtectedStoreServiceOpenerOnDisposableRunner$' 2>&1 | tee "$report_dir/product-localservice-protected-store.log"
+          probe_status=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$probe_status" > "$report_dir/product-localservice-protected-store-exit-code.txt"
+          if [ "$probe_status" -ne 0 ]; then
+            exit "$probe_status"
+          fi
+          if grep -Fq -- '--- SKIP: TestWindowsProtectedStoreServiceOpenerOnDisposableRunner' "$report_dir/product-localservice-protected-store.log"; then
+            printf 'The opt-in LocalService protected-store probe skipped; qualification must not pass.\n' >&2
+            exit 1
+          fi
+          if ! grep -Fq -- '--- PASS: TestWindowsProtectedStoreServiceOpenerOnDisposableRunner' "$report_dir/product-localservice-protected-store.log"; then
+            printf 'The LocalService protected-store probe did not emit its required PASS marker.\n' >&2
+            exit 1
+          fi
+
+      - name: Create qualification manifest
+        if: always()
+        shell: pwsh
+        env:
+          WORKFLOW_JOB_STATUS: ${{ job.status }}
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          GO_SETUP_OUTCOME: ${{ steps.setup_go.outcome }}
+          MSYS2_SETUP_OUTCOME: ${{ steps.msys2_setup.outcome }}
+          SOURCE_PIN_OUTCOME: ${{ steps.source_pin.outcome }}
+          TOOLCHAIN_OUTCOME: ${{ steps.toolchain.outcome }}
+          SQLCIPHER_BUILD_OUTCOME: ${{ steps.sqlcipher_build.outcome }}
+          QUALIFICATION_OUTCOME: ${{ steps.qualification.outcome }}
+          PROTECTED_STORE_SERVICE_PROBE_OUTCOME: ${{ steps.protected_store_service_probe.outcome }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $reportDirectory = Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-evidence'
+          New-Item -ItemType Directory -Path $reportDirectory -Force | Out-Null
+          $pinPath = 'storage-spikes/sqlcipher-4.20.0/source-pin.json'
+          $pin = if (Test-Path $pinPath) { Get-Content -Raw $pinPath | ConvertFrom-Json } else { $null }
+          $sourcePinPath = Join-Path $env:RUNNER_TEMP 'bhg-sqlcipher-source-pin.txt'
+          $testHashPath = Join-Path $reportDirectory 'test-binary-sha256.txt'
+          $testExitPath = Join-Path $reportDirectory 'test-exit-code.txt'
+          $testHash = if (Test-Path $testHashPath) { (Get-Content $testHashPath -Raw).Trim().Split(' ')[0] } else { $null }
+          $testExit = if (Test-Path $testExitPath) { (Get-Content $testExitPath -Raw).Trim() } else { $null }
+          $os = Get-CimInstance Win32_OperatingSystem
+          $manifest = [ordered]@{
+            schema_version = 1
+            evidence_kind = 'disposable-synthetic-engine-feasibility-spike'
+            repository = $env:GITHUB_REPOSITORY
+            ref = $env:GITHUB_REF
+            workflow_revision = $env:GITHUB_SHA
+            workflow_run_id = $env:GITHUB_RUN_ID
+            workflow_run_attempt = $env:GITHUB_RUN_ATTEMPT
+            workflow_job_status = $env:WORKFLOW_JOB_STATUS
+            acceptance_step_outcomes = [ordered]@{
+              repository_checkout = $env:CHECKOUT_OUTCOME
+              go_toolchain_setup = $env:GO_SETUP_OUTCOME
+              msys2_ucrt64_setup = $env:MSYS2_SETUP_OUTCOME
+              source_pin_and_license_check = $env:SOURCE_PIN_OUTCOME
+              toolchain_and_package_capture = $env:TOOLCHAIN_OUTCOME
+              sqlcipher_static_build = $env:SQLCIPHER_BUILD_OUTCOME
+              cgo_build_and_synthetic_acceptance = $env:QUALIFICATION_OUTCOME
+              product_sqlcipher_adapter_and_store_opener = if (Test-Path (Join-Path $reportDirectory 'product-sqlcipher-candidate-test-exit-code.txt')) { (Get-Content (Join-Path $reportDirectory 'product-sqlcipher-candidate-test-exit-code.txt') -Raw).Trim() } else { 'not-run' }
+              product_sqlcipher_service_build = if (Test-Path (Join-Path $reportDirectory 'product-sqlcipher-service-build-exit-code.txt')) { (Get-Content (Join-Path $reportDirectory 'product-sqlcipher-service-build-exit-code.txt') -Raw).Trim() } else { 'not-run' }
+              restricted_localservice_protected_store_probe = if (Test-Path (Join-Path $reportDirectory 'product-localservice-protected-store-exit-code.txt')) { (Get-Content (Join-Path $reportDirectory 'product-localservice-protected-store-exit-code.txt') -Raw).Trim() } else { 'not-run' }
+              restricted_localservice_protected_store_probe_outcome = $env:PROTECTED_STORE_SERVICE_PROBE_OUTCOME
+            }
+            product_driver_selected = $false
+            ci_tag_signature_verification = 'not performed; pinned annotated tag object and peeled commit are verified instead'
+            source_pin = $pin
+            verified_source_pin_output = if (Test-Path $sourcePinPath) { Get-Content $sourcePinPath } else { @() }
+            runner = [ordered]@{
+              image_os = $env:ImageOS
+              image_version = $env:ImageVersion
+              windows_caption = $os.Caption
+              windows_version = $os.Version
+              architecture = 'amd64'
+            }
+            toolchain_and_package_evidence = @(
+              'toolchain-collection.log',
+              'toolchain-and-build-flags.txt',
+              'cgo-environment.txt',
+              'cgo-header-preflight.txt',
+              'msys2-packages.txt',
+              'msys2-package-licenses.txt',
+              'sqlcipher-build.log',
+              'sqlcipher-config.log',
+              'sqlcipher-build-result.txt',
+              'go-cgo-build.log',
+              'native-import-table.txt',
+              'product-sqlcipher-candidate-test.log',
+              'product-sqlcipher-candidate-test-exit-code.txt',
+              'product-sqlcipher-service-build.log',
+              'product-sqlcipher-service-build-exit-code.txt',
+              'product-localservice-protected-store.log',
+              'product-localservice-protected-store-exit-code.txt',
+              'product-localservice-protected-store.json'
+            )
+            test_binary_sha256 = $testHash
+            test_exit_code = $testExit
+            test_log = 'qualification-test.log'
+            conclusion = 'A pass is candidate-specific feasibility evidence only; it does not qualify BHG storage, key ownership, broker isolation, backup inventory, portable recovery, quarantine, rollback-resistant deletion, or production driver use.'
+          }
+          $manifest | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $reportDirectory 'qualification.json')
+
+      - name: Retain exact candidate build and test evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: f13-sqlcipher-4.20.0-windows-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}\bhg-sqlcipher-evidence\
+            ${{ runner.temp }}\bhg-sqlcipher-source-pin.txt
+          if-no-files-found: warn
+          retention-days: 30

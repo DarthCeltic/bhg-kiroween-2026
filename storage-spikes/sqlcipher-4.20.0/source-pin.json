@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/sqlcipher/sqlcipher.git",
+  "release_tag": "v4.20.0",
+  "annotated_tag_object": "52252487a5cada9b430e8d4b20025790c5a6ba20",
+  "peeled_source_commit": "355d4db92d3404e71faa8088d071a71d767807f4",
+  "release_date": "2026-10-27",
+  "source_archive_format": "git-archive-tar",
+  "source_archive_sha256_local_observation": "66be2f2cd1345054709d1eb3fdf5e6665988051b5faa4349b9da007bc53b6d13",
+  "source_archive_git_version": "2.56.0.windows.4",
+  "tag_signature": {
+    "cryptographically_verified_locally": true,
+    "verified_by_ci": false,
+    "signer_uid": "Stephen Lombardo <sjlombardo@zetetic.net>",
+    "signing_subkey_fingerprint": "2646E8ECC00DAF4C2F67DBCD19A0457D05EA8350",
+    "primary_fingerprint": "D92204901CD8BFDF63A2D9F952E8883F1591F4CE",
+    "identity_trust": "unverified-web-of-trust; GitHub API reports unknown_key"
+  },
+  "license_sources": {
+    "sqlcipher": "LICENSE.md at the pinned source commit; BSD-style 3-clause terms",
+    "sqlite": "SQLITE_LICENSE.md at the pinned source commit; SQLite core public domain, with separate notices for build scripts",
+    "autosetup": "autosetup/LICENSE at the pinned source commit; BSD-style",
+    "openssl": "UCRT64 MSYS2 package metadata captured from the exact runner; Apache-2.0"
+  },
+  "qualification_status": "spike-only; no production engine or key-owner selection"
+}

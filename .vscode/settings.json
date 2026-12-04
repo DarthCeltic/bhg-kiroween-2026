@@ -1,0 +1,10 @@
+{
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "editor.formatOnSave": true,
+  "go.formatTool": "gofmt",
+  "search.exclude": {
+    "**/node_modules": true,
+    ".npm-cache": true
+  }
+}

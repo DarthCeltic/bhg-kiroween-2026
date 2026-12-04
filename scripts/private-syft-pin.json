@@ -1,0 +1,6 @@
+{
+  "version": "1.56.0",
+  "release_url": "https://github.com/anchore/syft/releases/download/v1.56.0/syft_1.56.0_windows_amd64.zip",
+  "windows_amd64_archive": "syft_1.56.0_windows_amd64.zip",
+  "windows_amd64_archive_sha256": "c4cd2846dc0128e29a947bc6f56e1e5ef01707275b0e58590fbe48105198661d"
+}

@@ -1,0 +1,469 @@
+{
+  "schema_version": "bhg.p0-owner-review-candidate.v1",
+  "candidate_id": "bhg.p0-owner-review.v2.4",
+  "created_at": "2026-11-07",
+  "status": "draft_not_adopted",
+  "review_scope": {
+    "existing_manifest_case_count": 50,
+    "mcp_candidate_case_count": 8,
+    "manifest_status": "NOT_TESTED",
+    "mapped_tests_executed": false,
+    "provider_calls_made": false
+  },
+  "baseline": {
+    "requirement_index_path": "docs/evidence/p0/bhg-requirement-index-v0.6-2026-10-19.md",
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_path": "fixtures/p0-manifest.json",
+    "manifest_version": "candidate-0.1",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d"
+  },
+  "artifacts": [
+    {
+      "path": "docs/evidence/p0/2026-11-04-case-mapping-review-draft-v1.1.md",
+      "sha256": "6b36ca46acf1739fe1dc68719e19f81dbc288839ee84774cd9bc8058a7052fe7",
+      "role": "50-row crosswalk with exact repository-file and existing test-symbol references; candidate mappings remain unadopted."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-04-p0-synthetic-oracle-test-drafts-v1.2.md",
+      "sha256": "bcd944178e4eb2bf7001d8f12cc6941fec15cab8819e5842f9151aa11d4c3bdb",
+      "role": "Exact predecessor oracle draft v1.2; preserved unchanged as history."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-04-test-mapping-draft-v1.1.md",
+      "sha256": "b388d5a0ff00c984d6e56adf5c2da1a519cd715c35da2f215d2603a74b5ffe57",
+      "role": "Exact predecessor test map v1.1; preserved unchanged as history."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-mcp-p0-semantic-drafts-v0.3.md",
+      "sha256": "98f80c5f1a0eeca50a71ab34f13a367ca77fa785e23ee0370a01cbf50b7cd0d8",
+      "role": "Eight synthetic MCP semantic candidates outside the frozen 50-row manifest."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-p0-semantics-quality-bar.md",
+      "sha256": "72c44fc9f6e9cfac7133c01e160a641924969385494213e954c539729edf8a47",
+      "role": "Owner-directed evidence and standards quality bar."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-03-owner-decisions-and-open-choices-v0.9.md",
+      "sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+      "role": "Settled owner choices and remaining owner actions; no new choices inferred."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-02-windows-isolation-component.md",
+      "sha256": "02f3085fa5e603948b87aa7d73880a33f557c10828acae757f884ac4a7474e39",
+      "role": "Component-only Windows same-user isolation evidence; explicitly not a P0 pass."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-01-requirement-index-adoption.md",
+      "sha256": "4338c9787d74651d691c0245a55907c113fd3f515a8ecb85808f97f74ab2e0e2",
+      "role": "Adoption record for the exact immutable v0.6 index digest."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-02-assertion-resolution-action-proof.md",
+      "sha256": "34b4b38ee59af961c1298fde2ce668776e5db581191a50182cb61e273a466aca",
+      "role": "Exact-action owner-resolution proof component and explicit production-qualification limits."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-04-active-p0-spec-mapping-audit-draft-v1.2.md",
+      "sha256": "7f19df1bd7eb2f2e0264e4bf1bbde4977169ea58ac4a3aa6d067b50b56b88532",
+      "role": "50-row active-spec crosswalk with verified section/bullet locators and unchanged A/P/G classifications."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-04-p0-engineering-reference-audit-v1.2.json",
+      "sha256": "0f32a7516d76aca44bd2f304cf82928ea815b57ae29c6ed4df5b1b367f8251ed",
+      "role": "Verifier-produced exact-reference counts and active-spec digests; engineering audit only, no adoption or qualification."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-04-owner-review-candidate-v1.2.json",
+      "sha256": "7b8bb9262bf2f82e2769049c4fe69ee30cfb87dc1c3d12df464db98039ea20c0",
+      "role": "Exact immediate predecessor candidate; all prior v1.2 artifacts and owner boundaries are preserved."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-03-owner-actions-after-mapping-audit.md",
+      "sha256": "555125fe8a71a2bd42f1d1c78002aa984aace02298948c05b43df407b45fe4bd",
+      "role": "Existing row-specific owner-action note; open or deferred choices remain unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-p0-row-oracle-test-matrix-v1.3.json",
+      "sha256": "0f8610e54ff0f3adb8abe560d427cd5e763ef14295d28198a4c4a7c31429cf58",
+      "role": "Exact predecessor v1.3 matrix; its former text discrepancy remains visible in predecessor history."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-owner-review-candidate-v1.3.json",
+      "sha256": "3682b3636aa371ac1047b9aa480c9a39d790b0e782bfb338bddf024370530411",
+      "role": "Exact predecessor v1.3 candidate; its open discrepancy and owner boundary are preserved."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-owner-review-packet-v1.3.md",
+      "sha256": "b8978c35c71051bfaaee254422d6f673140577afbb4c36157a66f9999c2577a5",
+      "role": "Exact predecessor v1.3 packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-p0-synthetic-oracle-test-drafts-v1.3.md",
+      "sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+      "role": "50-row synthetic oracle successor; APPROVAL-007 package aligned to the exact API-boundary test proposal."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-test-mapping-draft-v1.2.md",
+      "sha256": "6735321b66c78e1e9b73cc2da231889140a3348492f847b64566e9a4784136ff",
+      "role": "50-row proposed test-map successor; only APPROVAL-007 package/focus corrected."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-p0-approval-007-target-correction-v1.0.md",
+      "sha256": "09f2270d53d350e74e5396d29a176c54e9844c96f2964db98b2c4df5639d2bc7",
+      "role": "Concise explanation of the proposed package-target correction and preserved boundaries."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-p0-row-oracle-test-matrix-v1.4.json",
+      "sha256": "dc3d6de7d577e02f62c1a63df1f039b384369c426c15e57245730dfd7d9d5839",
+      "role": "Digest-bound 50-row successor matrix; draft only, not adopted or executed."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-owner-review-candidate-v1.4.json",
+      "sha256": "161a5806b3396fa42119b0491b4f4774b0649f4648ef8a64e3f26caa40999a4f",
+      "role": "Exact predecessor candidate v1.4; review history preserved."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-05-owner-review-packet-v1.4.md",
+      "sha256": "8b6dfc2cccf494cd53b8078acbf5363f1ba467e4678775b42817e3c6da5352a0",
+      "role": "Exact predecessor packet v1.4; review history preserved."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-gap-contracts-v1.0.json",
+      "sha256": "6b49e515f9819a4346358c2e253a33cd5d22f6ed64eeab7e4dfa6ac55c9df447",
+      "role": "Five G and twelve P proposed contracts, independent oracles, synthetic fixtures, and unregistered mappings."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+      "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929",
+      "role": "Digest-bound 50-row matrix with separate v1.5 gap overlay; draft only."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.5.json",
+      "sha256": "09fb25a059bc2611d3c10098fb326826d4c49a47b29fa18d84f1688ce7f70dbf",
+      "role": "Exact predecessor candidate v1.5; review history preserved."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.5.md",
+      "sha256": "9957d10cc7bcad2180abe5beda3e03a11b731c7868ad69b0c21cfff3bab3d3be",
+      "role": "Exact predecessor packet v1.5; review history preserved."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-row-mapping-preflight-v1.0.json",
+      "sha256": "b5ae17ec14a4968f345973ac9fc6625cab0654a8593823e516c252dec1e92618",
+      "role": "Machine-readable 50-row mapping/proof-boundary inventory; not an acceptance result."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.6.json",
+      "sha256": "0f723c390e4fc04868b64cdedcfaea7f1bad8a4eb085857e77cab7a4dd957c16",
+      "role": "Exact predecessor candidate v1.6; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.6.md",
+      "sha256": "7e56ea1753cac5f9dabedf2eb17a710d07d752e186082edbc3d01626c40d81ad",
+      "role": "Exact predecessor packet v1.6; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-executable-target-audit-v1.0.json",
+      "sha256": "ffe4d6cc7ebe3364c3d4e243dcd66c6b153377233f4c1bf1e8a859e41c074abe",
+      "role": "Target-by-target runner contract and implementation-state snapshot; not execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.7.json",
+      "sha256": "79630fb1685fe88c0b4bef0a8813d7485b31de12b942f5d6e6f4ef5fb2b03cb5",
+      "role": "Exact v1.7 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.7.md",
+      "sha256": "e179116852eb8c54804f162c176c2975c78aedc974f4f3a22aaeb2477211214b",
+      "role": "Exact v1.7 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.0.json",
+      "sha256": "b7b9ebbd7c3f32fe5bb1c10ccbbd1df7b246261837924c7a35c48e89ddc9b52b",
+      "role": "Four-row source-digest-bound references to existing synthetic behavior tests; not execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.8.json",
+      "sha256": "8246d5c065f0124a90fa5991ea6cbfe5ceb9c201f47c66694c55207575cdbca4",
+      "role": "Exact v1.8 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.8.md",
+      "sha256": "ce5e0784d25848f59b20e29d894dab80b3177d4e92aece3ab612ccf82e6f0890",
+      "role": "Exact v1.8 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.1.json",
+      "sha256": "3f9b77b5f637951de599e99e4892118cc165a45127d239da116764a2e03f6ec5",
+      "role": "One-row approved-anchor-only source mapping increment; not execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v1.9.json",
+      "sha256": "819313dbb9a91d9886776eaf3f2bc440b21feb9a875b6f41b506b9c6af49952f",
+      "role": "Exact v1.9 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v1.9.md",
+      "sha256": "a3eeefb1823cff58496721eca06110745a74cd2a40ba0de56f6002fc819ba08a",
+      "role": "Exact v1.9 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.1.json",
+      "sha256": "3f9b77b5f637951de599e99e4892118cc165a45127d239da116764a2e03f6ec5",
+      "role": "Exact v1.1 predecessor source-target overlay; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.2.json",
+      "sha256": "555d8e8470bfe17c55c329a2da639db7351f90fdc7d95e0e174877e6636d2a9d",
+      "role": "One-row approved-anchor-only reference to the joined synthetic behavior test; not execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.0.json",
+      "sha256": "4fb80d12ad910f23b7e0c920232982687089b94564805930e05c6810ed30a568",
+      "role": "Exact v2.0 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.0.md",
+      "sha256": "26903af4627eb1f6a466ca32ca9e228bc4f873317b53cd39a390c493a3a6d927",
+      "role": "Exact v2.0 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.2.json",
+      "sha256": "555d8e8470bfe17c55c329a2da639db7351f90fdc7d95e0e174877e6636d2a9d",
+      "role": "Exact v1.2 predecessor source-target overlay; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.3.json",
+      "sha256": "7975c25f92a9fd705500390a7ed725ea282eb657db3ebc01d7d3117cbca914be",
+      "role": "One-row R-015 source reference for P0-SOURCE-001; not execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.1.json",
+      "sha256": "e4c61137851c4c9ff3ae854335bc4ba037c492acd6e7556e85becf2457c20142",
+      "role": "Exact v2.1 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.1.md",
+      "sha256": "ab9de997fc32d7984f5d3dcee67e49b95c441462a30c19f254c5cb3b7619bc77",
+      "role": "Exact v2.1 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.3.json",
+      "sha256": "7975c25f92a9fd705500390a7ed725ea282eb657db3ebc01d7d3117cbca914be",
+      "role": "Exact v1.3 predecessor source-target overlay; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.4.json",
+      "sha256": "c36660040f3a3a659d66754bf6559ea2df4494751aa8fe9ad3bf9ca0cf13a01b",
+      "role": "R-015 partial-test audit plus unimplemented corruption/original-byte oracle contract; not execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.2.json",
+      "sha256": "23edbbf53c5531d3e404f690110a7bfd1eaab1b822d94bcd7d5941e585d0b5c9",
+      "role": "Exact v2.2 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.2.md",
+      "sha256": "b2f659a6cbeb3f2374949d9cef34e5bd95a8f8a9a3c6f71d51d1cdfaf682c6ab",
+      "role": "Exact v2.2 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.5.json",
+      "sha256": "480bbb04bf7ea2e260c22358129678fcbd2a51ac3c7bbc7b03f89e17d62d7cf5",
+      "role": "R-015-bound joined-byte store/API test references and explicit nonqualification boundary; not P0 execution evidence."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.3.json",
+      "sha256": "a95e0016d6559f565740281a53d44920b50911aa7801f32c89b5245fa816c697",
+      "role": "Exact v2.3 predecessor candidate; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.3.md",
+      "sha256": "9de9ea6a1e46d0e8800fb276a73e2e55a0ecdc3c86cbce09af6fd69bf29d56aa",
+      "role": "Exact v2.3 predecessor packet; preserved unchanged."
+    },
+    {
+      "path": "docs/evidence/p0/2026-11-07-p0-existing-test-target-overlay-v1.6.json",
+      "sha256": "a328c6e7e2b34f15afc18912c259b0dc0b8167f226a1ccd650060ccc3fe45844",
+      "role": "Current-source-bound partial retraction regression for P0-TEMPORAL-005; no anchor promotion or P0 qualification."
+    }
+  ],
+  "current_preflight": {
+    "path": "docs/evidence/p0/2026-11-03-p0-preflight-v1.0.json",
+    "sha256": "d70c79c2e555eca0198dbe518c382adb6772422549beb0119a0617e2d7b45a92",
+    "mapped_execution_ready": false,
+    "mapped_tests_executed": false,
+    "provider_calls_made": false,
+    "not_tested_rows": 50
+  },
+  "adoption_boundary": "Draft successor to v2.3. It binds the recorded synthetic API retraction regression to P0-TEMPORAL-005 as partial supporting behavior evidence only. The row has no direct approved anchor in the frozen matrix, and the regression does not independently read back the old source/assertion history required by the row oracle. No owner choices, adopted index, manifest, oracle, or matrix changed. All 50 rows remain NOT_TESTED; the exact P0 target is unregistered and was not run as part of this packet preparation.",
+  "supersedes_candidate_id": "bhg.p0-owner-review.v2.3",
+  "owner_review_boundary": {
+    "status": "OPEN_NOT_ADOPTED",
+    "p0_packet_adoption": "OPEN_OWNER_ACTION",
+    "model_oracle_adoption": "NOT_REVIEWED",
+    "settled_owner_choices": "PRESERVED_UNCHANGED",
+    "owner_choices_path": "docs/evidence/p0/2026-11-03-owner-decisions-and-open-choices-v0.9.md",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "model_oracle_corpus_path": "internal/modelqual/testdata/cases.json",
+    "model_oracle_corpus_sha256": "7d7f58dffd8843989a7c8bfc905d92cc68533d9c49d41700ea25b751c9a009d6",
+    "model_oracle_packet_path": "docs/evidence/model-evaluation/V3-ORACLE-REVIEW-PACKET.md",
+    "model_oracle_packet_sha256": "bcaed89d801bd7c97e32239e04f7a8f3b243524ab4593299cdffefd7485c8624"
+  },
+  "parent_candidate": {
+    "candidate_id": "bhg.p0-owner-review.v2.3",
+    "path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.3.json",
+    "sha256": "a95e0016d6559f565740281a53d44920b50911aa7801f32c89b5245fa816c697"
+  },
+  "reference_audit_binding": {
+    "path": "docs/evidence/p0/2026-11-04-p0-engineering-reference-audit-v1.2.json",
+    "sha256": "0f32a7516d76aca44bd2f304cf82928ea815b57ae29c6ed4df5b1b367f8251ed"
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929",
+    "row_count": 50,
+    "status": "draft_not_adopted"
+  },
+  "parent_packet": {
+    "path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.3.md",
+    "sha256": "9de9ea6a1e46d0e8800fb276a73e2e55a0ecdc3c86cbce09af6fd69bf29d56aa"
+  },
+  "reference_audit_scope": "Inherited reference audit preserves active-spec classifications only. The v1.5 overlay is separately bound to current spec digests; it claims no implementation qualification.",
+  "current_review_artifacts": {
+    "oracle": {
+      "path": "docs/evidence/p0/2026-11-05-p0-synthetic-oracle-test-drafts-v1.3.md",
+      "sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4"
+    },
+    "test_map": {
+      "path": "docs/evidence/p0/2026-11-05-test-mapping-draft-v1.2.md",
+      "sha256": "6735321b66c78e1e9b73cc2da231889140a3348492f847b64566e9a4784136ff"
+    },
+    "correction_note": {
+      "path": "docs/evidence/p0/2026-11-05-p0-approval-007-target-correction-v1.0.md",
+      "sha256": "09f2270d53d350e74e5396d29a176c54e9844c96f2964db98b2c4df5639d2bc7"
+    },
+    "matrix": {
+      "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+      "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+    },
+    "gap_contracts": {
+      "path": "docs/evidence/p0/2026-11-06-p0-gap-contracts-v1.0.json",
+      "sha256": "6b49e515f9819a4346358c2e253a33cd5d22f6ed64eeab7e4dfa6ac55c9df447"
+    },
+    "row_mapping_preflight": {
+      "path": "docs/evidence/p0/2026-11-06-p0-row-mapping-preflight-v1.0.json",
+      "sha256": "b5ae17ec14a4968f345973ac9fc6625cab0654a8593823e516c252dec1e92618"
+    },
+    "executable_target_audit": {
+      "path": "docs/evidence/p0/2026-11-06-p0-executable-target-audit-v1.0.json",
+      "sha256": "ffe4d6cc7ebe3364c3d4e243dcd66c6b153377233f4c1bf1e8a859e41c074abe"
+    }
+  },
+  "source_text_corrections": [
+    {
+      "case_id": "P0-APPROVAL-007",
+      "previous_oracle_package": "./internal/execution",
+      "previous_test_map_package": "./internal/execution",
+      "corrected_oracle_package": "./internal/experience/api",
+      "corrected_test_map_package": "./internal/experience/api",
+      "rationale": "The proposed case sends malformed authority JSON through the exact approval endpoint and compares trusted persisted state; the endpoint boundary is in internal/experience/api. The generic strictjson tests remain adjacent component evidence only.",
+      "status": "PROPOSED_UNADOPTED_ENGINEERING_CORRECTION"
+    }
+  ],
+  "row_mapping_preflight": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-mapping-preflight-v1.0.json",
+    "sha256": "b5ae17ec14a4968f345973ac9fc6625cab0654a8593823e516c252dec1e92618",
+    "row_count": 50,
+    "mapped_count": 50,
+    "status": "draft_not_adopted"
+  },
+  "current_owner_action": {
+    "action_id": "ADOPT-P0-V2.4",
+    "state": "OPEN_OWNER_ACTION",
+    "required_before": "Register or run any mapped P0 case.",
+    "exact_digest_location": "docs/evidence/p0/2026-11-07-owner-review-packet-v2.4.md"
+  },
+  "executable_target_audit": {
+    "path": "docs/evidence/p0/2026-11-06-p0-executable-target-audit-v1.0.json",
+    "sha256": "ffe4d6cc7ebe3364c3d4e243dcd66c6b153377233f4c1bf1e8a859e41c074abe",
+    "target_count": 59,
+    "status": "draft_not_adopted"
+  },
+  "source_verified_test_mapping": {
+    "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.0.json",
+    "sha256": "b7b9ebbd7c3f32fe5bb1c10ccbbd1df7b246261837924c7a35c48e89ddc9b52b",
+    "source_snapshot_commit": "1bb4eaaf2d12b041e57467ddb201145ff6a0c145",
+    "selected_rows": 4,
+    "existing_test_targets": 11,
+    "status": "draft_not_adopted"
+  },
+  "source_verified_test_mapping_increment": {
+    "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.1.json",
+    "sha256": "3f9b77b5f637951de599e99e4892118cc165a45127d239da116764a2e03f6ec5",
+    "source_snapshot_commit": "cdb2709619077a7b55e733a4c4d183dd66c82b9c",
+    "selected_rows": 1,
+    "existing_test_targets": 4,
+    "status": "draft_not_adopted",
+    "approved_anchor_ids_only": [
+      "R-015"
+    ]
+  },
+  "source_verified_test_mapping_increment_v1_2": {
+    "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.2.json",
+    "sha256": "555d8e8470bfe17c55c329a2da639db7351f90fdc7d95e0e174877e6636d2a9d",
+    "source_snapshot_commit": "8eefb5d6ea732da6db943bc90f483ae7109d6660",
+    "selected_rows": 1,
+    "existing_test_targets": 1,
+    "status": "draft_not_adopted",
+    "approved_anchor_ids_only": [
+      "R-015"
+    ]
+  },
+  "source_verified_test_mapping_increment_v1_3": {
+    "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.3.json",
+    "sha256": "7975c25f92a9fd705500390a7ed725ea282eb657db3ebc01d7d3117cbca914be",
+    "source_snapshot_commit": "6d0260758c816bf534ad685c53d017ff4f843170",
+    "selected_rows": 1,
+    "existing_test_targets": 1,
+    "status": "draft_not_adopted",
+    "approved_anchor_ids_only": [
+      "R-015"
+    ]
+  },
+  "source_verified_test_mapping_increment_v1_4": {
+    "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.4.json",
+    "sha256": "c36660040f3a3a659d66754bf6559ea2df4494751aa8fe9ad3bf9ca0cf13a01b",
+    "source_snapshot_commit": "85c6bcf7ddfb88ca9cbf379177d4e2bbe50e95a7",
+    "selected_rows": 1,
+    "related_partial_tests": 1,
+    "unimplemented_test_drafts": 1,
+    "status": "draft_not_adopted",
+    "approved_anchor_ids_only": [
+      "R-015"
+    ]
+  },
+  "source_verified_test_mapping_increment_v1_5": {
+    "path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.5.json",
+    "sha256": "480bbb04bf7ea2e260c22358129678fcbd2a51ac3c7bbc7b03f89e17d62d7cf5",
+    "source_snapshot_commit": "22dd50910b2b80fa3420cfff3cdd7dec58425ab0",
+    "selected_rows": 1,
+    "candidate_behavior_tests": 2,
+    "related_partial_tests": 3,
+    "status": "draft_not_adopted",
+    "approved_anchor_ids_only": [
+      "R-015"
+    ]
+  },
+  "source_verified_test_mapping_increment_v1_6": {
+    "path": "docs/evidence/p0/2026-11-07-p0-existing-test-target-overlay-v1.6.json",
+    "sha256": "a328c6e7e2b34f15afc18912c259b0dc0b8167f226a1ccd650060ccc3fe45844",
+    "source_snapshot_commit": "47069716eb181bf8fef13b21814a84ca719855d0",
+    "selected_rows": 1,
+    "existing_supporting_tests": 1,
+    "complete_row_oracles": 0,
+    "status": "draft_not_adopted",
+    "approved_anchor_ids_only": []
+  }
+}

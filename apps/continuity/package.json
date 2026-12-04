@@ -1,0 +1,23 @@
+{
+  "name": "@bhg/continuity",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort",
+    "test": "node --experimental-strip-types --test --test-concurrency=1",
+    "test:routes": "node --experimental-strip-types --test src/continuity-route.test.mjs",
+    "test:packet": "node --experimental-strip-types --test src/continuity-packet.test.mjs",
+    "test:temporal": "node --experimental-strip-types --test src/continuity-temporal.test.mjs",
+    "test:workbench": "node --experimental-strip-types --test src/continuity-workbench-ui.test.mjs",
+    "test:storage": "node --experimental-strip-types --test src/storage-workspace-panel.test.mjs",
+    "test:synthetic-preview": "node --test src/ContinuitySyntheticPreview.test.mjs",
+    "test:connections": "node --test src/connections-workspace-ui.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

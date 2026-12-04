@@ -1,0 +1,120 @@
+{
+  "schema_version": "bhg.p0-existing-test-target-overlay.v1",
+  "overlay_id": "bhg.p0-existing-test-target-overlay.v1.5",
+  "status": "draft_not_adopted",
+  "predecessor": {
+    "candidate_id": "bhg.p0-owner-review.v2.2",
+    "candidate_path": "docs/evidence/p0/2026-11-06-owner-review-candidate-v2.2.json",
+    "candidate_sha256": "23edbbf53c5531d3e404f690110a7bfd1eaab1b822d94bcd7d5941e585d0b5c9",
+    "packet_path": "docs/evidence/p0/2026-11-06-owner-review-packet-v2.2.md",
+    "packet_sha256": "b2f659a6cbeb3f2374949d9cef34e5bd95a8f8a9a3c6f71d51d1cdfaf682c6ab",
+    "prior_overlay_path": "docs/evidence/p0/2026-11-06-p0-existing-test-target-overlay-v1.4.json",
+    "prior_overlay_sha256": "c36660040f3a3a659d66754bf6559ea2df4494751aa8fe9ad3bf9ca0cf13a01b",
+    "prior_overlay_id": "bhg.p0-existing-test-target-overlay.v1.4"
+  },
+  "source_snapshot": {
+    "commit": "22dd50910b2b80fa3420cfff3cdd7dec58425ab0",
+    "description": "Pinned source audit for synthetic store and API byte-binding tests; focused engineering tests passed but no mapped P0 case was registered or run."
+  },
+  "row_oracle_test_matrix": {
+    "path": "docs/evidence/p0/2026-11-06-p0-row-oracle-test-matrix-v1.5.json",
+    "sha256": "30b739922bbfc5015177abc007b0954720b83139531e5f3131f64bb6eebdf929"
+  },
+  "protected_baseline": {
+    "requirement_index_sha256": "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788",
+    "manifest_sha256": "adbcf4ae7e6e849e9edd2badf98880f471d5605db08b53aaf637d04c97a36f3d",
+    "oracle_draft_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4",
+    "owner_choices_sha256": "9e573091d205ce308c4a7eef0921d7dcf1ecaa4952b4304d2d2832f1ca6fd6ce",
+    "manifest_case_states": {
+      "NOT_TESTED": 50
+    }
+  },
+  "coverage": {
+    "selected_rows": 1,
+    "candidate_behavior_tests": 2,
+    "existing_exact_oracles": 0,
+    "related_partial_tests": 3,
+    "unimplemented_acceptance_test_drafts": 0,
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "mapped_tests_executed": false,
+    "targets_registered": 0
+  },
+  "execution_boundary": {
+    "mapped_suite_executed": false,
+    "provider_calls_made": false,
+    "dispatch_enabled": false,
+    "case_statuses": {
+      "NOT_TESTED": 50
+    }
+  },
+  "row": {
+    "case_id": "P0-SOURCE-001",
+    "requirement": "Corrupted source bytes",
+    "classification": "A",
+    "approved_anchor_ids": [
+      "R-015"
+    ],
+    "oracle_binding": {
+      "oracle_id": "TD-SOURCE-001",
+      "oracle_sha256": "e72635251ff096cbc3db0621f2a241f5aca7efef3d441d053cdff986a17be2c4"
+    },
+    "predecessor_partial_test_audit": {
+      "package": "./internal/evidence",
+      "source_file": "internal/evidence/store_test.go",
+      "symbol": "TestImportFromEventBodyPreservesOriginAndIsIdempotent",
+      "role": "related_partial_origin-conflict-and-readback-evidence",
+      "supports": "The test reads back the original event body and expects a changed body under the same event identity and payload digest to return ErrSourceOriginConflict.",
+      "limit": "It does not independently compute the original and altered byte-array digests, assert byte-for-byte original readback after the rejected altered replay, or model preservation of separately supplied producer-original bytes.",
+      "source_sha256": "eae436aedf3ac3c9068dc55a5a68af0131ac991bfb2111ab36bb47a7e8748654",
+      "symbol_line": 50,
+      "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE"
+    },
+    "joined_byte_behavior_tests": [
+      {
+        "package": "./internal/evidence",
+        "source_file": "internal/evidence/store_event_source_assertion_join_test.go",
+        "symbol": "TestExpectedEventSourceDigestMismatchPreservesAcceptedAssertionHistory",
+        "role": "direct expected-source-digest store boundary",
+        "supports": "The synthetic store test independently hashes original and altered byte arrays, imports the original, binds an accepted assertion to its digest/span, submits altered bytes with the original expected digest, and verifies rejection leaves source bytes and accepted history unchanged.",
+        "limit": "This uses the session in-memory Evidence store; it is not durable restart, installed-product, or adopted P0 acceptance evidence.",
+        "focused_command": "go test ./internal/evidence -run 'TestExpectedEventSourceDigestMismatchPreservesAcceptedAssertionHistory|TestEventBodyImportWithExpectedSourceSHA256RejectsAlteredReplayWithoutMutation' -count=1",
+        "focused_result": "PASS",
+        "source_sha256": "aca0dc3f7a4bfe919d0eb58af88be207e397e8872cd4c3b72a6b3884bfd25c96",
+        "symbol_line": 13,
+        "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE"
+      },
+      {
+        "package": "./internal/experience/api",
+        "source_file": "internal/experience/api/event_evidence_join_bytes_api_test.go",
+        "symbol": "TestEventEvidenceImportRejectsCallerBytesWithoutChangingAcceptedHistory",
+        "role": "HTTP event-to-Evidence joined-byte boundary",
+        "supports": "The API test imports one server-retained synthetic event, accepts an exact span-bound assertion, rejects an unknown caller body field and a digest for altered bytes, verifies source bytes/digest/assertion history stay unchanged, then verifies exact replay is idempotent.",
+        "limit": "This uses the in-memory event queue and Evidence store; it does not prove protected durable source storage or full packaged-product behavior.",
+        "focused_command": "go test ./internal/experience/api -run '^TestEventEvidenceImportRejectsCallerBytesWithoutChangingAcceptedHistory$' -count=1",
+        "focused_result": "PASS",
+        "source_sha256": "f139f8d82f1235d983558568628893ea8650f1abacaad42418872bc21186c86f",
+        "symbol_line": 18,
+        "source_presence": "EXACT_TEST_SYMBOL_PRESENT_IN_PINNED_SOURCE"
+      }
+    ],
+    "mapped_p0_target": {
+      "target_id": "P0-SOURCE-001:joined-byte-source-import:proposed-existing-tests",
+      "registration_state": "PROPOSED_UNREGISTERED",
+      "execution_state": "NOT_RUN_AS_MAPPED_P0",
+      "target_symbols": [
+        "TestExpectedEventSourceDigestMismatchPreservesAcceptedAssertionHistory",
+        "TestEventEvidenceImportRejectsCallerBytesWithoutChangingAcceptedHistory"
+      ],
+      "source_snapshot_commit": "22dd50910b2b80fa3420cfff3cdd7dec58425ab0",
+      "approved_anchor_ids_only": [
+        "R-015"
+      ]
+    },
+    "existing_exact_oracle_found": false,
+    "remaining_acceptance_gap": "The focused tests implement and exercise joined-byte protections in the session in-memory event and Evidence stores, but the candidate P0 mapping is not adopted or registered and the 50-case suite has not run. They do not establish protected durable source bytes across installed-service restart or provide packaged owner acceptance. A separate product-storage/restart acceptance boundary remains open.",
+    "owner_choice_state": "INHERITED_UNCHANGED"
+  },
+  "exclusion_note": "The direct-store and HTTP tests are engineering evidence for the joined-byte behavior, not a P0 acceptance result. No P0 row state, matrix, oracle, or owner choice changes; P0-SOURCE-001 remains NOT_TESTED."
+}

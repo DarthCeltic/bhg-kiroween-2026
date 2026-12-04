@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">BHG harvest table</title>
+  <desc id="desc">Three linked grain stems gather over a shared bowl and a simple table line.</desc>
+  <rect x="14" y="14" width="228" height="228" rx="28" fill="#130f0c" stroke="#8b6748" stroke-width="2" />
+  <path d="M68 149c1-38 8-67 24-93m36 94V45m36 105c-1-38-8-67-24-93" fill="none" stroke="#a8b991" stroke-width="4" stroke-linecap="round" />
+  <g fill="#e6a66c" stroke="#ffca8b" stroke-width="1.5">
+    <ellipse cx="83" cy="76" rx="7" ry="13" transform="rotate(-34 83 76)" />
+    <ellipse cx="105" cy="69" rx="7" ry="13" transform="rotate(30 105 69)" />
+    <ellipse cx="95" cy="94" rx="7" ry="13" transform="rotate(-31 95 94)" />
+    <ellipse cx="120" cy="58" rx="7" ry="13" transform="rotate(-18 120 58)" />
+    <ellipse cx="137" cy="58" rx="7" ry="13" transform="rotate(18 137 58)" />
+    <ellipse cx="128" cy="84" rx="7" ry="13" />
+    <ellipse cx="151" cy="69" rx="7" ry="13" transform="rotate(-30 151 69)" />
+    <ellipse cx="173" cy="76" rx="7" ry="13" transform="rotate(34 173 76)" />
+    <ellipse cx="161" cy="94" rx="7" ry="13" transform="rotate(31 161 94)" />
+  </g>
+  <path d="M61 145h134l-12 48q-55 31-110 0z" fill="#34493e" stroke="#e6a66c" stroke-width="4" stroke-linejoin="round" />
+  <path d="M78 158h100m-89 13h78" fill="none" stroke="#ffca8b" stroke-width="3" stroke-linecap="round" />
+  <circle cx="128" cy="181" r="5" fill="#e8d8c7" />
+  <path d="M76 218h104" fill="none" stroke="#e6a66c" stroke-width="4" stroke-linecap="round" />
+  <circle cx="91" cy="218" r="4" fill="#a8b991" />
+  <circle cx="165" cy="218" r="4" fill="#a8b991" />
+</svg>
