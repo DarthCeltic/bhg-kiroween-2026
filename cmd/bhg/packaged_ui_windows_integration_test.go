@@ -213,7 +213,7 @@ func TestInstalledPackagedUIUsesVerifiedBrokerPipe(t *testing.T) {
 	report.CookieBridgeReadMethod, report.CookieBridgeReadPath,
 		report.WorkbenchBundleReadMethod, report.WorkbenchBundleReadPath = requestLines.Snapshot()
 	if report.Error != "" {
-		t.Fatalf("packaged UI acceptance failed: report=%+v", report)
+		t.Fatalf("packaged UI acceptance failed: report=%+v incomplete_bridge_requests=%s", report, packagedUIIncompleteBridgeRequests(reportBytes))
 	}
 	if report.Origin != api.PackagedUIOrigin || report.Path != "/commitments/" || report.View != "workbench" || !report.UIRoot || !report.LogoLoaded ||
 		(!strings.HasPrefix(report.LogoSrc, api.PackagedUIOrigin+"/commitments/assets/") && report.LogoSrc != "inline-bhg-mark-svg") || report.Theme == "" || report.SecurityStatus != http.StatusOK {
@@ -432,4 +432,26 @@ func TestWaitForPackagedUIReportWaitsForCompleteJSON(t *testing.T) {
 	if string(report) != `{"complete":true}` {
 		t.Fatalf("acceptance report = %q, want complete JSON", report)
 	}
+}
+
+// packagedUIIncompleteBridgeRequests returns the app host's per-request bridge diagnostics that did
+// not complete, so a failed acceptance run shows the stage and HTTP error of the failing request.
+func packagedUIIncompleteBridgeRequests(reportBytes []byte) string {
+	var raw struct {
+		Diagnostics []map[string]any `json:"bridgeRequestDiagnostics"`
+	}
+	if err := json.Unmarshal(reportBytes, &raw); err != nil {
+		return fmt.Sprintf("unreadable: %v", err)
+	}
+	incomplete := make([]map[string]any, 0, len(raw.Diagnostics))
+	for _, diagnostic := range raw.Diagnostics {
+		if diagnostic["stage"] != "completed" {
+			incomplete = append(incomplete, diagnostic)
+		}
+	}
+	encoded, err := json.Marshal(incomplete)
+	if err != nil {
+		return fmt.Sprintf("unencodable: %v", err)
+	}
+	return string(encoded)
 }
