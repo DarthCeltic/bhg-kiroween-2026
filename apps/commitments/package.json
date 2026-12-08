@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "test": "node --experimental-strip-types --test --test-concurrency=1",
+    "test": "node --import ./node-test-setup.mjs --experimental-strip-types --test --test-concurrency=1",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
   },
   "dependencies": {

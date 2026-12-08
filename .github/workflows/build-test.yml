@@ -33,6 +33,7 @@ jobs:
           cache: true
 
       - name: Install UCRT64 SQLCipher build dependencies
+        id: msys2
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
         with:
@@ -103,10 +104,14 @@ jobs:
       - name: Select SQLCipher prefix for product MSIX builds
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          # setup-msys2 installs a fresh MSYS2 under the runner temp directory, not C:\msys64.
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           $ErrorActionPreference = 'Stop'
           "BHG_SQLCIPHER_PREFIX=$env:RUNNER_TEMP\bhg-sqlcipher-prefix" | Add-Content -LiteralPath $env:GITHUB_ENV
-          'BHG_SQLCIPHER_UCRT64_ROOT=C:\msys64\ucrt64' | Add-Content -LiteralPath $env:GITHUB_ENV
+          if ([string]::IsNullOrWhiteSpace($env:MSYS2_LOCATION)) { throw 'setup-msys2 did not report its install location.' }
+          "BHG_SQLCIPHER_UCRT64_ROOT=$(Join-Path $env:MSYS2_LOCATION 'ucrt64')" | Add-Content -LiteralPath $env:GITHUB_ENV
           "BHG_SQLCIPHER_SOURCE=$env:RUNNER_TEMP\bhg-sqlcipher-v420-source" | Add-Content -LiteralPath $env:GITHUB_ENV
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -247,10 +252,6 @@ jobs:
         run: npm ci
 
       - name: Test Commitments UI behavior
-        # Known hosted-runner failures: about 15-30 mounted async approval/recovery and two Calendar-attendance tests
-        # also fail in the private source's CI at the same revision. Judge-case and Calendar-disconnect tests pass.
-        # Failures are reported without blocking the Continuity tests and the embedded-app build.
-        continue-on-error: true
         run: npm test --workspace @bhg/commitments
 
       - name: Test Continuity UI behavior
