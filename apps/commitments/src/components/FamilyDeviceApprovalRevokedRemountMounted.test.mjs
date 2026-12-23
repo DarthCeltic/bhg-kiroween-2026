@@ -114,7 +114,7 @@ function mountedPanel(overview, fetcher) {
         const pending = effects;
         effects = [];
         for (const effect of pending) effect();
-        for (let tick = 0; tick < 8; tick += 1) await new Promise((done) => setImmediate(done));
+        for (let tick = 0; tick < 8; tick += 1) await new Promise((done) => setTimeout(done, 1));
       }
       return host.render();
     },
