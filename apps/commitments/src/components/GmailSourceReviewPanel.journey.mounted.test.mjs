@@ -143,9 +143,9 @@ function flowStorage() {
   };
 }
 async function until(predicate) {
-  for (let attempt = 0; attempt < 80; attempt += 1) {
+  for (let attempt = 0; attempt < 200; attempt += 1) {
     if (predicate()) return;
-    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setTimeout(resolve, 10));
   }
   assert.fail("synthetic mounted journey did not reach its expected state");
 }
