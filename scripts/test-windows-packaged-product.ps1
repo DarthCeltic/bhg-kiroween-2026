@@ -533,7 +533,7 @@ function Assert-PackagedSmoke {
         throw "$Label did not render the packaged BHG Workbench and logo through its application origin."
     }
     if ($Report.securityStatus -ne 200 -or $Report.healthStatus -ne 200 -or $Report.runtimeMode -ne 'windows-separate-service-unqualified') {
-        throw "$Label did not receive the service security and health responses through the installed broker."
+        throw "$Label did not receive the service security and health responses through the installed broker. security=$($Report.securityStatus); health=$($Report.healthStatus); runtime=$($Report.runtimeMode); requests=$($Report.apiRequests | ConvertTo-Json -Depth 4 -Compress)"
     }
     if ($Report.ownerVerificationStatus -ne 200 -or $Report.ownerVerificationAvailable -ne $true -or
         $Report.ownerCredentialEnrolled -ne $true -or
