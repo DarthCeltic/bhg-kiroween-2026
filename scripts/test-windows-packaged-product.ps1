@@ -941,7 +941,15 @@ function Invoke-PackagedSmoke {
             $journey.replay_fixture_retained -ne $true -or
             $report.ownerAcceptanceAuthenticator -ne 'synthetic WebView2 CDP virtual authenticator' -or
             $report.physicalOwnerPresence -ne $false) {
-            throw "The initial packaged UI did not complete the bounded synthetic source-linked Passport journey: $($journey | ConvertTo-Json -Depth 8 -Compress)"
+            $failureDetail = [ordered]@{
+                stage = $report.failureStage
+                error = $report.error
+                failure = $report.failureError
+                message = $report.failureMessage
+                bridge = $report.bridgeFailure
+                journey = $journey
+            } | ConvertTo-Json -Depth 8 -Compress
+            throw "The initial packaged UI did not complete the bounded synthetic source-linked Passport journey: $($failureDetail.Substring(0, [Math]::Min(4096, $failureDetail.Length)))"
         }
         $result.synthetic_owner_journey_completed = $true
         $result.synthetic_passport_journey_completed = $true
