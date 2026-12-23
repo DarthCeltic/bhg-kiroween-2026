@@ -117,7 +117,7 @@ function createHost(initialSource) {
   };
   return host;
 }
-async function flush() { for (let index = 0; index < 8; index += 1) await new Promise((resolve) => setImmediate(resolve)); }
+async function flush() { for (let index = 0; index < 8; index += 1) await new Promise((resolve) => setTimeout(resolve, 1)); }
 async function until(predicate, attempts = 100) {
   for (let index = 0; index < attempts; index += 1) {
     if (predicate()) return;
