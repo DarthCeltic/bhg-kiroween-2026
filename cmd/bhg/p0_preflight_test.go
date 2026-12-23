@@ -32,9 +32,30 @@ func TestP0PreflightReportsBlockersWithoutRunningOrChangingAcceptanceCases(t *te
 		report.MappedTestsExecuted || report.ProviderCallsMade || report.ReadyForMappedTestExecution {
 		t.Fatalf("preflight report mode/readiness/boundaries = %#v", report)
 	}
-	if report.RequirementIndexStatus != "record_verified" || !report.RequirementIndexRecordVerified ||
-		report.RequirementIndexVersion != "v0.6" || report.RequirementIndexSHA256 != "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788" {
-		t.Fatalf("requirement-index adoption evidence = status %q, verified %t, version %q, hash %q; want the adopted v0.6 record", report.RequirementIndexStatus, report.RequirementIndexRecordVerified, report.RequirementIndexVersion, report.RequirementIndexSHA256)
+	const adoptedHash = "9aaf183845c2adb636d2912867c3e7b81240a60c621528e5c63024a2dea54788"
+	const publicSnapshotHash = "cf3034814be9203e3a356cada2ff4581858b2417d6da88c10a67fd6e93d07576"
+	indexBytes, err := os.ReadFile(filepath.Join("..", "..", "docs", "evidence", "p0", "bhg-requirement-index-v0.6-2026-10-19.md"))
+	if err != nil {
+		t.Fatalf("read requirement index: %v", err)
+	}
+	indexDigest := sha256.Sum256(indexBytes)
+	indexHash := hex.EncodeToString(indexDigest[:])
+	if report.RequirementIndexVersion != "v0.6" || report.RequirementIndexSHA256 != adoptedHash {
+		t.Fatalf("unexpected requirement-index adoption: %#v", report)
+	}
+	switch indexHash {
+	case adoptedHash:
+		if report.RequirementIndexStatus != "record_verified" || !report.RequirementIndexRecordVerified {
+			t.Fatalf("adopted requirement index was not verified: %#v", report)
+		}
+	case publicSnapshotHash:
+		// The sanitized public release does not contain the original adopted
+		// bytes. Its historical adoption must remain unverified and blocked.
+		if report.RequirementIndexStatus != "invalid" || report.RequirementIndexRecordVerified || report.ReadyForMappedTestExecution {
+			t.Fatalf("sanitized requirement index was not blocked: %#v", report)
+		}
+	default:
+		t.Fatalf("unexpected requirement-index digest %q", indexHash)
 	}
 	if !strings.Contains(report.ScopeNote, "approved P0 anchor") || !strings.Contains(report.ScopeNote, "cannot authenticate the author") || !strings.Contains(report.ScopeNote, "executes zero mapped tests") || !strings.Contains(report.ScopeNote, "does not change manifest statuses") {
 		t.Fatalf("preflight scope note = %q, want explicit no-execution/no-mutation boundary", report.ScopeNote)

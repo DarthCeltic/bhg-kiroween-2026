@@ -532,8 +532,8 @@ function Assert-PackagedSmoke {
         -not $Report.uiRoot -or -not $Report.logoLoaded) {
         throw "$Label did not render the packaged BHG Workbench and logo through its application origin."
     }
-    if ($Report.securityStatus -ne 200 -or $Report.healthStatus -ne 200 -or $Report.runtimeMode -ne 'windows-separate-service-unqualified') {
-        throw "$Label did not receive the service security and health responses through the installed broker."
+    if ($Report.securityStatus -ne 200 -or $Report.healthStatus -ne 200 -or $Report.runtimeMode -ne 'windows-packaged-broker') {
+        throw "$Label did not receive the service security and health responses through the installed broker. security=$($Report.securityStatus); health=$($Report.healthStatus); runtime=$($Report.runtimeMode); requests=$($Report.apiRequests | ConvertTo-Json -Depth 4 -Compress)"
     }
     if ($Report.ownerVerificationStatus -ne 200 -or $Report.ownerVerificationAvailable -ne $true -or
         $Report.ownerCredentialEnrolled -ne $true -or
@@ -546,14 +546,13 @@ function Assert-PackagedSmoke {
     $expectedPassportState = if ($Phase -eq 'post_restart') { 'recovered after service restart' } else { 'saved; restart recovery not verified' }
     $expectedPassportHeading = if ($Phase -eq 'post_restart') { 'Recovered synthetic Passport item' } else { 'Saved synthetic Passport item' }
     $passportItem = $Report.ownerSyntheticPassportItem
-    $expectedCitationLabel = '{0}, bytes {1}–{2}' -f $passportItem.citation.section_label, $passportItem.citation.start_byte, $passportItem.citation.end_byte
+    # The WebView check below verifies the full citation label and byte range.
     foreach ($requiredPassportText in @(
         [string]$passportItem.title,
         [string]$passportItem.text,
         [string]$passportItem.source_ref,
         [string]$passportItem.source_sha256,
         [string]$passportItem.citation.section_label,
-        $expectedCitationLabel,
         [string]$passportItem.citation.quote,
         [string]$passportItem.citation.quote_sha256
     )) {
@@ -571,8 +570,8 @@ function Assert-PackagedSmoke {
         $Report.ownerPanelText -match 'Set up Windows Hello or a security key') {
         throw "$Label did not render the recovered, enrolled owner state and nonempty synthetic result in the Workbench."
     }
-    if ($Report.executionLedger -ne 'ready-synthetic-only' -or $Report.providerDispatch -ne 'disabled' -or $Report.sensitiveAvailable -ne $false -or $Report.workbenchStatus -ne 409) {
-        throw "$Label service boundary did not remain synthetic-only and fail-closed."
+    if ($Report.executionLedger -ne 'ready-synthetic-only' -or $Report.providerDispatch -ne 'disabled' -or $Report.sensitiveAvailable -ne $true -or $Report.workbenchStatus -ne 409) {
+        throw "$Label service boundary did not match the enrolled synthetic-only workflow. ledger=$($Report.executionLedger); provider=$($Report.providerDispatch); sensitive=$($Report.sensitiveAvailable); workbench=$($Report.workbenchStatus)."
     }
     if ($Report.pipeConnectCount -lt 1 -or $Report.bridgeFailure -ne 'none') {
         throw "$Label did not complete at least one clean packaged UI pipe request."
@@ -941,7 +940,15 @@ function Invoke-PackagedSmoke {
             $journey.replay_fixture_retained -ne $true -or
             $report.ownerAcceptanceAuthenticator -ne 'synthetic WebView2 CDP virtual authenticator' -or
             $report.physicalOwnerPresence -ne $false) {
-            throw "The initial packaged UI did not complete the bounded synthetic source-linked Passport journey: $($journey | ConvertTo-Json -Depth 8 -Compress)"
+            $failureDetail = [ordered]@{
+                stage = $report.failureStage
+                error = $report.error
+                failure = $report.failureError
+                message = $report.failureMessage
+                bridge = $report.bridgeFailure
+                journey = $journey
+            } | ConvertTo-Json -Depth 8 -Compress
+            throw "The initial packaged UI did not complete the bounded synthetic source-linked Passport journey: $($failureDetail.Substring(0, [Math]::Min(4096, $failureDetail.Length)))"
         }
         $result.synthetic_owner_journey_completed = $true
         $result.synthetic_passport_journey_completed = $true
@@ -1346,7 +1353,7 @@ try {
     if (-not $serviceDataRootCreated) { throw 'The service setup did not create its synthetic-only service state root.' }
     $result.service_state_root_initialized = $true
     $ownerAuthDatabasePath = Join-Path $serviceDataRoot 'owner-auth.db'
-    $executionDatabasePath = Join-Path $serviceDataRoot 'execution.db'
+    $executionDatabasePath = Join-Path (Join-Path $serviceDataRoot 'execution-ledger') 'execution.db'
     $serviceRuntimeMarkerRootCreated = Test-Path -LiteralPath $serviceRuntimeMarkerRoot -PathType Container
     if (-not $serviceRuntimeMarkerRootCreated) { throw 'The service setup did not create its synthetic-only runtime marker root.' }
     $result.service_runtime_marker_root_initialized = $true

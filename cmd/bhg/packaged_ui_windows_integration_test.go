@@ -213,7 +213,12 @@ func TestInstalledPackagedUIUsesVerifiedBrokerPipe(t *testing.T) {
 	report.CookieBridgeReadMethod, report.CookieBridgeReadPath,
 		report.WorkbenchBundleReadMethod, report.WorkbenchBundleReadPath = requestLines.Snapshot()
 	if report.Error != "" {
-		t.Fatalf("packaged UI acceptance failed: report=%+v", report)
+		select {
+		case serveErr := <-serveResult:
+			t.Fatalf("packaged UI acceptance failed: pipe server stopped: %v; report=%+v", serveErr, report)
+		default:
+			t.Fatalf("packaged UI acceptance failed: report=%+v", report)
+		}
 	}
 	if report.Origin != api.PackagedUIOrigin || report.Path != "/commitments/" || report.View != "workbench" || !report.UIRoot || !report.LogoLoaded ||
 		(!strings.HasPrefix(report.LogoSrc, api.PackagedUIOrigin+"/commitments/assets/") && report.LogoSrc != "inline-bhg-mark-svg") || report.Theme == "" || report.SecurityStatus != http.StatusOK {

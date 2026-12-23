@@ -32,6 +32,10 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Integrate the real BHG handler with the registered AppContainer pipe
+        if: runner.os == 'Windows'
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-windows-isolation-package.ps1
+
       - name: Install UCRT64 SQLCipher build dependencies
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
@@ -42,9 +46,33 @@ jobs:
           install: >-
             base-devel
             git
+            perl
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-openssl
             mingw-w64-ucrt-x86_64-tcl
+
+      - name: Build pinned OpenSSL 3 for SQLCipher
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          runner_temp="$(cygpath -u "$RUNNER_TEMP")"
+          openssl_prefix="$runner_temp/bhg-openssl-3.5.10"
+          cd "$runner_temp"
+          curl --fail --location --retry 3 -o openssl-3.5.10.tar.gz \
+            https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+          echo '809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03  openssl-3.5.10.tar.gz' | sha256sum -c -
+          tar -xzf openssl-3.5.10.tar.gz
+          cd openssl-3.5.10
+          /usr/bin/perl Configure mingw64 shared no-tests --prefix="$openssl_prefix" --libdir=lib
+          make -j2
+          make install_sw
+          test -s "$openssl_prefix/bin/libcrypto-3-x64.dll"
+          test -s "$openssl_prefix/lib/libcrypto.dll.a"
+          cp -f "$openssl_prefix/bin/libcrypto-3-x64.dll" /ucrt64/bin/
+          cp -f "$openssl_prefix/lib/libcrypto.dll.a" /ucrt64/lib/
+          cp -a "$openssl_prefix/include/openssl/." /ucrt64/include/openssl/
+          "$openssl_prefix/bin/openssl.exe" version
 
       - name: Verify pinned SQLCipher 4.20.0 source
         if: runner.os == 'Windows'
@@ -94,11 +122,12 @@ jobs:
           test -s "$prefix/lib/libsqlite3.a"
           test -s "$prefix/include/sqlite3.h"
           gcc --version | head -n 1 | tee "$report_dir/gcc-version.txt"
-          openssl version | tee "$report_dir/openssl-version.txt"
+          "$runner_temp/bhg-openssl-3.5.10/bin/openssl.exe" version | tee "$report_dir/openssl-version.txt"
           sha256sum "$prefix/lib/libsqlite3.a" | tee "$report_dir/sqlcipher-library-sha256.txt"
-          libcrypto_dll="$(ls /ucrt64/bin/libcrypto-*-x64.dll | head -n 1)"
+          libcrypto_dll="/ucrt64/bin/libcrypto-3-x64.dll"
           test -n "$libcrypto_dll"
           sha256sum "$libcrypto_dll" | tee "$report_dir/openssl-runtime-sha256.txt"
+          printf 'BHG_SQLCIPHER_UCRT64_ROOT=%s\n' "$(cygpath -w /ucrt64)" >> "$GITHUB_ENV"
 
       - name: Select SQLCipher prefix for product MSIX builds
         if: runner.os == 'Windows'
@@ -106,7 +135,6 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           "BHG_SQLCIPHER_PREFIX=$env:RUNNER_TEMP\bhg-sqlcipher-prefix" | Add-Content -LiteralPath $env:GITHUB_ENV
-          'BHG_SQLCIPHER_UCRT64_ROOT=C:\msys64\ucrt64' | Add-Content -LiteralPath $env:GITHUB_ENV
           "BHG_SQLCIPHER_SOURCE=$env:RUNNER_TEMP\bhg-sqlcipher-v420-source" | Add-Content -LiteralPath $env:GITHUB_ENV
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -152,13 +180,7 @@ jobs:
         run: npm run check:p0-review
 
       - name: Test Go packages
-        # Public release: privacy redaction changed bytes that this historical P0 evidence check pins by
-        # SHA-256; the unredacted private source passes it. It runs separately below and reports without blocking.
-        run: go test -count=1 -timeout 720s -skip '^TestP0PreflightReportsBlockersWithoutRunningOrChangingAcceptanceCases$' ./...
-
-      - name: Historical P0 evidence digest check (redaction-affected, non-blocking)
-        continue-on-error: true
-        run: go test -count=1 -timeout 120s -run '^TestP0PreflightReportsBlockersWithoutRunningOrChangingAcceptanceCases$' ./cmd/bhg
+        run: go test -count=1 -timeout 720s ./...
 
       - name: Exercise protected synthetic owner action and runtime recovery
         env:
@@ -227,10 +249,6 @@ jobs:
       - name: Verify the actual BHG MCP command over stdio
         run: go test -tags=integration -count=1 -timeout 120s -run '^TestMCPCommandStdioIntegration$' ./cmd/bhg
 
-      - name: Integrate the real BHG handler with the registered AppContainer pipe
-        if: runner.os == 'Windows'
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-windows-isolation-package.ps1
-
       - name: Probe restricted service-SID file isolation on disposable Windows runner
         if: runner.os == 'Windows'
         env:
@@ -251,12 +269,16 @@ jobs:
         # also fail in the private source's CI at the same revision. Judge-case and Calendar-disconnect tests pass.
         # Failures are reported without blocking the Continuity tests and the embedded-app build.
         continue-on-error: true
+        env:
+          TZ: America/New_York
         run: npm test --workspace @bhg/commitments
 
       - name: Test Continuity UI behavior
         # Known hosted-runner failure: one date/time-zone-dependent Life Pulse calendar routing test (80/81 pass).
         # Reported without blocking the embedded-app build.
         continue-on-error: true
+        env:
+          TZ: America/New_York
         run: npm test --workspace @bhg/continuity
 
       - name: Build embedded workbenches
@@ -416,6 +438,4 @@ jobs:
           cache: true
 
       - name: Test Go packages with the race detector
-        # Public release: privacy redaction changed bytes that this historical P0 evidence check pins by
-        # SHA-256; the unredacted private source passes it. It runs separately below and reports without blocking.
-        run: go test -race -count=1 -timeout 900s -skip '^TestP0PreflightReportsBlockersWithoutRunningOrChangingAcceptanceCases$' ./...
+        run: go test -race -count=1 -timeout 900s ./...

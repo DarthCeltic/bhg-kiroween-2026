@@ -108,7 +108,7 @@ function mountedHost() {
         const pending = effects;
         effects = [];
         for (const effect of pending) effect();
-        for (let tick = 0; tick < 8; tick += 1) await new Promise((done) => setImmediate(done));
+        for (let tick = 0; tick < 8; tick += 1) await new Promise((done) => setTimeout(done, 1));
       }
       return host.render();
     },
@@ -554,7 +554,7 @@ test("same-revision Family refresh hides an old source, sibling, and revoked-gra
     // as React may batch the transient overviewCurrent=false state.
     data.state.grantRevokedAt = "2026-11-08T00:02:00Z";
     button(reopened.render(), "Refresh").props.onClick();
-    for (let tick = 0; tick < 8; tick += 1) await new Promise((done) => setImmediate(done));
+    for (let tick = 0; tick < 8; tick += 1) await new Promise((done) => setTimeout(done, 1));
     tree = reopened.render();
     assert.doesNotMatch(text(tree), /Selected source absent; cited sibling recovered/);
     assert.equal(nodes(tree, (node) => node.props?.["aria-label"] ===

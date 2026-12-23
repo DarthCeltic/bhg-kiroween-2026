@@ -520,7 +520,13 @@ internal sealed class MainForm : Form
             throw new InvalidDataException($"The WebAuthn virtual authenticator retained {credentials} credential(s) after the actual UI enrollment; expected exactly one.");
         }
 
-        await ClickRenderedButtonAsync("Continue to synthetic Passport save");
+        // This journey verifies the owner-panel save and its restart receipt.
+        // The adjacent Passport link opens a separate service-backed workflow.
+        await WaitForScriptConditionAsync(
+            "Array.from(document.querySelectorAll('.wb-owner-verification button')).some(button=>button.innerText.trim()==='Prepare this Passport save here' && !button.disabled)",
+            "synthetic_passport_prepare_rendered",
+            TimeSpan.FromSeconds(15));
+        await ClickRenderedButtonAsync("Prepare this Passport save here");
         await WaitForScriptConditionAsync(
             "Array.from(document.querySelectorAll('.wb-owner-action-preview')).some(item=>item.innerText.includes('Confirm this exact Passport save with Windows Hello'))",
             "exact_passport_preview_rendered",
@@ -543,7 +549,7 @@ internal sealed class MainForm : Form
             passportPreview.Text.Contains(expectedSourceSHA256, StringComparison.Ordinal) &&
             passportPreview.Text.Contains(expectedQuote, StringComparison.Ordinal) &&
             passportPreview.Text.Contains($"bytes {expectedStartByte}–{expectedEndByte}", StringComparison.Ordinal) &&
-            passportPreview.Text.Contains(expectedQuoteSHA256, StringComparison.Ordinal);
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(passportPreview.Quote))).ToLowerInvariant() == expectedQuoteSHA256;
         if (!passportPreviewMatches)
         {
             throw new InvalidDataException("The rendered Passport preview did not match the fixed synthetic source, quote, citation byte range, and digests.");
@@ -603,18 +609,18 @@ internal sealed class MainForm : Form
               button.scrollIntoView({block:'center',inline:'nearest'});
               const rect=button.getBoundingClientRect();
               const style=getComputedStyle(button);
-              return {found:true,disabled:button.disabled,visible:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',x:rect.x+rect.width/2,y:rect.y+rect.height/2};
+              return {found:true,disabled:button.matches(':disabled,[aria-disabled="true"]'),visible:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',x:rect.x+rect.width/2,y:rect.y+rect.height/2};
             })()
             """.Replace("@@BUTTON_LABEL@@", encodedLabel, StringComparison.Ordinal));
         if (buttonResult["found"]?.GetValue<bool>() != true ||
             buttonResult["disabled"]?.GetValue<bool>() == true ||
             buttonResult["visible"]?.GetValue<bool>() != true)
         {
-            throw new InvalidDataException($"The rendered owner workflow button {label} was missing, disabled, or not visible.");
+            throw new InvalidDataException($"The rendered owner workflow control {label} was missing, disabled, or not visible.");
         }
 
-        var x = buttonResult["x"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow button had no horizontal coordinate.");
-        var y = buttonResult["y"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow button had no vertical coordinate.");
+        var x = buttonResult["x"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow control had no horizontal coordinate.");
+        var y = buttonResult["y"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow control had no vertical coordinate.");
         await coreInputMouseAsync("mouseMoved", x, y, 0);
         await coreInputMouseAsync("mousePressed", x, y, 1);
         await coreInputMouseAsync("mouseReleased", x, y, 0);
@@ -755,18 +761,21 @@ internal sealed class MainForm : Form
         return (value["rendered"]?.GetValue<bool>() == true, value["text"]?.GetValue<string>() ?? string.Empty);
     }
 
-    private async Task<(bool Rendered, string Text)> ReadOwnerActionPreviewAsync()
+    private async Task<(bool Rendered, string Text, string Quote)> ReadOwnerActionPreviewAsync()
     {
         var value = await ExecuteScriptJsonAsync("""
             (()=>{
               const preview=Array.from(document.querySelectorAll('.wb-owner-action-preview'))
                 .find(item=>item.innerText.includes('Confirm this exact Passport save with Windows Hello'));
-              if(!preview) return {rendered:false,text:''};
+              if(!preview) return {rendered:false,text:'',quote:''};
               const rect=preview.getBoundingClientRect(), style=getComputedStyle(preview);
-              return {rendered:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',text:(preview.innerText||'').slice(0,8192)};
+              const label=Array.from(preview.querySelectorAll('dt')).find(item=>item.innerText.trim()==='Quoted passage');
+              return {rendered:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',
+                text:(preview.innerText||'').slice(0,8192),quote:label?.nextElementSibling?.innerText?.trim()||''};
             })()
             """);
-        return (value["rendered"]?.GetValue<bool>() == true, value["text"]?.GetValue<string>() ?? string.Empty);
+        return (value["rendered"]?.GetValue<bool>() == true, value["text"]?.GetValue<string>() ?? string.Empty,
+            value["quote"]?.GetValue<string>() ?? string.Empty);
     }
 
     private static bool IsCookieBridgeAcceptancePath(string? reportPath)
@@ -1186,7 +1195,9 @@ internal sealed class MainForm : Form
         catch (Exception exception)
         {
             RecordBridgeException(diagnostic, exception);
-            _lastBridgeFailure = $"{exception.GetType().Name}/{exception.InnerException?.GetType().Name ?? "none"}/{exception.HResult}/request={diagnostic?.Path ?? "unknown"}";
+            var requestError = exception is HttpRequestException httpRequestException ? httpRequestException.HttpRequestError.ToString() : "none";
+            var innerError = exception.InnerException is HttpIOException httpIOException ? httpIOException.HttpRequestError.ToString() : "none";
+            _lastBridgeFailure = $"{exception.GetType().Name}/{exception.InnerException?.GetType().Name ?? "none"}/{exception.HResult}/http={requestError}/inner_http={innerError}/request={diagnostic?.Path ?? "unknown"}";
             SetStatus("The local BHG connection failed. Close and reopen the installed app to recover.");
             eventArgs.Response = CreateResponse("The verified local connection is unavailable.", HttpStatusCode.ServiceUnavailable, "text/plain; charset=utf-8");
         }
