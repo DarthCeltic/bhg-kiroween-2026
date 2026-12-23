@@ -1353,7 +1353,7 @@ try {
     if (-not $serviceDataRootCreated) { throw 'The service setup did not create its synthetic-only service state root.' }
     $result.service_state_root_initialized = $true
     $ownerAuthDatabasePath = Join-Path $serviceDataRoot 'owner-auth.db'
-    $executionDatabasePath = Join-Path $serviceDataRoot 'execution.db'
+    $executionDatabasePath = Join-Path (Join-Path $serviceDataRoot 'execution-ledger') 'execution.db'
     $serviceRuntimeMarkerRootCreated = Test-Path -LiteralPath $serviceRuntimeMarkerRoot -PathType Container
     if (-not $serviceRuntimeMarkerRootCreated) { throw 'The service setup did not create its synthetic-only runtime marker root.' }
     $result.service_runtime_marker_root_initialized = $true
