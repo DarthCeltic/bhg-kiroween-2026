@@ -413,7 +413,6 @@ type VerifiedPipe struct {
 	deadlineMu       sync.RWMutex
 	readDeadline     time.Time
 	writeDeadline    time.Time
-	lastReadTimedOut bool
 	handle           windows.Handle
 	process          windows.Handle
 	clientPID        uint32
@@ -500,10 +499,6 @@ func (p *VerifiedPipe) Reconnect(ctx context.Context) error {
 		return fmt.Errorf("disconnect previous verified package-pipe client: %w", err)
 	}
 
-	p.deadlineMu.Lock()
-	p.lastReadTimedOut = false
-	p.deadlineMu.Unlock()
-
 	for rejectedClients := 0; ; {
 		if err := connectNamedPipe(ctx, handle, process); err != nil {
 			return err
@@ -531,9 +526,13 @@ func (p *VerifiedPipe) Reconnect(ctx context.Context) error {
 }
 
 func (p *VerifiedPipe) waitForClientClose(ctx context.Context) error {
-	if p.lastReadWasTimedOut() {
-		return nil
+	// A timed-out background HTTP read does not mean the client has consumed
+	// the response. DisconnectNamedPipe would discard any unread response bytes.
+	// Wait for the client to close, with a bounded deadline for a stalled client.
+	if err := p.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
+		return err
 	}
+	defer func() { _ = p.SetReadDeadline(time.Time{}) }()
 	var pending [1]byte
 	for {
 		if err := ctx.Err(); err != nil {
@@ -554,12 +553,6 @@ func (p *VerifiedPipe) waitForClientClose(ctx context.Context) error {
 			return err
 		}
 	}
-}
-
-func (p *VerifiedPipe) lastReadWasTimedOut() bool {
-	p.deadlineMu.RLock()
-	defer p.deadlineMu.RUnlock()
-	return p.lastReadTimedOut
 }
 
 // ServeHTTP accepts the broker-launched AppContainer process, verifies its
@@ -730,15 +723,7 @@ func (p *VerifiedPipe) Read(buffer []byte) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	read, err := p.io(buffer, false, handle)
-	p.deadlineMu.Lock()
-	p.lastReadTimedOut = false
-	if err != nil {
-		var timeout interface{ Timeout() bool }
-		p.lastReadTimedOut = errors.As(err, &timeout) && timeout.Timeout()
-	}
-	p.deadlineMu.Unlock()
-	return read, err
+	return p.io(buffer, false, handle)
 }
 
 func (p *VerifiedPipe) Write(buffer []byte) (int, error) {
