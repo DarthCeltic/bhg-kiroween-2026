@@ -508,7 +508,7 @@ internal sealed class MainForm : Form
             "owner_enrollment_challenge_ready",
             TimeSpan.FromSeconds(20));
 
-        await ClickRenderedControlAsync("Set up Windows Hello or a security key");
+        await ClickRenderedButtonAsync("Set up Windows Hello or a security key");
         await WaitForScriptConditionAsync(
             "document.querySelector('.wb-owner-verification')?.innerText.includes('Owner credential: enrolled') === true",
             "ui_enrollment_completed",
@@ -520,11 +520,13 @@ internal sealed class MainForm : Form
             throw new InvalidDataException($"The WebAuthn virtual authenticator retained {credentials} credential(s) after the actual UI enrollment; expected exactly one.");
         }
 
+        // This journey verifies the owner-panel save and its restart receipt.
+        // The adjacent Passport link opens a separate service-backed workflow.
         await WaitForScriptConditionAsync(
-            "Array.from(document.querySelectorAll('a[href]')).some(link=>link.innerText.trim()==='Continue to synthetic Passport save' && link.getBoundingClientRect().width>0 && link.getBoundingClientRect().height>0)",
-            "synthetic_passport_link_rendered",
+            "Array.from(document.querySelectorAll('.wb-owner-verification button')).some(button=>button.innerText.trim()==='Prepare this Passport save here' && !button.disabled)",
+            "synthetic_passport_prepare_rendered",
             TimeSpan.FromSeconds(15));
-        await ClickRenderedControlAsync("Continue to synthetic Passport save");
+        await ClickRenderedButtonAsync("Prepare this Passport save here");
         await WaitForScriptConditionAsync(
             "Array.from(document.querySelectorAll('.wb-owner-action-preview')).some(item=>item.innerText.includes('Confirm this exact Passport save with Windows Hello'))",
             "exact_passport_preview_rendered",
@@ -553,7 +555,7 @@ internal sealed class MainForm : Form
             throw new InvalidDataException("The rendered Passport preview did not match the fixed synthetic source, quote, citation byte range, and digests.");
         }
 
-        await ClickRenderedControlAsync("Confirm this exact Passport save with Windows Hello");
+        await ClickRenderedButtonAsync("Confirm this exact Passport save with Windows Hello");
         await WaitForScriptConditionAsync(
             "document.querySelector('.wb-owner-verification')?.innerText.includes('Saved synthetic Passport item') === true",
             "synthetic_passport_item_rendered",
@@ -596,13 +598,13 @@ internal sealed class MainForm : Form
         };
     }
 
-    private async Task ClickRenderedControlAsync(string label)
+    private async Task ClickRenderedButtonAsync(string label)
     {
         var encodedLabel = JsonSerializer.Serialize(label);
         var buttonResult = await ExecuteScriptJsonAsync("""
             (()=>{
               const label=@@BUTTON_LABEL@@;
-              const button=Array.from(document.querySelectorAll('button,a[href]')).find(item=>item.innerText.trim()===label);
+              const button=Array.from(document.querySelectorAll('button')).find(item=>item.innerText.trim()===label);
               if(!button) return {found:false};
               button.scrollIntoView({block:'center',inline:'nearest'});
               const rect=button.getBoundingClientRect();
