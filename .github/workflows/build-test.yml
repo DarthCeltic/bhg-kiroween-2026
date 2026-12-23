@@ -32,6 +32,10 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Integrate the real BHG handler with the registered AppContainer pipe
+        if: runner.os == 'Windows'
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-windows-isolation-package.ps1
+
       - name: Install UCRT64 SQLCipher build dependencies
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
@@ -250,10 +254,6 @@ jobs:
 
       - name: Verify the actual BHG MCP command over stdio
         run: go test -tags=integration -count=1 -timeout 120s -run '^TestMCPCommandStdioIntegration$' ./cmd/bhg
-
-      - name: Integrate the real BHG handler with the registered AppContainer pipe
-        if: runner.os == 'Windows'
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-windows-isolation-package.ps1
 
       - name: Probe restricted service-SID file isolation on disposable Windows runner
         if: runner.os == 'Windows'
