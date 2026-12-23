@@ -1,5 +1,9 @@
 # Brain Housing Group
 
+<p align="center">
+  <img src="assets/brand/seasons/bhg-classic.png" alt="Brain Housing Group logo" width="260">
+</p>
+
 BHG is an open-source, user-owned context and authority plane. One local core is intended to support separate applications. The product rule is: AI models propose; deterministic code disposes.
 
 This repository has a local workbench slice. The Commitments app can import small UTF-8 text files into process memory, validate exact source passages, record owner-accepted assertions, and show their session lineage. It can also route synthetic events to subscribed agent profiles and queue sleeping profiles for a future runtime. An optional local Ollama path can propose source-grounded terms after an explicit per-source, per-model, proposal-only grant; discovery sends metadata only, and model output remains untrusted until the owner accepts an assertion. The seasonal pages remain presentation previews. A separate durable SQLite execution ledger initializes in the OS user-config directory, but the session evidence store is still memory-only. The workbench can check and retain PayPal Sandbox app-scope receipts, run a separate owner-consented account-identity check, and prepare a local invoice draft preview; provider dispatch remains disabled. Live email, a qualified agent runtime, the approval flow, full reconciliation, and the P0 evaluation remain open.
