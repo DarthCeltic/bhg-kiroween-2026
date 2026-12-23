@@ -1192,7 +1192,9 @@ internal sealed class MainForm : Form
         catch (Exception exception)
         {
             RecordBridgeException(diagnostic, exception);
-            _lastBridgeFailure = $"{exception.GetType().Name}/{exception.InnerException?.GetType().Name ?? "none"}/{exception.HResult}/request={diagnostic?.Path ?? "unknown"}";
+            var requestError = exception is HttpRequestException httpRequestException ? httpRequestException.HttpRequestError.ToString() : "none";
+            var innerError = exception.InnerException is HttpIOException httpIOException ? httpIOException.HttpRequestError.ToString() : "none";
+            _lastBridgeFailure = $"{exception.GetType().Name}/{exception.InnerException?.GetType().Name ?? "none"}/{exception.HResult}/http={requestError}/inner_http={innerError}/request={diagnostic?.Path ?? "unknown"}";
             SetStatus("The local BHG connection failed. Close and reopen the installed app to recover.");
             eventArgs.Response = CreateResponse("The verified local connection is unavailable.", HttpStatusCode.ServiceUnavailable, "text/plain; charset=utf-8");
         }
