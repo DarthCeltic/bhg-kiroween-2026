@@ -99,6 +99,7 @@ jobs:
           libcrypto_dll="$(ls /ucrt64/bin/libcrypto-*-x64.dll | head -n 1)"
           test -n "$libcrypto_dll"
           sha256sum "$libcrypto_dll" | tee "$report_dir/openssl-runtime-sha256.txt"
+          printf 'BHG_SQLCIPHER_UCRT64_ROOT=%s\n' "$(cygpath -w /ucrt64)" >> "$GITHUB_ENV"
 
       - name: Select SQLCipher prefix for product MSIX builds
         if: runner.os == 'Windows'
@@ -106,7 +107,6 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           "BHG_SQLCIPHER_PREFIX=$env:RUNNER_TEMP\bhg-sqlcipher-prefix" | Add-Content -LiteralPath $env:GITHUB_ENV
-          'BHG_SQLCIPHER_UCRT64_ROOT=C:\msys64\ucrt64' | Add-Content -LiteralPath $env:GITHUB_ENV
           "BHG_SQLCIPHER_SOURCE=$env:RUNNER_TEMP\bhg-sqlcipher-v420-source" | Add-Content -LiteralPath $env:GITHUB_ENV
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -251,12 +251,16 @@ jobs:
         # also fail in the private source's CI at the same revision. Judge-case and Calendar-disconnect tests pass.
         # Failures are reported without blocking the Continuity tests and the embedded-app build.
         continue-on-error: true
+        env:
+          TZ: America/New_York
         run: npm test --workspace @bhg/commitments
 
       - name: Test Continuity UI behavior
         # Known hosted-runner failure: one date/time-zone-dependent Life Pulse calendar routing test (80/81 pass).
         # Reported without blocking the embedded-app build.
         continue-on-error: true
+        env:
+          TZ: America/New_York
         run: npm test --workspace @bhg/continuity
 
       - name: Build embedded workbenches
