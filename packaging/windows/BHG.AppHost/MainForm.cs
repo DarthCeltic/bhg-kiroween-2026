@@ -549,7 +549,7 @@ internal sealed class MainForm : Form
             passportPreview.Text.Contains(expectedSourceSHA256, StringComparison.Ordinal) &&
             passportPreview.Text.Contains(expectedQuote, StringComparison.Ordinal) &&
             passportPreview.Text.Contains($"bytes {expectedStartByte}–{expectedEndByte}", StringComparison.Ordinal) &&
-            passportPreview.Text.Contains(expectedQuoteSHA256, StringComparison.Ordinal);
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(passportPreview.Quote))).ToLowerInvariant() == expectedQuoteSHA256;
         if (!passportPreviewMatches)
         {
             throw new InvalidDataException("The rendered Passport preview did not match the fixed synthetic source, quote, citation byte range, and digests.");
@@ -761,18 +761,21 @@ internal sealed class MainForm : Form
         return (value["rendered"]?.GetValue<bool>() == true, value["text"]?.GetValue<string>() ?? string.Empty);
     }
 
-    private async Task<(bool Rendered, string Text)> ReadOwnerActionPreviewAsync()
+    private async Task<(bool Rendered, string Text, string Quote)> ReadOwnerActionPreviewAsync()
     {
         var value = await ExecuteScriptJsonAsync("""
             (()=>{
               const preview=Array.from(document.querySelectorAll('.wb-owner-action-preview'))
                 .find(item=>item.innerText.includes('Confirm this exact Passport save with Windows Hello'));
-              if(!preview) return {rendered:false,text:''};
+              if(!preview) return {rendered:false,text:'',quote:''};
               const rect=preview.getBoundingClientRect(), style=getComputedStyle(preview);
-              return {rendered:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',text:(preview.innerText||'').slice(0,8192)};
+              const label=Array.from(preview.querySelectorAll('dt')).find(item=>item.innerText.trim()==='Quoted passage');
+              return {rendered:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',
+                text:(preview.innerText||'').slice(0,8192),quote:label?.nextElementSibling?.innerText?.trim()||''};
             })()
             """);
-        return (value["rendered"]?.GetValue<bool>() == true, value["text"]?.GetValue<string>() ?? string.Empty);
+        return (value["rendered"]?.GetValue<bool>() == true, value["text"]?.GetValue<string>() ?? string.Empty,
+            value["quote"]?.GetValue<string>() ?? string.Empty);
     }
 
     private static bool IsCookieBridgeAcceptancePath(string? reportPath)
