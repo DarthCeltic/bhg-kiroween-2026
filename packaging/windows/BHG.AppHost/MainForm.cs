@@ -79,6 +79,7 @@ internal sealed class MainForm : Form
     private readonly string _userDataFolder;
     private readonly CancellationTokenSource _lifetime = new();
     private readonly HttpClient _broker;
+    private readonly SemaphoreSlim _brokerForwardGate = new(1, 1);
     private readonly WebView2 _webView = new() { Dock = DockStyle.Fill };
     private readonly object _bridgeDiagnosticsLock = new();
     private readonly List<BridgeRequestDiagnostic> _bridgeRequestDiagnostics = [];
@@ -1129,6 +1130,7 @@ internal sealed class MainForm : Form
     {
         var deferral = eventArgs.GetDeferral();
         var diagnostic = CreateBridgeRequestDiagnostic(eventArgs.Request);
+        var brokerGateEntered = false;
         try
         {
             _lastBridgeRequest = diagnostic?.Path ?? "acceptance_diagnostics_disabled";
@@ -1157,6 +1159,10 @@ internal sealed class MainForm : Form
                 return;
             }
 
+            // The verified broker serves a single pipe instance. Keep its connection
+            // open through the complete response before starting the next request.
+            await _brokerForwardGate.WaitAsync(_lifetime.Token);
+            brokerGateEntered = true;
             if (diagnostic is not null) diagnostic.Stage = "forward_to_broker";
             var responseRead = await ForwardAndReadBrokerResponseAsync(eventArgs.Request, uri, _lifetime.Token, diagnostic);
             using var responseLease = responseRead.Lease;
@@ -1192,6 +1198,7 @@ internal sealed class MainForm : Form
         }
         finally
         {
+            if (brokerGateEntered) _brokerForwardGate.Release();
             RetainBridgeRequestDiagnostic(diagnostic);
             deferral.Complete();
         }
