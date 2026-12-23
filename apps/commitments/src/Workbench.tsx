@@ -2733,6 +2733,7 @@ export function OwnerVerificationPanel() {
             >
               <strong>{syntheticPassportItemHeading(status)}</strong>
               <dl>
+                <div><dt>Item ID</dt><dd>{status.synthetic_passport_item.item_id}</dd></div>
                 <div><dt>Title</dt><dd>{status.synthetic_passport_item.title}</dd></div>
                 <div><dt>Saved text</dt><dd>{status.synthetic_passport_item.text}</dd></div>
                 <div><dt>Source</dt><dd>{status.synthetic_passport_item.source_ref}</dd></div>
