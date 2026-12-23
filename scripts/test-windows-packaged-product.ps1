@@ -532,7 +532,7 @@ function Assert-PackagedSmoke {
         -not $Report.uiRoot -or -not $Report.logoLoaded) {
         throw "$Label did not render the packaged BHG Workbench and logo through its application origin."
     }
-    if ($Report.securityStatus -ne 200 -or $Report.healthStatus -ne 200 -or $Report.runtimeMode -ne 'windows-separate-service-unqualified') {
+    if ($Report.securityStatus -ne 200 -or $Report.healthStatus -ne 200 -or $Report.runtimeMode -ne 'windows-packaged-broker') {
         throw "$Label did not receive the service security and health responses through the installed broker. security=$($Report.securityStatus); health=$($Report.healthStatus); runtime=$($Report.runtimeMode); requests=$($Report.apiRequests | ConvertTo-Json -Depth 4 -Compress)"
     }
     if ($Report.ownerVerificationStatus -ne 200 -or $Report.ownerVerificationAvailable -ne $true -or
@@ -571,8 +571,8 @@ function Assert-PackagedSmoke {
         $Report.ownerPanelText -match 'Set up Windows Hello or a security key') {
         throw "$Label did not render the recovered, enrolled owner state and nonempty synthetic result in the Workbench."
     }
-    if ($Report.executionLedger -ne 'ready-synthetic-only' -or $Report.providerDispatch -ne 'disabled' -or $Report.sensitiveAvailable -ne $false -or $Report.workbenchStatus -ne 409) {
-        throw "$Label service boundary did not remain synthetic-only and fail-closed."
+    if ($Report.executionLedger -ne 'ready-synthetic-only' -or $Report.providerDispatch -ne 'disabled' -or $Report.sensitiveAvailable -ne $true -or $Report.workbenchStatus -ne 409) {
+        throw "$Label service boundary did not match the enrolled synthetic-only workflow. ledger=$($Report.executionLedger); provider=$($Report.providerDispatch); sensitive=$($Report.sensitiveAvailable); workbench=$($Report.workbenchStatus)."
     }
     if ($Report.pipeConnectCount -lt 1 -or $Report.bridgeFailure -ne 'none') {
         throw "$Label did not complete at least one clean packaged UI pipe request."
