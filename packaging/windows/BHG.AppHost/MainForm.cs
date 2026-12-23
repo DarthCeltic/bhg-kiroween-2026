@@ -508,7 +508,7 @@ internal sealed class MainForm : Form
             "owner_enrollment_challenge_ready",
             TimeSpan.FromSeconds(20));
 
-        await ClickRenderedButtonAsync("Set up Windows Hello or a security key");
+        await ClickRenderedControlAsync("Set up Windows Hello or a security key");
         await WaitForScriptConditionAsync(
             "document.querySelector('.wb-owner-verification')?.innerText.includes('Owner credential: enrolled') === true",
             "ui_enrollment_completed",
@@ -520,7 +520,11 @@ internal sealed class MainForm : Form
             throw new InvalidDataException($"The WebAuthn virtual authenticator retained {credentials} credential(s) after the actual UI enrollment; expected exactly one.");
         }
 
-        await ClickRenderedButtonAsync("Continue to synthetic Passport save");
+        await WaitForScriptConditionAsync(
+            "Array.from(document.querySelectorAll('a[href]')).some(link=>link.innerText.trim()==='Continue to synthetic Passport save' && link.getBoundingClientRect().width>0 && link.getBoundingClientRect().height>0)",
+            "synthetic_passport_link_rendered",
+            TimeSpan.FromSeconds(15));
+        await ClickRenderedControlAsync("Continue to synthetic Passport save");
         await WaitForScriptConditionAsync(
             "Array.from(document.querySelectorAll('.wb-owner-action-preview')).some(item=>item.innerText.includes('Confirm this exact Passport save with Windows Hello'))",
             "exact_passport_preview_rendered",
@@ -549,7 +553,7 @@ internal sealed class MainForm : Form
             throw new InvalidDataException("The rendered Passport preview did not match the fixed synthetic source, quote, citation byte range, and digests.");
         }
 
-        await ClickRenderedButtonAsync("Confirm this exact Passport save with Windows Hello");
+        await ClickRenderedControlAsync("Confirm this exact Passport save with Windows Hello");
         await WaitForScriptConditionAsync(
             "document.querySelector('.wb-owner-verification')?.innerText.includes('Saved synthetic Passport item') === true",
             "synthetic_passport_item_rendered",
@@ -592,29 +596,29 @@ internal sealed class MainForm : Form
         };
     }
 
-    private async Task ClickRenderedButtonAsync(string label)
+    private async Task ClickRenderedControlAsync(string label)
     {
         var encodedLabel = JsonSerializer.Serialize(label);
         var buttonResult = await ExecuteScriptJsonAsync("""
             (()=>{
               const label=@@BUTTON_LABEL@@;
-              const button=Array.from(document.querySelectorAll('button')).find(item=>item.innerText.trim()===label);
+              const button=Array.from(document.querySelectorAll('button,a[href]')).find(item=>item.innerText.trim()===label);
               if(!button) return {found:false};
               button.scrollIntoView({block:'center',inline:'nearest'});
               const rect=button.getBoundingClientRect();
               const style=getComputedStyle(button);
-              return {found:true,disabled:button.disabled,visible:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',x:rect.x+rect.width/2,y:rect.y+rect.height/2};
+              return {found:true,disabled:button.matches(':disabled,[aria-disabled="true"]'),visible:rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden',x:rect.x+rect.width/2,y:rect.y+rect.height/2};
             })()
             """.Replace("@@BUTTON_LABEL@@", encodedLabel, StringComparison.Ordinal));
         if (buttonResult["found"]?.GetValue<bool>() != true ||
             buttonResult["disabled"]?.GetValue<bool>() == true ||
             buttonResult["visible"]?.GetValue<bool>() != true)
         {
-            throw new InvalidDataException($"The rendered owner workflow button {label} was missing, disabled, or not visible.");
+            throw new InvalidDataException($"The rendered owner workflow control {label} was missing, disabled, or not visible.");
         }
 
-        var x = buttonResult["x"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow button had no horizontal coordinate.");
-        var y = buttonResult["y"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow button had no vertical coordinate.");
+        var x = buttonResult["x"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow control had no horizontal coordinate.");
+        var y = buttonResult["y"]?.GetValue<double>() ?? throw new InvalidDataException("The rendered owner workflow control had no vertical coordinate.");
         await coreInputMouseAsync("mouseMoved", x, y, 0);
         await coreInputMouseAsync("mousePressed", x, y, 1);
         await coreInputMouseAsync("mouseReleased", x, y, 0);
