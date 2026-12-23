@@ -546,7 +546,7 @@ function Assert-PackagedSmoke {
     $expectedPassportState = if ($Phase -eq 'post_restart') { 'recovered after service restart' } else { 'saved; restart recovery not verified' }
     $expectedPassportHeading = if ($Phase -eq 'post_restart') { 'Recovered synthetic Passport item' } else { 'Saved synthetic Passport item' }
     $passportItem = $Report.ownerSyntheticPassportItem
-    $expectedCitationLabel = '{0}, bytes {1}–{2}' -f $passportItem.citation.section_label, $passportItem.citation.start_byte, $passportItem.citation.end_byte
+    $expectedCitationLabel = '{0}, bytes {1}{2}{3}' -f $passportItem.citation.section_label, $passportItem.citation.start_byte, [char]0x2013, $passportItem.citation.end_byte
     foreach ($requiredPassportText in @(
         [string]$passportItem.title,
         [string]$passportItem.text,
